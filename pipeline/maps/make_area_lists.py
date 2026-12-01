@@ -21,7 +21,8 @@ from shapely.geometry import shape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import friendly_names
 
-PUBLIC = 'https://pub-e5b664167e394466a0e48820dffb17df.r2.dev'
+# Where the published data is read from. Comes from the DATA_BASE_URL secret so no address is written into this public file.
+PUBLIC = os.environ.get('DATA_BASE_URL', '').rstrip('/')
 # The area files and their sizes.json live on Backblaze.
 AREA_FILES_PUBLIC = 'https://f004.backblazeb2.com/file/harbor-maps'
 ENDPOINT, BUCKET = os.environ.get('S3_ENDPOINT', ''), os.environ.get('S3_BUCKET', '')
@@ -181,6 +182,8 @@ def one(region):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('regions', nargs='+')
+    if not PUBLIC:
+        sys.exit('DATA_BASE_URL is not set (add it as a repository secret).')
     failed = []
     for r in ap.parse_args().regions:
         try:

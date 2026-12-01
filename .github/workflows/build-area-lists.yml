@@ -17,10 +17,12 @@ jobs:
       groups: ${{ steps.list.outputs.groups }}
     steps:
       - id: list
+        env:
+          DATA_BASE_URL: ${{ secrets.DATA_BASE_URL }}
         run: |
           want="${{ github.event.inputs.regions }}"
           if [ "$want" = "all" ]; then
-            want="$(curl -s -A map-build/1.0 --compressed "https://pub-e5b664167e394466a0e48820dffb17df.r2.dev/areas/index.json" | jq -r '.regions[].region' | tr '\n' ' ')"
+            want="$(curl -s -A map-build/1.0 --compressed "$DATA_BASE_URL/areas/index.json" | jq -r '.regions[].region' | tr '\n' ' ')"
           fi
           groups="$(echo "$want" | tr -s ' ' '\n' | grep . | paste -d' ' - - - - - - - - - - | jq -R . | jq -sc .)"
           echo "groups=$groups" >> "$GITHUB_OUTPUT"
@@ -52,4 +54,5 @@ jobs:
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           S3_ENDPOINT: ${{ format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
           S3_BUCKET: ${{ secrets.R2_BUCKET }}
+          DATA_BASE_URL: ${{ secrets.DATA_BASE_URL }}
         run: python3 pipeline/maps/make_area_lists.py ${{ matrix.group }}
