@@ -19457,7 +19457,7 @@
    "name": "Portugal (south)",
    "kind": "country",
    "bbox": [
-    -9.497,
+    -9.562,
     36.966,
     -6.951,
     39.5
@@ -19471,10 +19471,10 @@
    "name": "Portugal (islands)",
    "kind": "country",
    "bbox": [
-    -31.285,
-    30.029,
-    -15.855,
-    39.728
+    -31.38,
+    29.93,
+    -15.756,
+    39.828
    ],
    "packs": [],
    "region": "regions/portugal-islands.geojson",
@@ -19485,10 +19485,10 @@
    "name": "Aruba",
    "kind": "country",
    "bbox": [
-    -70.062,
-    12.418,
-    -69.877,
-    12.632
+    -70.162,
+    12.319,
+    -69.777,
+    12.732
    ],
    "packs": [],
    "region": "regions/w-abw.geojson",
@@ -19501,7 +19501,7 @@
    "bbox": [
     60.493,
     29.396,
-    74.817,
+    74.892,
     38.473
    ],
    "packs": [],
@@ -19527,8 +19527,8 @@
    "name": "Anguilla",
    "kind": "country",
    "bbox": [
-    -63.429,
-    18.169,
+    -63.433,
+    18.151,
     -62.926,
     18.601
    ],
@@ -19541,10 +19541,10 @@
    "name": "Aland",
    "kind": "country",
    "bbox": [
-    19.513,
-    59.904,
-    21.097,
-    60.481
+    19.445,
+    59.5,
+    21.331,
+    60.77
    ],
    "packs": [],
    "region": "regions/w-ala.geojson",
@@ -19583,9 +19583,9 @@
    "name": "United Arab Emirates",
    "kind": "country",
    "bbox": [
-    51.576,
+    51.501,
     22.621,
-    56.383,
+    56.385,
     26.075
    ],
    "packs": [],
@@ -19598,7 +19598,7 @@
    "kind": "country",
    "bbox": [
     43.445,
-    38.871,
+    38.864,
     46.599,
     41.29
    ],
@@ -19611,10 +19611,10 @@
    "name": "American Samoa",
    "kind": "country",
    "bbox": [
-    -171.087,
-    -14.533,
-    -168.16,
-    -11.051
+    -171.094,
+    -14.553,
+    -168.14,
+    -11.044
    ],
    "packs": [],
    "region": "regions/w-asm.geojson",
@@ -19626,9 +19626,9 @@
    "kind": "country",
    "bbox": [
     39.728,
-    -49.722,
-    77.585,
-    -11.551
+    -50.022,
+    77.6,
+    -11.511
    ],
    "packs": [],
    "region": "regions/w-atf.geojson",
@@ -19639,10 +19639,10 @@
    "name": "Antigua and Barbuda",
    "kind": "country",
    "bbox": [
-    -62.348,
-    16.932,
-    -61.668,
-    17.728
+    -62.352,
+    16.93,
+    -61.653,
+    17.733
    ],
    "packs": [],
    "region": "regions/w-atg.geojson",
@@ -19655,7 +19655,7 @@
    "bbox": [
     44.784,
     38.396,
-    50.626,
+    50.848,
     41.89
    ],
    "packs": [],
@@ -19709,10 +19709,10 @@
    "name": "Bangladesh",
    "kind": "country",
    "bbox": [
-    88.022,
-    20.746,
-    92.643,
-    26.612
+    87.922,
+    20.572,
+    92.743,
+    26.711
    ],
    "packs": [],
    "region": "regions/w-bgd.geojson",
@@ -19725,8 +19725,8 @@
    "bbox": [
     22.363,
     41.241,
-    28.604,
-    44.214
+    28.613,
+    44.23
    ],
    "packs": [],
    "region": "regions/w-bgr.geojson",
@@ -19738,9 +19738,9 @@
    "kind": "country",
    "bbox": [
     50.381,
-    25.58,
-    50.82,
-    26.287
+    25.553,
+    50.828,
+    26.491
    ],
    "packs": [],
    "region": "regions/w-bhr.geojson",
@@ -19751,10 +19751,10 @@
    "name": "The Bahamas",
    "kind": "country",
    "bbox": [
-    -79.594,
-    20.914,
-    -72.755,
-    26.928
+    -80.288,
+    20.909,
+    -72.708,
+    27.276
    ],
    "packs": [],
    "region": "regions/w-bhs.geojson",
@@ -19779,10 +19779,10 @@
    "name": "Saint Barthelemy",
    "kind": "country",
    "bbox": [
-    -62.867,
-    17.882,
-    -62.792,
-    17.929
+    -62.903,
+    17.868,
+    -62.785,
+    17.961
    ],
    "packs": [],
    "region": "regions/w-blm.geojson",
@@ -19793,10 +19793,10 @@
    "name": "Belize",
    "kind": "country",
    "bbox": [
-    -89.237,
-    15.889,
-    -87.783,
-    18.489
+    -89.436,
+    15.691,
+    -87.482,
+    18.689
    ],
    "packs": [],
    "region": "regions/w-blz.geojson",
@@ -19807,10 +19807,10 @@
    "name": "Bermuda",
    "kind": "country",
    "bbox": [
-    -64.883,
-    32.248,
-    -64.656,
-    32.389
+    -64.891,
+    32.239,
+    -64.642,
+    32.395
    ],
    "packs": [],
    "region": "regions/w-bmu.geojson",
@@ -19835,10 +19835,10 @@
    "name": "Barbados",
    "kind": "country",
    "bbox": [
-    -59.654,
-    13.051,
-    -59.427,
-    13.345
+    -59.747,
+    12.957,
+    -59.331,
+    13.441
    ],
    "packs": [],
    "region": "regions/w-brb.geojson",
@@ -19852,7 +19852,7 @@
     114.064,
     4.029,
     115.361,
-    5.05
+    5.082
    ],
    "packs": [],
    "region": "regions/w-brn.geojson",
@@ -19894,7 +19894,7 @@
     14.389,
     2.24,
     27.415,
-    10.998
+    11.005
    ],
    "packs": [],
    "region": "regions/w-caf.geojson",
@@ -19934,9 +19934,9 @@
    "kind": "country",
    "bbox": [
     -165.825,
-    -21.939,
+    -21.963,
     -157.313,
-    -8.947
+    -8.913
    ],
    "packs": [],
    "region": "regions/w-cok.geojson",
@@ -19948,8 +19948,8 @@
    "kind": "country",
    "bbox": [
     43.213,
-    -12.38,
-    44.529,
+    -12.426,
+    44.544,
     -11.361
    ],
    "packs": [],
@@ -19961,10 +19961,10 @@
    "name": "Cabo Verde",
    "kind": "country",
    "bbox": [
-    -25.36,
-    14.804,
-    -22.667,
-    17.197
+    -25.458,
+    14.706,
+    -22.569,
+    17.296
    ],
    "packs": [],
    "region": "regions/w-cpv.geojson",
@@ -19976,9 +19976,9 @@
    "kind": "country",
    "bbox": [
     -87.118,
-    5.515,
-    -82.571,
-    11.196
+    5.496,
+    -82.403,
+    11.213
    ],
    "packs": [],
    "region": "regions/w-cri.geojson",
@@ -19989,10 +19989,10 @@
    "name": "Cuba",
    "kind": "country",
    "bbox": [
-    -84.947,
-    19.828,
-    -74.14,
-    23.266
+    -84.956,
+    19.823,
+    -74.128,
+    24.011
    ],
    "packs": [],
    "region": "regions/w-cub.geojson",
@@ -20004,9 +20004,9 @@
    "kind": "country",
    "bbox": [
     -69.172,
-    12.041,
-    -68.74,
-    12.392
+    11.975,
+    -68.637,
+    12.396
    ],
    "packs": [],
    "region": "regions/w-cuw.geojson",
@@ -20017,10 +20017,10 @@
    "name": "Cayman Islands",
    "kind": "country",
    "bbox": [
-    -81.417,
-    19.264,
-    -79.727,
-    19.758
+    -81.423,
+    19.261,
+    -79.719,
+    19.761
    ],
    "packs": [],
    "region": "regions/w-cym.geojson",
@@ -20033,8 +20033,8 @@
    "bbox": [
     41.774,
     10.93,
-    43.419,
-    12.68
+    43.456,
+    12.718
    ],
    "packs": [],
    "region": "regions/w-dji.geojson",
@@ -20047,8 +20047,8 @@
    "bbox": [
     -61.489,
     15.202,
-    -61.256,
-    15.633
+    -61.236,
+    15.644
    ],
    "packs": [],
    "region": "regions/w-dma.geojson",
@@ -20059,10 +20059,10 @@
    "name": "Dominican Republic",
    "kind": "country",
    "bbox": [
-    -71.993,
-    17.546,
-    -68.356,
-    19.935
+    -72.092,
+    17.453,
+    -68.259,
+    20.035
    ],
    "packs": [],
    "region": "regions/w-dom.geojson",
@@ -20073,10 +20073,10 @@
    "name": "Ecuador",
    "kind": "country",
    "bbox": [
-    -92.012,
-    -4.993,
-    -75.227,
-    1.664
+    -92.207,
+    -5.184,
+    -75.032,
+    1.852
    ],
    "packs": [],
    "region": "regions/w-ecu.geojson",
@@ -20088,9 +20088,9 @@
    "kind": "country",
    "bbox": [
     24.697,
-    21.994,
+    21.973,
     36.899,
-    31.615
+    31.632
    ],
    "packs": [],
    "region": "regions/w-egy.geojson",
@@ -20103,7 +20103,7 @@
    "bbox": [
     36.433,
     12.38,
-    43.124,
+    43.162,
     18.005
    ],
    "packs": [],
@@ -20143,10 +20143,10 @@
    "name": "Falkland Islands",
    "kind": "country",
    "bbox": [
-    -61.318,
-    -52.407,
-    -57.734,
-    -51.028
+    -61.462,
+    -52.923,
+    -57.684,
+    -50.993
    ],
    "packs": [],
    "region": "regions/w-flk.geojson",
@@ -20157,10 +20157,10 @@
    "name": "Faroe Islands",
    "kind": "country",
    "bbox": [
-    -7.644,
-    61.396,
+    -13.281,
+    61.335,
     -6.276,
-    62.399
+    64.6
    ],
    "packs": [],
    "region": "regions/w-fro.geojson",
@@ -20171,10 +20171,10 @@
    "name": "Federated States of Micronesia",
    "kind": "country",
    "bbox": [
-    138.064,
-    0.918,
-    163.047,
-    9.776
+    137.42,
+    0.821,
+    163.143,
+    10.094
    ],
    "packs": [],
    "region": "regions/w-fsm.geojson",
@@ -20185,10 +20185,10 @@
    "name": "Gabon",
    "kind": "country",
    "bbox": [
-    8.709,
-    -3.909,
-    14.492,
-    2.32
+    8.417,
+    -4.204,
+    14.791,
+    2.62
    ],
    "packs": [],
    "region": "regions/w-gab.geojson",
@@ -20199,10 +20199,10 @@
    "name": "Georgia",
    "kind": "country",
    "bbox": [
-    39.991,
-    41.044,
-    46.692,
-    43.563
+    39.895,
+    40.944,
+    46.789,
+    43.663
    ],
    "packs": [],
    "region": "regions/w-geo.geojson",
@@ -20213,10 +20213,10 @@
    "name": "Guernsey",
    "kind": "country",
    "bbox": [
-    -2.673,
-    49.412,
-    -2.17,
-    49.731
+    -3.101,
+    48.901,
+    -1.951,
+    49.742
    ],
    "packs": [],
    "region": "regions/w-ggy.geojson",
@@ -20228,7 +20228,7 @@
    "kind": "country",
    "bbox": [
     -3.261,
-    4.738,
+    4.737,
     1.185,
     11.147
    ],
@@ -20255,10 +20255,10 @@
    "name": "Guinea",
    "kind": "country",
    "bbox": [
-    -15.081,
+    -15.37,
     7.203,
     -7.679,
-    12.662
+    12.667
    ],
    "packs": [],
    "region": "regions/w-gin.geojson",
@@ -20283,8 +20283,8 @@
    "name": "Guinea-Bissau",
    "kind": "country",
    "bbox": [
-    -16.709,
-    10.929,
+    -16.733,
+    10.861,
     -13.661,
     12.679
    ],
@@ -20297,10 +20297,10 @@
    "name": "Equatorial Guinea",
    "kind": "country",
    "bbox": [
-    5.612,
-    -1.476,
-    11.335,
-    3.769
+    5.519,
+    -1.571,
+    11.431,
+    3.865
    ],
    "packs": [],
    "region": "regions/w-gnq.geojson",
@@ -20311,10 +20311,10 @@
    "name": "Grenada",
    "kind": "country",
    "bbox": [
-    -61.791,
-    12.003,
-    -61.422,
-    12.53
+    -61.889,
+    11.905,
+    -61.324,
+    12.627
    ],
    "packs": [],
    "region": "regions/w-grd.geojson",
@@ -20325,10 +20325,10 @@
    "name": "Greenland",
    "kind": "country",
    "bbox": [
-    -73.057,
-    59.799,
-    -11.396,
-    83.622
+    -73.658,
+    59.569,
+    -10.796,
+    83.742
    ],
    "packs": [],
    "region": "regions/w-grl.geojson",
@@ -20353,9 +20353,9 @@
    "name": "Guam",
    "kind": "country",
    "bbox": [
-    144.624,
-    13.241,
-    144.952,
+    144.614,
+    9.223,
+    145.389,
     13.654
    ],
    "packs": [],
@@ -20370,7 +20370,7 @@
     -61.38,
     1.187,
     -56.482,
-    8.558
+    8.639
    ],
    "packs": [],
    "region": "regions/w-guy.geojson",
@@ -20381,8 +20381,8 @@
    "name": "Hong Kong S.A.R.",
    "kind": "country",
    "bbox": [
-    113.837,
-    22.177,
+    113.808,
+    22.024,
     114.397,
     22.564
    ],
@@ -20395,10 +20395,10 @@
    "name": "Heard Island and McDonald Islands",
    "kind": "country",
    "bbox": [
-    73.236,
-    -53.193,
-    73.812,
-    -52.962
+    72.575,
+    -53.199,
+    73.88,
+    -52.899
    ],
    "packs": [],
    "region": "regions/w-hmd.geojson",
@@ -20410,9 +20410,9 @@
    "kind": "country",
    "bbox": [
     -89.362,
-    12.98,
-    -83.13,
-    17.419
+    12.952,
+    -82.404,
+    17.42
    ],
    "packs": [],
    "region": "regions/w-hnd.geojson",
@@ -20423,10 +20423,10 @@
    "name": "Croatia",
    "kind": "country",
    "bbox": [
-    13.505,
-    42.431,
-    19.405,
-    46.547
+    13.405,
+    42.331,
+    19.505,
+    46.647
    ],
    "packs": [],
    "region": "regions/w-hrv.geojson",
@@ -20437,10 +20437,10 @@
    "name": "Haiti",
    "kind": "country",
    "bbox": [
-    -74.489,
-    18.028,
-    -71.644,
-    20.09
+    -74.583,
+    17.929,
+    -71.544,
+    20.188
    ],
    "packs": [],
    "region": "regions/w-hti.geojson",
@@ -20451,10 +20451,10 @@
    "name": "Isle of Man",
    "kind": "country",
    "bbox": [
-    -4.79,
-    54.057,
-    -4.319,
-    54.416
+    -4.842,
+    54.034,
+    -4.304,
+    54.422
    ],
    "packs": [],
    "region": "regions/w-imn.geojson",
@@ -20465,9 +20465,9 @@
    "name": "British Indian Ocean Territory",
    "kind": "country",
    "bbox": [
-    71.261,
-    -7.432,
-    72.495,
+    71.234,
+    -7.448,
+    72.497,
     -5.227
    ],
    "packs": [],
@@ -20479,10 +20479,10 @@
    "name": "Ireland",
    "kind": "country",
    "bbox": [
-    -10.469,
-    51.446,
+    -10.621,
+    51.385,
     -5.994,
-    55.38
+    55.455
    ],
    "packs": [],
    "region": "regions/w-irl.geojson",
@@ -20494,7 +20494,7 @@
    "kind": "country",
    "bbox": [
     38.863,
-    29.071,
+    29.068,
     48.547,
     37.374
    ],
@@ -20521,10 +20521,10 @@
    "name": "Jamaica",
    "kind": "country",
    "bbox": [
-    -78.375,
-    17.704,
-    -76.198,
-    18.525
+    -78.762,
+    15.807,
+    -75.966,
+    18.529
    ],
    "packs": [],
    "region": "regions/w-jam.geojson",
@@ -20535,10 +20535,10 @@
    "name": "Jersey",
    "kind": "country",
    "bbox": [
-    -2.242,
-    49.171,
-    -2.008,
-    49.267
+    -3.1,
+    47.274,
+    -1.954,
+    49.307
    ],
    "packs": [],
    "region": "regions/w-jey.geojson",
@@ -20549,7 +20549,7 @@
    "name": "Jordan",
    "kind": "country",
    "bbox": [
-    34.96,
+    34.942,
     29.2,
     39.271,
     33.244
@@ -20564,7 +20564,7 @@
    "kind": "country",
    "bbox": [
     33.894,
-    -4.672,
+    -4.728,
     41.885,
     5.03
    ],
@@ -20592,7 +20592,7 @@
    "kind": "country",
    "bbox": [
     102.326,
-    10.418,
+    9.911,
     107.611,
     14.705
    ],
@@ -20605,10 +20605,10 @@
    "name": "Saint Kitts and Nevis",
    "kind": "country",
    "bbox": [
-    -62.861,
-    17.101,
-    -62.537,
-    17.416
+    -62.961,
+    17.001,
+    -62.437,
+    17.513
    ],
    "packs": [],
    "region": "regions/w-kna.geojson",
@@ -20620,8 +20620,8 @@
    "kind": "country",
    "bbox": [
     46.561,
-    28.536,
-    48.433,
+    28.516,
+    48.782,
     30.092
    ],
    "packs": [],
@@ -20661,8 +20661,8 @@
    "name": "Liberia",
    "kind": "country",
    "bbox": [
-    -11.476,
-    4.353,
+    -11.533,
+    4.35,
     -7.384,
     8.553
    ],
@@ -20675,9 +20675,9 @@
    "name": "Libya",
    "kind": "country",
    "bbox": [
-    9.31,
+    9.289,
     19.557,
-    25.153,
+    25.184,
     33.181
    ],
    "packs": [],
@@ -20690,8 +20690,8 @@
    "kind": "country",
    "bbox": [
     -61.079,
-    13.715,
-    -60.883,
+    13.704,
+    -60.869,
     14.112
    ],
    "packs": [],
@@ -20717,10 +20717,10 @@
    "name": "Sri Lanka",
    "kind": "country",
    "bbox": [
-    79.656,
-    5.927,
-    81.89,
-    9.828
+    79.518,
+    5.829,
+    81.99,
+    9.927
    ],
    "packs": [],
    "region": "regions/w-lka.geojson",
@@ -20759,7 +20759,7 @@
    "name": "Latvia",
    "kind": "country",
    "bbox": [
-    20.969,
+    20.965,
     55.678,
     28.217,
     58.075
@@ -20773,10 +20773,10 @@
    "name": "Macao S.A.R",
    "kind": "country",
    "bbox": [
-    113.52,
-    22.105,
-    113.587,
-    22.221
+    113.058,
+    21.995,
+    113.766,
+    22.313
    ],
    "packs": [],
    "region": "regions/w-mac.geojson",
@@ -20801,10 +20801,10 @@
    "name": "Morocco",
    "kind": "country",
    "bbox": [
-    -17.014,
-    21.42,
-    -1.032,
-    35.927
+    -17.114,
+    21.325,
+    -0.935,
+    36.019
    ],
    "packs": [],
    "region": "regions/w-mar.geojson",
@@ -20843,10 +20843,10 @@
    "name": "Maldives",
    "kind": "country",
    "bbox": [
-    72.685,
-    -0.689,
-    73.753,
-    7.107
+    72.488,
+    -0.886,
+    73.948,
+    7.303
    ],
    "packs": [],
    "region": "regions/w-mdv.geojson",
@@ -20857,10 +20857,10 @@
    "name": "Marshall Islands",
    "kind": "country",
    "bbox": [
-    165.282,
-    4.574,
-    172.03,
-    14.611
+    165.182,
+    4.475,
+    172.173,
+    14.707
    ],
    "packs": [],
    "region": "regions/w-mhl.geojson",
@@ -20888,7 +20888,7 @@
     -12.264,
     10.14,
     4.236,
-    24.995
+    25.005
    ],
    "packs": [],
    "region": "regions/w-mli.geojson",
@@ -20902,7 +20902,7 @@
     18.442,
     41.864,
     20.354,
-    43.538
+    43.554
    ],
    "packs": [],
    "region": "regions/w-mne.geojson",
@@ -20927,10 +20927,10 @@
    "name": "Northern Mariana Islands",
    "kind": "country",
    "bbox": [
-    144.902,
-    14.111,
-    145.869,
-    20.555
+    144.882,
+    14.107,
+    146.068,
+    20.557
    ],
    "packs": [],
    "region": "regions/w-mnp.geojson",
@@ -20941,7 +20941,7 @@
    "name": "Mauritania",
    "kind": "country",
    "bbox": [
-    -17.081,
+    -17.109,
     14.734,
     -4.995,
     27.285
@@ -20955,10 +20955,10 @@
    "name": "Montserrat",
    "kind": "country",
    "bbox": [
-    -62.23,
-    16.675,
+    -62.246,
+    16.671,
     -62.141,
-    16.819
+    16.828
    ],
    "packs": [],
    "region": "regions/w-msr.geojson",
@@ -20970,8 +20970,8 @@
    "kind": "country",
    "bbox": [
     56.524,
-    -20.517,
-    63.494,
+    -20.529,
+    63.506,
     -10.324
    ],
    "packs": [],
@@ -20997,10 +20997,10 @@
    "name": "Malaysia",
    "kind": "country",
    "bbox": [
-    99.645,
-    0.857,
-    119.278,
-    7.356
+    99.547,
+    0.758,
+    119.681,
+    8.872
    ],
    "packs": [],
    "region": "regions/w-mys.geojson",
@@ -21025,10 +21025,10 @@
    "name": "New Caledonia",
    "kind": "country",
    "bbox": [
-    163.616,
-    -22.671,
-    171.344,
-    -19.624
+    158.232,
+    -22.886,
+    172.094,
+    -18.022
    ],
    "packs": [],
    "region": "regions/w-ncl.geojson",
@@ -21054,7 +21054,7 @@
    "kind": "country",
    "bbox": [
     167.912,
-    -29.08,
+    -29.14,
     167.996,
     -28.997
    ],
@@ -21067,7 +21067,7 @@
    "name": "Nicaragua",
    "kind": "country",
    "bbox": [
-    -87.686,
+    -87.694,
     10.713,
     -82.726,
     15.016
@@ -21082,9 +21082,9 @@
    "kind": "country",
    "bbox": [
     -169.95,
-    -19.143,
-    -169.783,
-    -18.964
+    -19.159,
+    -169.771,
+    -18.949
    ],
    "packs": [],
    "region": "regions/w-niu.geojson",
@@ -21109,10 +21109,10 @@
    "name": "Oman",
    "kind": "country",
    "bbox": [
-    51.979,
-    16.735,
+    51.817,
+    16.636,
     59.845,
-    26.386
+    26.511
    ],
    "packs": [],
    "region": "regions/w-omn.geojson",
@@ -21138,9 +21138,9 @@
    "kind": "country",
    "bbox": [
     -83.052,
-    7.213,
+    7.2,
     -77.163,
-    9.618
+    9.651
    ],
    "packs": [],
    "region": "regions/w-pan.geojson",
@@ -21152,8 +21152,8 @@
    "kind": "country",
    "bbox": [
     -130.753,
-    -25.077,
-    -124.778,
+    -25.083,
+    -124.768,
     -23.924
    ],
    "packs": [],
@@ -21165,10 +21165,10 @@
    "name": "Palau",
    "kind": "country",
    "bbox": [
-    131.131,
+    131.116,
     2.949,
     134.727,
-    8.097
+    8.176
    ],
    "packs": [],
    "region": "regions/w-plw.geojson",
@@ -21179,10 +21179,10 @@
    "name": "Papua New Guinea",
    "kind": "country",
    "bbox": [
-    140.852,
-    -11.636,
-    155.968,
-    -1.346
+    140.653,
+    -17.407,
+    157.041,
+    -0.752
    ],
    "packs": [],
    "region": "regions/w-png.geojson",
@@ -21193,9 +21193,9 @@
    "name": "Puerto Rico",
    "kind": "country",
    "bbox": [
-    -67.938,
-    17.923,
-    -65.245,
+    -67.955,
+    17.878,
+    -65.217,
     18.523
    ],
    "packs": [],
@@ -21207,8 +21207,8 @@
    "name": "North Korea",
    "kind": "country",
    "bbox": [
-    124.211,
-    37.676,
+    124.177,
+    37.504,
     130.696,
     43.01
    ],
@@ -21235,10 +21235,10 @@
    "name": "French Polynesia",
    "kind": "country",
    "bbox": [
-    -154.537,
-    -27.641,
-    -134.943,
-    -7.95
+    -155.033,
+    -28.141,
+    -134.445,
+    -7.45
    ],
    "packs": [],
    "region": "regions/w-pyf.geojson",
@@ -21249,10 +21249,10 @@
    "name": "Qatar",
    "kind": "country",
    "bbox": [
-    50.758,
+    50.746,
     24.568,
-    51.615,
-    26.16
+    52.421,
+    26.187
    ],
    "packs": [],
    "region": "regions/w-qat.geojson",
@@ -21277,8 +21277,8 @@
    "name": "Saudi Arabia",
    "kind": "country",
    "bbox": [
-    34.579,
-    16.387,
+    34.567,
+    16.137,
     55.638,
     32.12
    ],
@@ -21293,7 +21293,7 @@
    "bbox": [
     21.812,
     8.696,
-    38.593,
+    38.851,
     22.224
    ],
    "packs": [],
@@ -21319,10 +21319,10 @@
    "name": "South Georgia and the Islands",
    "kind": "country",
    "bbox": [
-    -38.087,
+    -42.025,
     -59.473,
     -26.239,
-    -53.973
+    -53.544
    ],
    "packs": [],
    "region": "regions/w-sgs.geojson",
@@ -21333,10 +21333,10 @@
    "name": "Saint Helena",
    "kind": "country",
    "bbox": [
-    -14.418,
-    -40.398,
-    -5.65,
-    -7.878
+    -14.516,
+    -40.495,
+    -5.557,
+    -7.785
    ],
    "packs": [],
    "region": "regions/w-shn.geojson",
@@ -21350,7 +21350,7 @@
     155.508,
     -12.291,
     168.826,
-    -6.603
+    -4.442
    ],
    "packs": [],
    "region": "regions/w-slb.geojson",
@@ -21361,7 +21361,7 @@
    "name": "Sierra Leone",
    "kind": "country",
    "bbox": [
-    -13.287,
+    -13.306,
     6.934,
     -10.282,
     9.996
@@ -21375,9 +21375,9 @@
    "name": "El Salvador",
    "kind": "country",
    "bbox": [
-    -90.112,
-    13.163,
-    -87.693,
+    -90.148,
+    13.072,
+    -87.672,
     14.445
    ],
    "packs": [],
@@ -21404,9 +21404,9 @@
    "kind": "country",
    "bbox": [
     40.967,
-    -1.67,
-    51.403,
-    11.979
+    -1.691,
+    51.419,
+    11.992
    ],
    "packs": [],
    "region": "regions/w-som.geojson",
@@ -21417,10 +21417,10 @@
    "name": "Saint Pierre and Miquelon",
    "kind": "country",
    "bbox": [
-    -56.391,
-    46.753,
-    -56.145,
-    47.141
+    -56.409,
+    46.748,
+    -56.08,
+    47.148
    ],
    "packs": [],
    "region": "regions/w-spm.geojson",
@@ -21459,10 +21459,10 @@
    "name": "São Tomé and Principe",
    "kind": "country",
    "bbox": [
-    6.462,
+    6.459,
     0.024,
-    7.463,
-    1.7
+    7.466,
+    1.73
    ],
    "packs": [],
    "region": "regions/w-stp.geojson",
@@ -21473,10 +21473,10 @@
    "name": "Suriname",
    "kind": "country",
    "bbox": [
-    -58.055,
-    1.847,
-    -53.986,
-    6.004
+    -58.251,
+    1.647,
+    -53.788,
+    6.223
    ],
    "packs": [],
    "region": "regions/w-sur.geojson",
@@ -21529,10 +21529,10 @@
    "name": "Sint Maarten",
    "kind": "country",
    "bbox": [
-    -63.119,
-    18.019,
-    -63.018,
-    18.062
+    -63.214,
+    17.92,
+    -62.894,
+    18.162
    ],
    "packs": [],
    "region": "regions/w-sxm.geojson",
@@ -21543,10 +21543,10 @@
    "name": "Seychelles",
    "kind": "country",
    "bbox": [
-    46.207,
-    -9.756,
-    56.287,
-    -3.791
+    46.107,
+    -10.114,
+    56.385,
+    -3.692
    ],
    "packs": [],
    "region": "regions/w-syc.geojson",
@@ -21571,10 +21571,10 @@
    "name": "Turks and Caicos Islands",
    "kind": "country",
    "bbox": [
-    -72.481,
-    21.29,
-    -71.129,
-    21.959
+    -72.581,
+    21.168,
+    -71.04,
+    22.059
    ],
    "packs": [],
    "region": "regions/w-tca.geojson",
@@ -21585,10 +21585,10 @@
    "name": "Chad",
    "kind": "country",
    "bbox": [
-    13.449,
+    13.387,
     7.458,
-    23.984,
-    23.422
+    23.986,
+    23.446
    ],
    "packs": [],
    "region": "regions/w-tcd.geojson",
@@ -21615,7 +21615,7 @@
    "bbox": [
     67.344,
     36.679,
-    75.132,
+    75.159,
     41.032
    ],
    "packs": [],
@@ -21641,10 +21641,10 @@
    "name": "East Timor",
    "kind": "country",
    "bbox": [
-    124.03,
-    -9.501,
-    127.313,
-    -8.135
+    123.937,
+    -9.601,
+    127.411,
+    -8.037
    ],
    "packs": [],
    "region": "regions/w-tls.geojson",
@@ -21655,10 +21655,10 @@
    "name": "Tonga",
    "kind": "country",
    "bbox": [
-    -176.219,
-    -22.339,
-    -173.914,
-    -15.56
+    -176.313,
+    -22.433,
+    -173.816,
+    -15.462
    ],
    "packs": [],
    "region": "regions/w-ton.geojson",
@@ -21669,10 +21669,10 @@
    "name": "Trinidad and Tobago",
    "kind": "country",
    "bbox": [
-    -61.919,
-    10.042,
-    -60.522,
-    11.351
+    -62.019,
+    9.942,
+    -60.426,
+    11.447
    ],
    "packs": [],
    "region": "regions/w-tto.geojson",
@@ -21686,7 +21686,7 @@
     7.48,
     30.229,
     11.564,
-    37.34
+    37.565
    ],
    "packs": [],
    "region": "regions/w-tun.geojson",
@@ -21697,10 +21697,10 @@
    "name": "Tuvalu",
    "kind": "country",
    "bbox": [
-    176.125,
-    -9.421,
-    179.907,
-    -5.678
+    176.028,
+    -9.521,
+    180.006,
+    -5.58
    ],
    "packs": [],
    "region": "regions/w-tuv.geojson",
@@ -21712,9 +21712,9 @@
    "kind": "country",
    "bbox": [
     118.28,
-    21.929,
-    121.998,
-    25.279
+    21.754,
+    122.112,
+    25.637
    ],
    "packs": [],
    "region": "regions/w-twn.geojson",
@@ -21728,7 +21728,7 @@
     29.551,
     -1.473,
     35.001,
-    4.188
+    4.223
    ],
    "packs": [],
    "region": "regions/w-uga.geojson",
@@ -21739,8 +21739,8 @@
    "name": "Uruguay",
    "kind": "country",
    "bbox": [
-    -58.438,
-    -34.97,
+    -58.549,
+    -35.035,
     -53.12,
     -30.097
    ],
@@ -21781,10 +21781,10 @@
    "name": "Saint Vincent and the Grenadines",
    "kind": "country",
    "bbox": [
-    -61.46,
-    12.585,
-    -61.124,
-    13.381
+    -61.556,
+    12.494,
+    -61.024,
+    13.471
    ],
    "packs": [],
    "region": "regions/w-vct.geojson",
@@ -21809,10 +21809,10 @@
    "name": "British Virgin Islands",
    "kind": "country",
    "bbox": [
-    -64.774,
-    18.335,
-    -64.271,
-    18.746
+    -64.854,
+    18.302,
+    -64.268,
+    18.75
    ],
    "packs": [],
    "region": "regions/w-vgb.geojson",
@@ -21823,10 +21823,10 @@
    "name": "United States Virgin Islands",
    "kind": "country",
    "bbox": [
-    -65.041,
-    17.683,
+    -65.105,
+    17.671,
     -64.559,
-    18.387
+    18.419
    ],
    "packs": [],
    "region": "regions/w-vir.geojson",
@@ -21838,8 +21838,8 @@
    "kind": "country",
    "bbox": [
     166.521,
-    -20.253,
-    169.899,
+    -20.256,
+    170.242,
     -13.065
    ],
    "packs": [],
@@ -21851,10 +21851,10 @@
    "name": "Wallis and Futuna",
    "kind": "country",
    "bbox": [
-    -178.186,
-    -14.319,
-    -176.126,
-    -13.209
+    -178.283,
+    -14.419,
+    -176.026,
+    -13.109
    ],
    "packs": [],
    "region": "regions/w-wlf.geojson",
@@ -21865,10 +21865,10 @@
    "name": "Samoa",
    "kind": "country",
    "bbox": [
-    -172.767,
-    -14.053,
-    -171.438,
-    -13.463
+    -172.866,
+    -14.151,
+    -171.343,
+    -13.368
    ],
    "packs": [],
    "region": "regions/w-wsm.geojson",
@@ -21879,9 +21879,9 @@
    "name": "Yemen",
    "kind": "country",
    "bbox": [
-    42.546,
-    12.111,
-    54.527,
+    41.812,
+    12.108,
+    54.54,
     18.996
    ],
    "packs": [],
@@ -21896,7 +21896,7 @@
     21.98,
     -18.067,
     33.674,
-    -8.22
+    -8.195
    ],
    "packs": [],
    "region": "regions/w-zmb.geojson",
@@ -21991,7 +21991,7 @@
    "kind": "region",
    "bbox": [
     -73.577,
-    -52.395,
+    -52.401,
     -62.798,
     -36.125
    ],
@@ -22004,10 +22004,10 @@
    "name": "Argentina: Tierra del Fuego",
    "kind": "region",
    "bbox": [
-    -68.658,
-    -55.056,
-    -63.808,
-    -52.636
+    -69.005,
+    -55.156,
+    -63.709,
+    -52.536
    ],
    "packs": [],
    "region": "regions/p-arg-5.geojson",
@@ -22020,7 +22020,7 @@
    "bbox": [
     137.996,
     -19.209,
-    147.052,
+    149.624,
     -9.236
    ],
    "packs": [],
@@ -22035,7 +22035,7 @@
     128.996,
     -38.075,
     141.004,
-    -10.964
+    -10.902
    ],
    "packs": [],
    "region": "regions/p-aus-2.geojson",
@@ -22046,10 +22046,10 @@
    "name": "Australia: Queensland (part 1 of 2, south to north)",
    "kind": "region",
    "bbox": [
-    137.996,
-    -29.175,
-    153.553,
-    -19.201
+    137.796,
+    -29.374,
+    155.794,
+    -16.108
    ],
    "packs": [],
    "region": "regions/p-aus-3.geojson",
@@ -22061,9 +22061,9 @@
    "kind": "region",
    "bbox": [
     112.915,
-    -35.142,
+    -35.196,
     129.004,
-    -13.72
+    -13.685
    ],
    "packs": [],
    "region": "regions/p-aus-4.geojson",
@@ -22090,7 +22090,7 @@
    "bbox": [
     147.311,
     -37.514,
-    153.635,
+    153.642,
     -28.145
    ],
    "packs": [],
@@ -22102,10 +22102,10 @@
    "name": "Australia: Lord Howe Island",
    "kind": "region",
    "bbox": [
-    159.04,
-    -31.597,
-    159.111,
-    -31.515
+    159.033,
+    -31.603,
+    159.113,
+    -31.482
    ],
    "packs": [],
    "region": "regions/p-aus-7.geojson",
@@ -22117,7 +22117,7 @@
    "kind": "region",
    "bbox": [
     140.963,
-    -39.149,
+    -39.526,
     149.976,
     -33.983
    ],
@@ -22146,8 +22146,8 @@
    "bbox": [
     150.609,
     -35.203,
-    150.774,
-    -35.116
+    150.776,
+    -35.109
    ],
    "packs": [],
    "region": "regions/p-aus-10.geojson",
@@ -22158,10 +22158,10 @@
    "name": "Australia: Tasmania",
    "kind": "region",
    "bbox": [
-    143.833,
-    -43.645,
-    148.488,
-    -39.568
+    143.815,
+    -43.864,
+    148.501,
+    -39.431
    ],
    "packs": [],
    "region": "regions/p-aus-11.geojson",
@@ -22172,10 +22172,10 @@
    "name": "Australia: Macquarie Island",
    "kind": "region",
    "bbox": [
-    158.828,
-    -54.754,
-    158.966,
-    -54.465
+    158.672,
+    -55.127,
+    159.002,
+    -54.352
    ],
    "packs": [],
    "region": "regions/p-aus-12.geojson",
@@ -22242,10 +22242,10 @@
    "name": "Belgium: Hainaut and West Flanders",
    "kind": "region",
    "bbox": [
-    2.518,
+    2.49,
     49.93,
     4.62,
-    51.379
+    51.533
    ],
    "packs": [],
    "region": "regions/p-bel-1.geojson",
@@ -22315,7 +22315,7 @@
     26.166,
     51.231,
     32.724,
-    56.161
+    56.185
    ],
    "packs": [],
    "region": "regions/p-blr-3.geojson",
@@ -22357,7 +22357,7 @@
     -45.985,
     -11.573,
     -34.801,
-    -2.741
+    -2.715
    ],
    "packs": [],
    "region": "regions/p-bra-3.geojson",
@@ -22371,7 +22371,7 @@
     -41.453,
     -8.287,
     -29.341,
-    0.895
+    0.922
    ],
    "packs": [],
    "region": "regions/p-bra-4.geojson",
@@ -22384,7 +22384,7 @@
    "bbox": [
     -46.576,
     -18.327,
-    -37.357,
+    -37.306,
     -8.525
    ],
    "packs": [],
@@ -22454,7 +22454,7 @@
    "bbox": [
     -41.886,
     -21.278,
-    -28.873,
+    -28.844,
     -17.872
    ],
    "packs": [],
@@ -22509,7 +22509,7 @@
    "kind": "region",
    "bbox": [
     -44.869,
-    -23.357,
+    -23.371,
     -40.955,
     -20.773
    ],
@@ -22538,7 +22538,7 @@
    "bbox": [
     -53.846,
     -29.359,
-    -48.373,
+    -48.324,
     -25.968
    ],
    "packs": [],
@@ -22551,9 +22551,9 @@
    "kind": "region",
    "bbox": [
     -96.154,
-    80.516,
+    80.514,
     -61.081,
-    83.121
+    83.141
    ],
    "packs": [],
    "region": "regions/p-can-1.geojson",
@@ -22564,10 +22564,10 @@
    "name": "Canada: Northwest Territories (part 4 of 4, south to north)",
    "kind": "region",
    "bbox": [
-    -124.791,
+    -125.07,
     74.073,
-    -110.0,
-    78.77
+    -109.993,
+    78.807
    ],
    "packs": [],
    "region": "regions/p-can-2.geojson",
@@ -22579,9 +22579,9 @@
    "kind": "region",
    "bbox": [
     -110.008,
-    75.315,
-    -76.776,
-    77.924
+    75.24,
+    -76.637,
+    78.302
    ],
    "packs": [],
    "region": "regions/p-can-3.geojson",
@@ -22593,9 +22593,9 @@
    "kind": "region",
    "bbox": [
     -110.008,
-    77.916,
-    -69.153,
-    80.524
+    77.819,
+    -69.085,
+    80.551
    ],
    "packs": [],
    "region": "regions/p-can-4.geojson",
@@ -22607,9 +22607,9 @@
    "kind": "region",
    "bbox": [
     -135.845,
-    69.379,
-    -109.996,
-    74.081
+    69.263,
+    -109.994,
+    74.149
    ],
    "packs": [],
    "region": "regions/p-can-5.geojson",
@@ -22620,10 +22620,10 @@
    "name": "Canada: Nunavut (part 9 of 12, south to north)",
    "kind": "region",
    "bbox": [
-    -110.008,
-    72.715,
-    -76.054,
-    75.323
+    -110.052,
+    72.627,
+    -76.046,
+    75.339
    ],
    "packs": [],
    "region": "regions/p-can-6.geojson",
@@ -22635,9 +22635,9 @@
    "kind": "region",
    "bbox": [
     -110.008,
-    70.114,
-    -95.829,
-    72.722
+    70.081,
+    -95.808,
+    72.911
    ],
    "packs": [],
    "region": "regions/p-can-7a.geojson",
@@ -22649,9 +22649,9 @@
    "kind": "region",
    "bbox": [
     -95.837,
-    70.114,
+    70.086,
     -81.654,
-    72.722
+    72.777
    ],
    "packs": [],
    "region": "regions/p-can-7b.geojson",
@@ -22663,9 +22663,9 @@
    "kind": "region",
    "bbox": [
     -81.662,
-    70.114,
-    -67.484,
-    72.722
+    69.967,
+    -67.256,
+    72.733
    ],
    "packs": [],
    "region": "regions/p-can-7c.geojson",
@@ -22679,7 +22679,7 @@
     -136.449,
     64.686,
     -122.064,
-    69.387
+    69.395
    ],
    "packs": [],
    "region": "regions/p-can-8a.geojson",
@@ -22705,8 +22705,8 @@
    "kind": "region",
    "bbox": [
     -120.685,
-    67.513,
-    -101.704,
+    67.497,
+    -101.628,
     70.122
    ],
    "packs": [],
@@ -22718,10 +22718,10 @@
    "name": "Canada: Nunavut (part 7 of 12, south to north) (2 of 3)",
    "kind": "region",
    "bbox": [
-    -101.712,
+    -101.721,
     67.513,
-    -82.727,
-    70.122
+    -82.471,
+    70.211
    ],
    "packs": [],
    "region": "regions/p-can-9b.geojson",
@@ -22732,10 +22732,10 @@
    "name": "Canada: Nunavut (part 7 of 12, south to north) (3 of 3)",
    "kind": "region",
    "bbox": [
-    -82.735,
-    67.513,
-    -63.754,
-    70.122
+    -82.744,
+    67.433,
+    -63.726,
+    70.166
    ],
    "packs": [],
    "region": "regions/p-can-9c.geojson",
@@ -22749,7 +22749,7 @@
     -119.115,
     64.913,
     -104.648,
-    67.522
+    67.62
    ],
    "packs": [],
    "region": "regions/p-can-10a.geojson",
@@ -22762,8 +22762,8 @@
    "bbox": [
     -104.656,
     64.913,
-    -90.185,
-    67.522
+    -90.103,
+    67.624
    ],
    "packs": [],
    "region": "regions/p-can-10b.geojson",
@@ -22775,9 +22775,9 @@
    "kind": "region",
    "bbox": [
     -90.193,
-    64.913,
-    -75.722,
-    67.522
+    64.891,
+    -75.37,
+    67.633
    ],
    "packs": [],
    "region": "regions/p-can-10c.geojson",
@@ -22789,9 +22789,9 @@
    "kind": "region",
    "bbox": [
     -75.73,
-    64.913,
-    -61.264,
-    67.522
+    64.868,
+    -61.256,
+    67.538
    ],
    "packs": [],
    "region": "regions/p-can-10d.geojson",
@@ -22846,8 +22846,8 @@
    "bbox": [
     -102.008,
     59.712,
-    -64.418,
-    62.321
+    -64.38,
+    62.367
    ],
    "packs": [],
    "region": "regions/p-can-13.geojson",
@@ -22873,7 +22873,7 @@
    "kind": "region",
    "bbox": [
     -94.219,
-    62.313,
+    62.257,
     -79.356,
     64.921
    ],
@@ -22887,9 +22887,9 @@
    "kind": "region",
    "bbox": [
     -78.548,
-    62.313,
+    62.268,
     -63.52,
-    64.921
+    64.996
    ],
    "packs": [],
    "region": "regions/p-can-14c.geojson",
@@ -22900,8 +22900,8 @@
    "name": "Canada: Québec (part 7 of 7, south to north)",
    "kind": "region",
    "bbox": [
-    -78.201,
-    60.079,
+    -78.23,
+    60.064,
     -64.527,
     62.598
    ],
@@ -22928,10 +22928,10 @@
    "name": "Canada: British Columbia (part 2 of 5, west to east)",
    "kind": "region",
    "bbox": [
-    -134.062,
-    51.943,
-    -129.048,
-    60.004
+    -134.162,
+    51.843,
+    -128.856,
+    60.104
    ],
    "packs": [],
    "region": "regions/p-can-17.geojson",
@@ -22970,9 +22970,9 @@
    "name": "Canada: Nunavut (part 2 of 12, south to north)",
    "kind": "region",
    "bbox": [
-    -80.109,
-    54.776,
-    -76.612,
+    -80.158,
+    54.719,
+    -76.61,
     57.12
    ],
    "packs": [],
@@ -22984,10 +22984,10 @@
    "name": "Canada: Nunavut (part 3 of 12, south to north)",
    "kind": "region",
    "bbox": [
-    -80.592,
-    57.112,
-    -76.65,
-    59.72
+    -80.687,
+    56.904,
+    -76.639,
+    59.79
    ],
    "packs": [],
    "region": "regions/p-can-21.geojson",
@@ -22998,10 +22998,10 @@
    "name": "Canada: Québec (part 6 of 7, south to north)",
    "kind": "region",
    "bbox": [
-    -78.577,
-    57.565,
+    -78.757,
+    57.551,
     -63.48,
-    60.087
+    60.182
    ],
    "packs": [],
    "region": "regions/p-can-22.geojson",
@@ -23012,10 +23012,10 @@
    "name": "Canada: Québec (part 5 of 7, south to north)",
    "kind": "region",
    "bbox": [
-    -78.349,
+    -78.376,
     55.05,
     -63.326,
-    57.573
+    57.862
    ],
    "packs": [],
    "region": "regions/p-can-23.geojson",
@@ -23027,7 +23027,7 @@
    "kind": "region",
    "bbox": [
     -67.812,
-    53.492,
+    53.48,
     -55.814,
     60.377
    ],
@@ -23040,10 +23040,10 @@
    "name": "Canada: British Columbia (part 3 of 5, west to east) (1 of 3)",
    "kind": "region",
    "bbox": [
-    -128.72,
+    -129.099,
     48.404,
     -124.042,
-    52.275
+    52.311
    ],
    "packs": [],
    "region": "regions/p-can-25a.geojson",
@@ -23055,7 +23055,7 @@
    "kind": "region",
    "bbox": [
     -129.056,
-    52.267,
+    52.255,
     -124.042,
     56.142
    ],
@@ -23208,10 +23208,10 @@
    "name": "Canada: Ontario (part 4 of 5, south to north) (2 of 2)",
    "kind": "region",
    "bbox": [
-    -87.341,
-    50.781,
-    -79.517,
-    53.829
+    -87.441,
+    50.681,
+    -79.417,
+    54.005
    ],
    "packs": [],
    "region": "regions/p-can-32b.geojson",
@@ -23237,9 +23237,9 @@
    "kind": "region",
    "bbox": [
     -82.067,
-    51.915,
-    -78.703,
-    54.378
+    51.825,
+    -78.624,
+    54.477
    ],
    "packs": [],
    "region": "regions/p-can-34.geojson",
@@ -23250,8 +23250,8 @@
    "name": "Canada: Québec (part 4 of 7, south to north)",
    "kind": "region",
    "bbox": [
-    -79.77,
-    52.535,
+    -79.949,
+    52.519,
     -63.375,
     55.058
    ],
@@ -23267,7 +23267,7 @@
     -79.564,
     50.021,
     -57.096,
-    52.543
+    52.556
    ],
    "packs": [],
    "region": "regions/p-can-36.geojson",
@@ -23279,9 +23279,9 @@
    "kind": "region",
    "bbox": [
     -67.389,
-    46.614,
+    46.607,
     -52.613,
-    53.5
+    53.548
    ],
    "packs": [],
    "region": "regions/p-can-37.geojson",
@@ -23322,7 +23322,7 @@
    "bbox": [
     -86.967,
     44.701,
-    -74.342,
+    -73.995,
     47.749
    ],
    "packs": [],
@@ -23336,7 +23336,7 @@
    "bbox": [
     -79.584,
     44.995,
-    -70.623,
+    -70.605,
     47.514
    ],
    "packs": [],
@@ -23348,10 +23348,10 @@
    "name": "Canada: Québec (part 1 of 7, south to north) (2 of 2)",
    "kind": "region",
    "bbox": [
-    -70.631,
+    -70.851,
     45.611,
     -61.67,
-    47.514
+    47.543
    ],
    "packs": [],
    "region": "regions/p-can-40b.geojson",
@@ -23364,7 +23364,7 @@
    "bbox": [
     -79.563,
     47.506,
-    -70.466,
+    -69.995,
     50.029
    ],
    "packs": [],
@@ -23378,7 +23378,7 @@
    "bbox": [
     -70.474,
     47.506,
-    -61.378,
+    -61.14,
     50.029
    ],
    "packs": [],
@@ -23391,8 +23391,8 @@
    "kind": "region",
    "bbox": [
     -69.068,
-    43.418,
-    -59.685,
+    43.386,
+    -59.637,
     48.079
    ],
    "packs": [],
@@ -23405,7 +23405,7 @@
    "kind": "region",
    "bbox": [
     -64.421,
-    45.947,
+    45.946,
     -61.973,
     47.071
    ],
@@ -23488,7 +23488,7 @@
    "name": "Chile: Bío-Bío and 4 more",
    "kind": "region",
    "bbox": [
-    -73.957,
+    -73.964,
     -40.68,
     -70.353,
     -34.757
@@ -23502,9 +23502,9 @@
    "name": "Chile: Magallanes y Antártica Chilena and 2 more",
    "kind": "region",
    "bbox": [
-    -75.715,
-    -55.922,
-    -66.417,
+    -75.757,
+    -56.542,
+    -66.412,
     -40.269
    ],
    "packs": [],
@@ -23559,7 +23559,7 @@
    "kind": "region",
    "bbox": [
     118.844,
-    38.717,
+    38.669,
     131.285,
     46.296
    ],
@@ -23630,8 +23630,8 @@
    "bbox": [
     114.83,
     34.395,
-    122.693,
-    38.4
+    122.709,
+    38.413
    ],
    "packs": [],
    "region": "regions/p-chn-9.geojson",
@@ -23685,8 +23685,8 @@
    "kind": "region",
    "bbox": [
     116.373,
-    30.687,
-    121.991,
+    30.552,
+    122.262,
     35.117
    ],
    "packs": [],
@@ -23713,7 +23713,7 @@
    "kind": "region",
    "bbox": [
     104.479,
-    21.017,
+    20.899,
     114.238,
     30.102
    ],
@@ -23726,10 +23726,10 @@
    "name": "China: Jiangxi and Fujian",
    "kind": "region",
    "bbox": [
-    113.555,
-    23.569,
-    120.433,
-    30.061
+    113.159,
+    23.169,
+    120.861,
+    30.46
    ],
    "packs": [],
    "region": "regions/p-chn-16.geojson",
@@ -23742,7 +23742,7 @@
    "bbox": [
     117.996,
     27.178,
-    122.535,
+    123.166,
     31.182
    ],
    "packs": [],
@@ -23769,7 +23769,7 @@
    "kind": "region",
    "bbox": [
     109.657,
-    20.234,
+    20.218,
     117.179,
     25.521
    ],
@@ -23784,8 +23784,8 @@
    "bbox": [
     108.611,
     18.165,
-    111.039,
-    20.168
+    111.277,
+    20.171
    ],
    "packs": [],
    "region": "regions/p-chn-20.geojson",
@@ -23799,7 +23799,7 @@
     111.189,
     15.771,
     112.739,
-    16.937
+    17.07
    ],
    "packs": [],
    "region": "regions/p-chn-21.geojson",
@@ -23810,7 +23810,7 @@
    "name": "Cameroon: Adamaoua and 4 more",
    "kind": "region",
    "bbox": [
-    8.501,
+    8.495,
     3.918,
     15.685,
     13.085
@@ -23880,10 +23880,10 @@
    "name": "Colombia: San Andrés y Providencia",
    "kind": "region",
    "bbox": [
-    -81.728,
-    12.498,
-    -80.085,
-    13.582
+    -81.845,
+    12.156,
+    -79.716,
+    15.89
    ],
    "packs": [],
    "region": "regions/p-col-1.geojson",
@@ -23894,10 +23894,10 @@
    "name": "Colombia: Antioquia and 16 more",
    "kind": "region",
    "bbox": [
-    -77.9,
+    -77.922,
     2.887,
-    -71.103,
-    12.472
+    -70.85,
+    12.496
    ],
    "packs": [],
    "region": "regions/p-col-2.geojson",
@@ -23911,7 +23911,7 @@
     -81.62,
     3.955,
     -81.576,
-    3.995
+    4.018
    ],
    "packs": [],
    "region": "regions/p-col-3.geojson",
@@ -24034,7 +24034,7 @@
    "name": "Germany: Niedersachsen (part 1 of 2, west to east)",
    "kind": "region",
    "bbox": [
-    6.655,
+    6.64,
     52.035,
     9.124,
     53.897
@@ -24090,7 +24090,7 @@
    "name": "Germany: Schleswig-Holstein and Hamburg",
    "kind": "region",
    "bbox": [
-    7.876,
+    7.857,
     53.36,
     11.318,
     55.069
@@ -24289,7 +24289,7 @@
     -2.227,
     34.065,
     4.651,
-    36.921
+    36.927
    ],
    "packs": [],
    "region": "regions/p-dza-1.geojson",
@@ -24454,7 +24454,7 @@
    "name": "Spain: Baleares",
    "kind": "region",
    "bbox": [
-    1.208,
+    1.154,
     38.635,
     4.341,
     40.083
@@ -24496,10 +24496,10 @@
    "name": "Finland: Lapland",
    "kind": "region",
    "bbox": [
-    20.619,
-    65.588,
+    20.507,
+    65.366,
     30.013,
-    70.079
+    70.091
    ],
    "packs": [],
    "region": "regions/p-fin-1.geojson",
@@ -24510,8 +24510,8 @@
    "name": "Finland: Finland Proper and 2 more",
    "kind": "region",
    "bbox": [
-    21.182,
-    59.847,
+    20.983,
+    59.672,
     24.587,
     63.494
    ],
@@ -24538,8 +24538,8 @@
    "name": "Finland: Uusimaa and 2 more",
    "kind": "region",
    "bbox": [
-    22.884,
-    59.807,
+    22.736,
+    59.796,
     28.008,
     61.802
    ],
@@ -24552,7 +24552,7 @@
    "name": "Finland: Northern Ostrobothnia and 3 more",
    "kind": "region",
    "bbox": [
-    21.061,
+    20.638,
     61.447,
     30.12,
     66.488
@@ -24595,9 +24595,9 @@
    "kind": "region",
    "bbox": [
     -2.116,
-    59.51,
+    59.508,
     -0.751,
-    60.852
+    60.864
    ],
    "packs": [],
    "region": "regions/p-gbr-1.geojson",
@@ -24610,8 +24610,8 @@
    "bbox": [
     -13.694,
     56.938,
-    -6.147,
-    58.516
+    -5.806,
+    59.138
    ],
    "packs": [],
    "region": "regions/p-gbr-2.geojson",
@@ -24622,10 +24622,10 @@
    "name": "United Kingdom: Highland and 8 more",
    "kind": "region",
    "bbox": [
-    -6.994,
-    55.293,
+    -7.122,
+    55.271,
     -3.015,
-    58.681
+    59.092
    ],
    "packs": [],
    "region": "regions/p-gbr-3.geojson",
@@ -24664,8 +24664,8 @@
    "name": "United Kingdom: Cumbria and 18 more",
    "kind": "region",
    "bbox": [
-    -5.185,
-    54.06,
+    -5.191,
+    54.041,
     -0.775,
     55.957
    ],
@@ -24679,8 +24679,8 @@
    "kind": "region",
    "bbox": [
     -8.178,
-    54.032,
-    -5.427,
+    54.017,
+    -5.424,
     55.315
    ],
    "packs": [],
@@ -24692,10 +24692,10 @@
    "name": "United Kingdom: Devon and 8 more",
    "kind": "region",
    "bbox": [
-    -5.72,
-    49.955,
+    -5.751,
+    49.952,
     -2.232,
-    51.677
+    51.679
    ],
    "packs": [],
    "region": "regions/p-gbr-8.geojson",
@@ -24706,10 +24706,10 @@
    "name": "United Kingdom: Powys and 21 more",
    "kind": "region",
    "bbox": [
-    -5.315,
+    -5.673,
     51.38,
     -2.346,
-    53.431
+    53.44
    ],
    "packs": [],
    "region": "regions/p-gbr-9.geojson",
@@ -24735,7 +24735,7 @@
    "kind": "region",
    "bbox": [
     -2.953,
-    50.524,
+    50.51,
     -0.647,
     52.965
    ],
@@ -24762,8 +24762,8 @@
    "name": "United Kingdom: Isle of Wight",
    "kind": "region",
    "bbox": [
-    -1.573,
-    50.578,
+    -1.596,
+    50.571,
     -1.058,
     50.777
    ],
@@ -24819,8 +24819,8 @@
    "kind": "region",
    "bbox": [
     -0.957,
-    50.726,
-    1.452,
+    50.096,
+    1.554,
     52.089
    ],
    "packs": [],
@@ -24832,10 +24832,10 @@
    "name": "United Kingdom: Isles of Scilly",
    "kind": "region",
    "bbox": [
-    -6.353,
-    49.906,
-    -6.28,
-    49.968
+    -6.449,
+    49.859,
+    -6.239,
+    49.986
    ],
    "packs": [],
    "region": "regions/p-gbr-18.geojson",
@@ -24847,7 +24847,7 @@
    "kind": "region",
    "bbox": [
     19.996,
-    37.959,
+    37.927,
     26.641,
     41.755
    ],
@@ -24860,9 +24860,9 @@
    "name": "Greece: Ionioi Nisoi",
    "kind": "region",
    "bbox": [
-    19.622,
-    37.648,
-    21.0,
+    19.585,
+    37.236,
+    21.026,
     39.828
    ],
    "packs": [],
@@ -24874,9 +24874,9 @@
    "name": "Greece: Peloponnisos and 3 more",
    "kind": "region",
    "bbox": [
-    20.725,
+    20.71,
     35.825,
-    24.099,
+    24.337,
     40.178
    ],
    "packs": [],
@@ -24888,10 +24888,10 @@
    "name": "Greece: Kriti",
    "kind": "region",
    "bbox": [
-    23.514,
-    34.811,
-    26.325,
-    35.691
+    23.469,
+    34.797,
+    26.475,
+    35.87
    ],
    "packs": [],
    "region": "regions/p-grc-4.geojson",
@@ -24902,7 +24902,7 @@
    "name": "Greece: Voreio Aigaio",
    "kind": "region",
    "bbox": [
-    24.97,
+    24.967,
     37.509,
     27.072,
     40.04
@@ -24916,9 +24916,9 @@
    "name": "Greece: Notio Aigaio",
    "kind": "region",
    "bbox": [
-    24.271,
-    35.345,
-    28.244,
+    24.137,
+    35.336,
+    28.252,
     38.004
    ],
    "packs": [],
@@ -24972,10 +24972,10 @@
    "name": "Indonesia: Kepulauan Riau",
    "kind": "region",
    "bbox": [
-    103.311,
-    -0.666,
-    109.118,
-    4.776
+    103.216,
+    -0.855,
+    109.212,
+    4.875
    ],
    "packs": [],
    "region": "regions/p-idn-1.geojson",
@@ -24986,10 +24986,10 @@
    "name": "Indonesia: Maluku Utara",
    "kind": "region",
    "bbox": [
-    124.297,
-    -2.478,
-    129.576,
-    2.638
+    124.141,
+    -2.578,
+    129.927,
+    2.737
    ],
    "packs": [],
    "region": "regions/p-idn-2.geojson",
@@ -25000,10 +25000,10 @@
    "name": "Indonesia: Sumatera Utara and 7 more",
    "kind": "region",
    "bbox": [
-    95.009,
-    -5.934,
-    106.084,
-    5.914
+    94.914,
+    -6.022,
+    106.499,
+    6.081
    ],
    "packs": [],
    "region": "regions/p-idn-3.geojson",
@@ -25014,10 +25014,10 @@
    "name": "Indonesia: Bangka-Belitung",
    "kind": "region",
    "bbox": [
-    105.121,
-    -3.246,
-    108.298,
-    -1.485
+    105.105,
+    -3.807,
+    108.873,
+    -0.905
    ],
    "packs": [],
    "region": "regions/p-idn-4.geojson",
@@ -25028,9 +25028,9 @@
    "name": "Indonesia: Kalimantan Timur and 3 more",
    "kind": "region",
    "bbox": [
-    108.673,
-    -4.832,
-    119.016,
+    108.595,
+    -5.465,
+    119.041,
     4.401
    ],
    "packs": [],
@@ -25042,10 +25042,10 @@
    "name": "Indonesia: Sulawesi Selatan and 5 more",
    "kind": "region",
    "bbox": [
-    118.753,
-    -7.421,
-    127.15,
-    5.569
+    117.648,
+    -7.521,
+    127.249,
+    5.663
    ],
    "packs": [],
    "region": "regions/p-idn-6.geojson",
@@ -25056,10 +25056,10 @@
    "name": "Indonesia: Maluku",
    "kind": "region",
    "bbox": [
-    125.77,
+    125.719,
     -8.355,
-    134.892,
-    -2.776
+    134.912,
+    -2.722
    ],
    "packs": [],
    "region": "regions/p-idn-7.geojson",
@@ -25070,10 +25070,10 @@
    "name": "Indonesia: Papua and Papua Barat",
    "kind": "region",
    "bbox": [
-    129.711,
+    129.296,
     -9.11,
     140.981,
-    1.08
+    1.085
    ],
    "packs": [],
    "region": "regions/p-idn-8.geojson",
@@ -25084,10 +25084,10 @@
    "name": "Indonesia: Jawa Barat and 2 more",
    "kind": "region",
    "bbox": [
-    105.114,
+    105.096,
     -7.822,
     108.899,
-    -5.877
+    -5.449
    ],
    "packs": [],
    "region": "regions/p-idn-9.geojson",
@@ -25098,10 +25098,10 @@
    "name": "Indonesia: Jawa Tengah and Yogyakarta",
    "kind": "region",
    "bbox": [
-    108.543,
-    -8.23,
-    111.677,
-    -5.828
+    108.447,
+    -8.329,
+    111.775,
+    -5.722
    ],
    "packs": [],
    "region": "regions/p-idn-10.geojson",
@@ -25113,9 +25113,9 @@
    "kind": "region",
    "bbox": [
     110.94,
-    -8.782,
-    115.9,
-    -5.722
+    -8.784,
+    116.274,
+    -5.529
    ],
    "packs": [],
    "region": "regions/p-idn-11.geojson",
@@ -25126,10 +25126,10 @@
    "name": "Indonesia: Bali",
    "kind": "region",
    "bbox": [
-    114.444,
-    -8.855,
-    115.718,
-    -8.051
+    114.345,
+    -8.954,
+    115.815,
+    -7.953
    ],
    "packs": [],
    "region": "regions/p-idn-12.geojson",
@@ -25140,10 +25140,10 @@
    "name": "Indonesia: Nusa Tenggara Barat",
    "kind": "region",
    "bbox": [
-    115.825,
+    115.818,
     -9.111,
-    119.208,
-    -8.079
+    119.275,
+    -6.679
    ],
    "packs": [],
    "region": "regions/p-idn-13.geojson",
@@ -25155,9 +25155,9 @@
    "kind": "region",
    "bbox": [
     118.931,
-    -10.927,
+    -12.535,
     125.166,
-    -8.066
+    -7.774
    ],
    "packs": [],
    "region": "regions/p-idn-14.geojson",
@@ -25171,7 +25171,7 @@
     73.771,
     27.666,
     81.007,
-    35.499
+    35.585
    ],
    "packs": [],
    "region": "regions/p-ind-1.geojson",
@@ -25280,10 +25280,10 @@
    "name": "India: Lakshadweep",
    "kind": "region",
    "bbox": [
-    72.169,
+    71.896,
     8.245,
-    73.688,
-    11.698
+    73.706,
+    12.402
    ],
    "packs": [],
    "region": "regions/p-ind-9.geojson",
@@ -25311,7 +25311,7 @@
     76.227,
     8.072,
     80.352,
-    13.538
+    13.722
    ],
    "packs": [],
    "region": "regions/p-ind-11.geojson",
@@ -25336,7 +25336,7 @@
    "name": "India: Andaman and Nicobar",
    "kind": "region",
    "bbox": [
-    92.213,
+    92.2,
     6.742,
     94.295,
     13.684
@@ -25365,7 +25365,7 @@
    "kind": "region",
    "bbox": [
     45.376,
-    29.953,
+    29.824,
     61.294,
     38.282
    ],
@@ -25549,7 +25549,7 @@
     13.845,
     37.915,
     18.521,
-    41.948
+    42.398
    ],
    "packs": [],
    "region": "regions/p-ita-12.geojson",
@@ -25575,9 +25575,9 @@
    "kind": "region",
    "bbox": [
     139.332,
-    41.397,
-    145.829,
-    45.524
+    41.348,
+    145.862,
+    45.53
    ],
    "packs": [],
    "region": "regions/p-jpn-1.geojson",
@@ -25589,7 +25589,7 @@
    "kind": "region",
    "bbox": [
     136.669,
-    34.575,
+    34.534,
     139.126,
     37.019
    ],
@@ -25617,7 +25617,7 @@
    "kind": "region",
    "bbox": [
     137.459,
-    34.591,
+    34.568,
     139.791,
     35.658
    ],
@@ -25630,8 +25630,8 @@
    "name": "Japan: Tokyo and 2 more",
    "kind": "region",
    "bbox": [
-    138.696,
-    24.208,
+    136.066,
+    20.42,
     153.99,
     36.275
    ],
@@ -25646,7 +25646,7 @@
    "bbox": [
     139.152,
     35.728,
-    141.046,
+    141.05,
     37.968
    ],
    "packs": [],
@@ -25658,10 +25658,10 @@
    "name": "Japan: Miyagi and 4 more",
    "kind": "region",
    "bbox": [
-    139.545,
+    139.494,
     37.719,
     142.074,
-    41.551
+    41.56
    ],
    "packs": [],
    "region": "regions/p-jpn-7.geojson",
@@ -25672,10 +25672,10 @@
    "name": "Japan: Fukuoka and 6 more",
    "kind": "region",
    "bbox": [
-    128.596,
-    29.439,
-    132.088,
-    34.705
+    128.101,
+    29.122,
+    132.181,
+    34.732
    ],
    "packs": [],
    "region": "regions/p-jpn-8.geojson",
@@ -25686,10 +25686,10 @@
    "name": "Japan: Hyōgo and 5 more",
    "kind": "region",
    "bbox": [
-    130.858,
-    33.764,
+    130.833,
+    33.709,
     135.452,
-    36.346
+    36.36
    ],
    "packs": [],
    "region": "regions/p-jpn-9.geojson",
@@ -25702,8 +25702,8 @@
    "bbox": [
     132.006,
     32.7,
-    134.755,
-    34.558
+    134.826,
+    34.568
    ],
    "packs": [],
    "region": "regions/p-jpn-10.geojson",
@@ -25716,7 +25716,7 @@
    "bbox": [
     134.859,
     33.429,
-    136.93,
+    136.959,
     36.29
    ],
    "packs": [],
@@ -25728,10 +25728,10 @@
    "name": "Japan: Okinawa",
    "kind": "region",
    "bbox": [
-    122.934,
-    24.253,
-    131.332,
-    28.514
+    122.842,
+    24.042,
+    131.427,
+    28.84
    ],
    "packs": [],
    "region": "regions/p-jpn-12.geojson",
@@ -25784,9 +25784,9 @@
    "name": "South Korea: North Gyeongsang and 8 more",
    "kind": "region",
    "bbox": [
-    125.086,
-    34.002,
-    130.925,
+    125.073,
+    33.863,
+    131.876,
     37.55
    ],
    "packs": [],
@@ -25798,9 +25798,9 @@
    "name": "South Korea: Gyeonggi and 6 more",
    "kind": "region",
    "bbox": [
-    124.61,
+    124.606,
     35.971,
-    129.478,
+    129.481,
     38.628
    ],
    "packs": [],
@@ -25812,9 +25812,9 @@
    "name": "South Korea: Jeju",
    "kind": "region",
    "bbox": [
-    126.157,
-    33.194,
-    126.958,
+    126.14,
+    33.109,
+    126.976,
     33.568
    ],
    "packs": [],
@@ -25826,10 +25826,10 @@
    "name": "Madagascar: Analamanga and 15 more",
    "kind": "region",
    "bbox": [
-    43.538,
-    -22.279,
-    50.508,
-    -11.94
+    43.448,
+    -22.378,
+    51.192,
+    -9.321
    ],
    "packs": [],
    "region": "regions/p-mdg-1.geojson",
@@ -25840,8 +25840,8 @@
    "name": "Madagascar: Vatovavy-Fitovinany and 5 more",
    "kind": "region",
    "bbox": [
-    43.219,
-    -25.603,
+    43.184,
+    -25.61,
     48.62,
     -20.218
    ],
@@ -25896,7 +25896,7 @@
    "name": "Mexico: MEX+99?",
    "kind": "region",
    "bbox": [
-    -89.775,
+    -89.784,
     22.364,
     -89.606,
     22.587
@@ -25925,7 +25925,7 @@
    "kind": "region",
    "bbox": [
     92.171,
-    9.787,
+    9.629,
     101.178,
     28.543
    ],
@@ -25938,8 +25938,8 @@
    "name": "Myanmar: Ayeyarwady and 3 more",
    "kind": "region",
    "bbox": [
-    93.371,
-    14.061,
+    93.215,
+    13.967,
     97.238,
     23.636
    ],
@@ -25981,7 +25981,7 @@
    "kind": "region",
    "bbox": [
     4.351,
-    4.268,
+    4.266,
     9.493,
     8.074
    ],
@@ -26011,7 +26011,7 @@
     4.495,
     51.937,
     6.024,
-    53.192
+    53.194
    ],
    "packs": [],
    "region": "regions/p-nld-2.geojson",
@@ -26036,7 +26036,7 @@
    "name": "Netherlands: Overijssel and 3 more",
    "kind": "region",
    "bbox": [
-    4.875,
+    4.846,
     52.105,
     7.202,
     53.562
@@ -26050,10 +26050,10 @@
    "name": "Netherlands: Saba",
    "kind": "region",
    "bbox": [
-    -63.255,
-    17.611,
-    -63.22,
-    17.651
+    -63.354,
+    17.511,
+    -63.12,
+    17.75
    ],
    "packs": [],
    "region": "regions/p-nld-5.geojson",
@@ -26120,10 +26120,10 @@
    "name": "New Zealand: Tokelau",
    "kind": "region",
    "bbox": [
-    -172.507,
+    -172.525,
     -9.365,
     -171.182,
-    -8.539
+    -8.529
    ],
    "packs": [],
    "region": "regions/p-nzl-1.geojson",
@@ -26134,8 +26134,8 @@
    "name": "New Zealand: Kermadec Islands",
    "kind": "region",
    "bbox": [
-    -177.962,
-    -29.296,
+    -178.83,
+    -31.36,
     -177.844,
     -29.219
    ],
@@ -26148,10 +26148,10 @@
    "name": "New Zealand: Three Kings Islands",
    "kind": "region",
    "bbox": [
-    172.111,
-    -34.173,
-    172.162,
-    -34.141
+    172.026,
+    -34.193,
+    172.172,
+    -34.126
    ],
    "packs": [],
    "region": "regions/p-nzl-3.geojson",
@@ -26162,10 +26162,10 @@
    "name": "New Zealand: Auckland and 8 more",
    "kind": "region",
    "bbox": [
-    172.67,
-    -41.624,
-    178.57,
-    -34.394
+    172.57,
+    -41.724,
+    178.664,
+    -34.298
    ],
    "packs": [],
    "region": "regions/p-nzl-4.geojson",
@@ -26176,10 +26176,10 @@
    "name": "New Zealand: Chatham Islands Territory",
    "kind": "region",
    "bbox": [
-    -176.859,
-    -44.345,
-    -176.11,
-    -43.699
+    -176.972,
+    -44.439,
+    -175.822,
+    -43.559
    ],
    "packs": [],
    "region": "regions/p-nzl-5.geojson",
@@ -26190,10 +26190,10 @@
    "name": "New Zealand: Canterbury and 6 more",
    "kind": "region",
    "bbox": [
-    166.463,
-    -47.282,
-    174.405,
-    -40.498
+    166.364,
+    -47.374,
+    174.505,
+    -40.398
    ],
    "packs": [],
    "region": "regions/p-nzl-6.geojson",
@@ -26204,8 +26204,8 @@
    "name": "New Zealand: The Snares",
    "kind": "region",
    "bbox": [
-    166.564,
-    -48.066,
+    166.486,
+    -48.069,
     166.641,
     -47.99
    ],
@@ -26220,8 +26220,8 @@
    "bbox": [
     178.714,
     -49.724,
-    178.848,
-    -49.611
+    179.07,
+    -47.743
    ],
    "packs": [],
    "region": "regions/p-nzl-8.geojson",
@@ -26232,10 +26232,10 @@
    "name": "New Zealand: Auckland Islands",
    "kind": "region",
    "bbox": [
-    165.882,
-    -50.916,
-    166.306,
-    -50.518
+    165.865,
+    -50.933,
+    166.366,
+    -50.481
    ],
    "packs": [],
    "region": "regions/p-nzl-9.geojson",
@@ -26246,10 +26246,10 @@
    "name": "New Zealand: Campbell Islands",
    "kind": "region",
    "bbox": [
-    169.011,
-    -52.604,
+    168.98,
+    -52.625,
     169.298,
-    -52.465
+    -52.463
    ],
    "packs": [],
    "region": "regions/p-nzl-10.geojson",
@@ -26288,9 +26288,9 @@
    "name": "Philippines: Batanes",
    "kind": "region",
    "bbox": [
-    121.782,
-    20.269,
-    122.036,
+    121.774,
+    19.96,
+    122.144,
     21.126
    ],
    "packs": [],
@@ -26302,10 +26302,10 @@
    "name": "Philippines: Pampanga and 24 more",
    "kind": "region",
    "bbox": [
-    119.752,
-    14.417,
+    119.746,
+    14.361,
     122.533,
-    19.581
+    19.969
    ],
    "packs": [],
    "region": "regions/p-phl-2.geojson",
@@ -26316,10 +26316,10 @@
    "name": "Philippines: Mindoro Occidental and Mindoro Oriental",
    "kind": "region",
    "bbox": [
-    120.076,
-    12.154,
-    121.557,
-    13.87
+    120.014,
+    12.153,
+    121.562,
+    13.903
    ],
    "packs": [],
    "region": "regions/p-phl-3.geojson",
@@ -26330,9 +26330,9 @@
    "name": "Philippines: Marinduque",
    "kind": "region",
    "bbox": [
-    121.81,
-    13.198,
-    122.133,
+    121.801,
+    13.186,
+    122.192,
     13.572
    ],
    "packs": [],
@@ -26344,9 +26344,9 @@
    "name": "Philippines: Cavite and 28 more",
    "kind": "region",
    "bbox": [
-    120.57,
-    12.533,
-    124.214,
+    120.484,
+    12.519,
+    124.293,
     15.264
    ],
    "packs": [],
@@ -26358,10 +26358,10 @@
    "name": "Philippines: Romblon",
    "kind": "region",
    "bbox": [
-    121.678,
-    12.101,
-    122.692,
-    12.951
+    121.58,
+    12.009,
+    122.791,
+    13.046
    ],
    "packs": [],
    "region": "regions/p-phl-6.geojson",
@@ -26372,10 +26372,10 @@
    "name": "Philippines: Iloilo and 4 more",
    "kind": "region",
    "bbox": [
-    121.352,
-    10.426,
-    123.179,
-    12.119
+    121.279,
+    10.402,
+    123.377,
+    12.162
    ],
    "packs": [],
    "region": "regions/p-phl-7.geojson",
@@ -26387,7 +26387,7 @@
    "kind": "region",
    "bbox": [
     122.478,
-    10.415,
+    10.325,
     122.742,
     10.766
    ],
@@ -26400,10 +26400,10 @@
    "name": "Philippines: Negros Occidental and 2 more",
    "kind": "region",
    "bbox": [
-    122.391,
+    122.361,
     9.031,
-    123.579,
-    11.0
+    123.611,
+    11.049
    ],
    "packs": [],
    "region": "regions/p-phl-9.geojson",
@@ -26414,10 +26414,10 @@
    "name": "Philippines: Masbate",
    "kind": "region",
    "bbox": [
-    122.941,
-    11.722,
-    124.076,
-    13.158
+    122.837,
+    11.519,
+    124.107,
+    13.225
    ],
    "packs": [],
    "region": "regions/p-phl-10.geojson",
@@ -26428,10 +26428,10 @@
    "name": "Philippines: Cebu and 2 more",
    "kind": "region",
    "bbox": [
-    123.31,
+    123.293,
     9.403,
-    124.079,
-    11.296
+    124.126,
+    11.493
    ],
    "packs": [],
    "region": "regions/p-phl-11.geojson",
@@ -26456,10 +26456,10 @@
    "name": "Philippines: Catanduanes",
    "kind": "region",
    "bbox": [
-    124.022,
-    13.519,
-    124.422,
-    14.095
+    124.009,
+    13.513,
+    124.428,
+    14.113
    ],
    "packs": [],
    "region": "regions/p-phl-13.geojson",
@@ -26470,10 +26470,10 @@
    "name": "Philippines: Biliran",
    "kind": "region",
    "bbox": [
-    124.345,
-    11.47,
+    124.259,
+    11.455,
     124.629,
-    11.699
+    11.901
    ],
    "packs": [],
    "region": "regions/p-phl-14.geojson",
@@ -26484,10 +26484,10 @@
    "name": "Philippines: Leyte and 3 more",
    "kind": "region",
    "bbox": [
-    124.28,
-    9.913,
+    124.086,
+    9.891,
     125.309,
-    11.561
+    11.586
    ],
    "packs": [],
    "region": "regions/p-phl-15.geojson",
@@ -26499,9 +26499,9 @@
    "kind": "region",
    "bbox": [
     124.13,
-    10.695,
-    125.836,
-    12.595
+    10.684,
+    125.973,
+    12.703
    ],
    "packs": [],
    "region": "regions/p-phl-16.geojson",
@@ -26512,10 +26512,10 @@
    "name": "Philippines: Palawan and Puerto Princesa",
    "kind": "region",
    "bbox": [
-    116.952,
-    6.967,
-    121.263,
-    12.328
+    113.637,
+    6.528,
+    121.339,
+    12.475
    ],
    "packs": [],
    "region": "regions/p-phl-17.geojson",
@@ -26526,10 +26526,10 @@
    "name": "Philippines: Tawi-Tawi",
    "kind": "region",
    "bbox": [
-    119.431,
-    4.652,
-    120.257,
-    5.352
+    119.202,
+    4.583,
+    120.623,
+    5.46
    ],
    "packs": [],
    "region": "regions/p-phl-18.geojson",
@@ -26540,10 +26540,10 @@
    "name": "Philippines: Sulu",
    "kind": "region",
    "bbox": [
-    120.485,
-    5.492,
-    121.947,
-    6.385
+    120.37,
+    5.196,
+    121.953,
+    6.444
    ],
    "packs": [],
    "region": "regions/p-phl-19.geojson",
@@ -26554,10 +26554,10 @@
    "name": "Philippines: Basilan",
    "kind": "region",
    "bbox": [
-    121.579,
-    6.401,
-    122.339,
-    6.744
+    121.367,
+    6.275,
+    122.411,
+    6.911
    ],
    "packs": [],
    "region": "regions/p-phl-20.geojson",
@@ -26568,10 +26568,10 @@
    "name": "Philippines: Siquijor",
    "kind": "region",
    "bbox": [
-    123.467,
-    9.094,
+    123.449,
+    9.091,
     123.726,
-    9.298
+    9.305
    ],
    "packs": [],
    "region": "regions/p-phl-21.geojson",
@@ -26582,10 +26582,10 @@
    "name": "Philippines: Bohol",
    "kind": "region",
    "bbox": [
-    123.722,
-    9.546,
-    124.628,
-    10.165
+    123.678,
+    9.482,
+    124.649,
+    10.269
    ],
    "packs": [],
    "region": "regions/p-phl-22.geojson",
@@ -26596,10 +26596,10 @@
    "name": "Philippines: Camiguin",
    "kind": "region",
    "bbox": [
-    124.632,
+    124.63,
     9.073,
-    124.812,
-    9.254
+    124.83,
+    9.264
    ],
    "packs": [],
    "region": "regions/p-phl-23.geojson",
@@ -26610,10 +26610,10 @@
    "name": "Philippines: Bukidnon and 27 more",
    "kind": "region",
    "bbox": [
-    121.894,
-    5.363,
-    126.622,
-    10.466
+    121.801,
+    4.585,
+    126.721,
+    10.561
    ],
    "packs": [],
    "region": "regions/p-phl-24.geojson",
@@ -26808,7 +26808,7 @@
    "bbox": [
     21.339,
     43.646,
-    29.704,
+    29.772,
     46.338
    ],
    "packs": [],
@@ -26822,7 +26822,7 @@
    "bbox": [
     76.047,
     66.531,
-    113.894,
+    113.927,
     81.293
    ],
    "packs": [],
@@ -26850,7 +26850,7 @@
    "bbox": [
     28.406,
     66.051,
-    41.394,
+    41.414,
     80.179
    ],
    "packs": [],
@@ -26864,7 +26864,7 @@
    "bbox": [
     35.853,
     60.642,
-    69.038,
+    69.094,
     81.863
    ],
    "packs": [],
@@ -26907,7 +26907,7 @@
     -180.004,
     61.811,
     180.004,
-    71.604
+    71.61
    ],
    "packs": [],
    "region": "regions/p-rus-7.geojson",
@@ -26921,7 +26921,7 @@
     105.536,
     55.868,
     124.645,
-    74.555
+    74.686
    ],
    "packs": [],
    "region": "regions/p-rus-8.geojson",
@@ -26932,10 +26932,10 @@
    "name": "Russia: Sakha (Yakutia) (part 2 of 3, west to east)",
    "kind": "region",
    "bbox": [
-    124.637,
-    55.461,
-    143.75,
-    76.243
+    124.504,
+    55.361,
+    143.85,
+    76.343
    ],
    "packs": [],
    "region": "regions/p-rus-9.geojson",
@@ -26960,7 +26960,7 @@
    "name": "Russia: Leningrad and City of St. Petersburg",
    "kind": "region",
    "bbox": [
-    26.941,
+    26.674,
     58.436,
     35.696,
     61.325
@@ -27032,7 +27032,7 @@
    "bbox": [
     144.715,
     50.86,
-    174.516,
+    175.005,
     66.363
    ],
    "packs": [],
@@ -27438,7 +27438,7 @@
    "bbox": [
     32.478,
     44.377,
-    36.642,
+    36.651,
     46.222
    ],
    "packs": [],
@@ -27453,7 +27453,7 @@
     36.573,
     43.385,
     41.733,
-    46.867
+    46.884
    ],
    "packs": [],
    "region": "regions/p-rus-46.geojson",
@@ -27480,7 +27480,7 @@
    "bbox": [
     41.643,
     41.189,
-    49.31,
+    50.005,
     48.873
    ],
    "packs": [],
@@ -27506,10 +27506,10 @@
    "name": "Russia: Sakhalin",
    "kind": "region",
    "bbox": [
-    141.635,
-    43.398,
+    141.205,
+    43.335,
     156.515,
-    54.43
+    56.418
    ],
    "packs": [],
    "region": "regions/p-rus-50.geojson",
@@ -27578,8 +27578,8 @@
    "bbox": [
     14.329,
     60.202,
-    21.61,
-    66.359
+    21.619,
+    66.399
    ],
    "packs": [],
    "region": "regions/p-swe-5.geojson",
@@ -27590,7 +27590,7 @@
    "name": "Sweden: Västra Götaland",
    "kind": "region",
    "bbox": [
-    11.104,
+    10.988,
     57.153,
     14.816,
     59.259
@@ -27604,9 +27604,9 @@
    "name": "Sweden: Skåne and 5 more",
    "kind": "region",
    "bbox": [
-    11.899,
-    55.341,
-    17.128,
+    11.821,
+    55.333,
+    17.154,
     58.228
    ],
    "packs": [],
@@ -27620,7 +27620,7 @@
    "bbox": [
     14.306,
     57.708,
-    17.631,
+    17.712,
     60.124
    ],
    "packs": [],
@@ -27633,9 +27633,9 @@
    "kind": "region",
    "bbox": [
     15.451,
-    58.857,
-    19.089,
-    60.652
+    58.708,
+    19.59,
+    60.759
    ],
    "packs": [],
    "region": "regions/p-swe-9.geojson",
@@ -27646,10 +27646,10 @@
    "name": "Sweden: Gotland",
    "kind": "region",
    "bbox": [
-    18.095,
-    56.908,
-    19.343,
-    58.399
+    17.953,
+    56.902,
+    19.354,
+    58.404
    ],
    "packs": [],
    "region": "regions/p-swe-10.geojson",
@@ -27703,9 +27703,9 @@
    "kind": "region",
    "bbox": [
     98.25,
-    7.764,
-    98.444,
-    8.196
+    7.458,
+    98.462,
+    8.197
    ],
    "packs": [],
    "region": "regions/p-tha-4.geojson",
@@ -27730,7 +27730,7 @@
    "name": "Turkey: Izmir and 8 more",
    "kind": "region",
    "bbox": [
-    26.229,
+    26.204,
     36.29,
     31.728,
     39.468
@@ -27745,7 +27745,7 @@
    "kind": "region",
    "bbox": [
     29.257,
-    36.023,
+    36.013,
     35.509,
     42.103
    ],
@@ -27774,7 +27774,7 @@
    "bbox": [
     36.684,
     36.919,
-    44.811,
+    44.853,
     41.592
    ],
    "packs": [],
@@ -27789,7 +27789,7 @@
     30.408,
     -4.434,
     35.345,
-    -0.982
+    -0.653
    ],
    "packs": [],
    "region": "regions/p-tza-1.geojson",
@@ -27816,7 +27816,7 @@
    "bbox": [
     33.354,
     -9.965,
-    39.915,
+    39.932,
     -1.703
    ],
    "packs": [],
@@ -27843,9 +27843,9 @@
    "kind": "region",
    "bbox": [
     39.565,
-    -5.482,
+    -5.49,
     39.882,
-    -4.886
+    -4.86
    ],
    "packs": [],
    "region": "regions/p-tza-5.geojson",
@@ -27899,7 +27899,7 @@
    "kind": "region",
    "bbox": [
     27.366,
-    45.21,
+    45.186,
     32.143,
     51.497
    ],
@@ -27913,7 +27913,7 @@
    "kind": "region",
    "bbox": [
     29.589,
-    46.426,
+    46.422,
     35.479,
     50.55
    ],
@@ -27954,10 +27954,10 @@
    "name": "United States of America: Alaska (part 1 of 2, west to east) (1 of 3)",
    "kind": "region",
    "bbox": [
-    -179.148,
-    51.211,
-    -162.756,
-    69.985
+    -179.343,
+    51.015,
+    -161.995,
+    70.184
    ],
    "packs": [],
    "region": "regions/p-usa-1a.geojson",
@@ -27969,7 +27969,7 @@
    "kind": "region",
    "bbox": [
     -162.764,
-    54.368,
+    54.337,
     -146.369,
     71.416
    ],
@@ -27982,10 +27982,10 @@
    "name": "United States of America: Alaska (part 1 of 2, west to east) (3 of 3)",
    "kind": "region",
    "bbox": [
-    -146.377,
-    54.67,
-    -129.985,
-    70.19
+    -146.669,
+    54.57,
+    -129.891,
+    70.29
    ],
    "packs": [],
    "region": "regions/p-usa-1c.geojson",
@@ -27996,8 +27996,8 @@
    "name": "United States of America: Alaska (part 2 of 2, west to east)",
    "kind": "region",
    "bbox": [
-    172.472,
-    51.346,
+    172.425,
+    51.345,
     179.785,
     53.02
    ],
@@ -28304,9 +28304,9 @@
    "name": "United States of America: New Jersey",
    "kind": "region",
    "bbox": [
-    -75.562,
+    -75.575,
     38.922,
-    -73.903,
+    -73.88,
     41.36
    ],
    "packs": [],
@@ -28319,7 +28319,7 @@
    "kind": "region",
    "bbox": [
     -75.814,
-    40.495,
+    40.483,
     -71.853,
     45.013
    ],
@@ -28333,8 +28333,8 @@
    "kind": "region",
    "bbox": [
     -73.727,
-    40.998,
-    -71.118,
+    40.986,
+    -71.084,
     42.059
    ],
    "packs": [],
@@ -28362,7 +28362,7 @@
    "bbox": [
     -73.442,
     42.698,
-    -66.973,
+    -66.946,
     47.464
    ],
    "packs": [],
@@ -28627,9 +28627,9 @@
    "kind": "region",
    "bbox": [
     -79.892,
-    33.844,
+    33.839,
     -75.448,
-    36.557
+    36.577
    ],
    "packs": [],
    "region": "regions/p-usa-46.geojson",
@@ -28641,7 +28641,7 @@
    "kind": "region",
    "bbox": [
     -79.459,
-    36.537,
+    36.536,
     -75.239,
     39.455
    ],
@@ -28655,7 +28655,7 @@
    "kind": "region",
    "bbox": [
     -79.49,
-    37.927,
+    37.89,
     -75.04,
     39.842
    ],
@@ -28754,8 +28754,8 @@
    "bbox": [
     -97.9,
     25.84,
-    -93.856,
-    29.923
+    -93.76,
+    29.986
    ],
    "packs": [],
    "region": "regions/p-usa-54a.geojson",
@@ -28795,7 +28795,7 @@
    "kind": "region",
    "bbox": [
     -94.622,
-    30.177,
+    30.149,
     -88.084,
     36.504
    ],
@@ -28809,7 +28809,7 @@
    "kind": "region",
    "bbox": [
     -88.49,
-    30.22,
+    30.184,
     -84.894,
     35.014
    ],
@@ -28838,7 +28838,7 @@
    "bbox": [
     -85.61,
     30.359,
-    -80.832,
+    -80.778,
     35.004
    ],
    "packs": [],
@@ -28852,7 +28852,7 @@
    "bbox": [
     -83.359,
     32.029,
-    -78.569,
+    -78.333,
     35.222
    ],
    "packs": [],
@@ -28864,7 +28864,7 @@
    "name": "United States of America: Florida (part 2 of 3, west to east)",
    "kind": "region",
    "bbox": [
-    -85.1,
+    -85.11,
     27.263,
     -82.558,
     31.004
@@ -28878,10 +28878,10 @@
    "name": "United States of America: Florida (part 3 of 3, west to east) (1 of 3)",
    "kind": "region",
    "bbox": [
-    -82.243,
-    24.539,
+    -82.93,
+    24.441,
     -80.028,
-    26.637
+    26.654
    ],
    "packs": [],
    "region": "regions/p-usa-62a.geojson",
@@ -28892,10 +28892,10 @@
    "name": "United States of America: Florida (part 3 of 3, west to east) (2 of 3)",
    "kind": "region",
    "bbox": [
-    -82.566,
-    26.629,
-    -80.029,
-    28.732
+    -82.591,
+    26.607,
+    -80.027,
+    28.788
    ],
    "packs": [],
    "region": "regions/p-usa-62b.geojson",
@@ -28920,9 +28920,9 @@
    "name": "United States of America: Hawaii",
    "kind": "region",
    "bbox": [
-    -178.308,
+    -178.338,
     18.902,
-    -154.81,
+    -154.803,
     28.406
    ],
    "packs": [],
@@ -28936,7 +28936,7 @@
    "bbox": [
     102.115,
     18.566,
-    108.002,
+    108.028,
     23.37
    ],
    "packs": [],
@@ -28948,9 +28948,9 @@
    "name": "Vietnam: Quàng Nam and 35 more",
    "kind": "region",
    "bbox": [
-    103.842,
-    8.562,
-    109.476,
+    103.447,
+    8.377,
+    113.023,
     18.763
    ],
    "packs": [],
@@ -28976,14 +28976,1945 @@
    "name": "South Africa: Eastern Cape and 4 more",
    "kind": "region",
    "bbox": [
-    16.466,
-    -46.97,
-    37.982,
+    15.996,
+    -46.986,
+    38.007,
     -24.618
    ],
    "packs": [],
    "region": "regions/p-zaf-2.geojson",
    "parent": "w-zaf"
+  },
+  {
+   "id": "p-nor-1",
+   "name": "Norway: Finnmark",
+   "kind": "region",
+   "bbox": [
+    20.694,
+    68.562,
+    31.761,
+    71.385
+   ],
+   "packs": [],
+   "region": "regions/p-nor-1.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-2",
+   "name": "Norway: Troms",
+   "kind": "region",
+   "bbox": [
+    15.592,
+    68.377,
+    22.87,
+    70.517
+   ],
+   "packs": [],
+   "region": "regions/p-nor-2.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-3",
+   "name": "Norway: Nordland",
+   "kind": "region",
+   "bbox": [
+    10.703,
+    64.841,
+    18.194,
+    69.615
+   ],
+   "packs": [],
+   "region": "regions/p-nor-3.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-4",
+   "name": "Norway: Trøndelag",
+   "kind": "region",
+   "bbox": [
+    8.009,
+    62.278,
+    14.297,
+    65.47
+   ],
+   "packs": [],
+   "region": "regions/p-nor-4.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-5",
+   "name": "Norway: Møre og Romsdal",
+   "kind": "region",
+   "bbox": [
+    4.817,
+    61.923,
+    9.324,
+    63.649
+   ],
+   "packs": [],
+   "region": "regions/p-nor-5.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-6",
+   "name": "Norway: Vestland and Rogaland",
+   "kind": "region",
+   "bbox": [
+    4.088,
+    58.276,
+    8.326,
+    62.294
+   ],
+   "packs": [],
+   "region": "regions/p-nor-6.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-7",
+   "name": "Norway: Innlandet",
+   "kind": "region",
+   "bbox": [
+    7.353,
+    59.841,
+    12.888,
+    62.699
+   ],
+   "packs": [],
+   "region": "regions/p-nor-7.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-8",
+   "name": "Norway: Oslo and 4 more",
+   "kind": "region",
+   "bbox": [
+    7.435,
+    58.748,
+    11.938,
+    61.182
+   ],
+   "packs": [],
+   "region": "regions/p-nor-8.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-9",
+   "name": "Norway: Agder and Telemark",
+   "kind": "region",
+   "bbox": [
+    6.15,
+    57.759,
+    9.885,
+    60.243
+   ],
+   "packs": [],
+   "region": "regions/p-nor-9.geojson",
+   "country": "no"
+  },
+  {
+   "id": "p-nor-10",
+   "name": "Norway: Jan Mayen",
+   "kind": "region",
+   "bbox": [
+    -9.685,
+    70.627,
+    -7.318,
+    71.359
+   ],
+   "packs": [],
+   "region": "regions/p-nor-10.geojson",
+   "country": "no"
+  },
+  {
+   "id": "w-fji",
+   "name": "Fiji",
+   "kind": "country",
+   "bbox": [
+    174.534,
+    -21.772,
+    180.0,
+    -12.42
+   ],
+   "packs": [],
+   "region": "regions/w-fji.geojson",
+   "country": "fj"
+  },
+  {
+   "id": "w-fji-2",
+   "name": "Fiji: Lau and Taveuni",
+   "kind": "country",
+   "bbox": [
+    -180.0,
+    -21.046,
+    -178.133,
+    -15.706
+   ],
+   "packs": [],
+   "region": "regions/w-fji-2.geojson",
+   "country": "fj"
+  },
+  {
+   "id": "w-kir",
+   "name": "Kiribati: Gilbert Islands",
+   "kind": "country",
+   "bbox": [
+    169.471,
+    -2.722,
+    176.916,
+    3.277
+   ],
+   "packs": [],
+   "region": "regions/w-kir.geojson",
+   "country": "ki"
+  },
+  {
+   "id": "w-kir-2",
+   "name": "Kiribati: Line and Phoenix Islands",
+   "kind": "country",
+   "bbox": [
+    -174.67,
+    -11.52,
+    -150.192,
+    4.774
+   ],
+   "packs": [],
+   "region": "regions/w-kir-2.geojson",
+   "country": "ki"
+  },
+  {
+   "id": "w-glp",
+   "name": "Guadeloupe",
+   "kind": "country",
+   "bbox": [
+    -62.208,
+    15.421,
+    -60.538,
+    16.88
+   ],
+   "packs": [],
+   "region": "regions/w-glp.geojson",
+   "country": "gp"
+  },
+  {
+   "id": "w-mtq",
+   "name": "Martinique",
+   "kind": "country",
+   "bbox": [
+    -61.693,
+    14.082,
+    -60.367,
+    15.205
+   ],
+   "packs": [],
+   "region": "regions/w-mtq.geojson",
+   "country": "mq"
+  },
+  {
+   "id": "w-reu",
+   "name": "Réunion",
+   "kind": "country",
+   "bbox": [
+    54.895,
+    -21.779,
+    56.17,
+    -20.536
+   ],
+   "packs": [],
+   "region": "regions/w-reu.geojson",
+   "country": "re"
+  },
+  {
+   "id": "w-myt",
+   "name": "Mayotte",
+   "kind": "country",
+   "bbox": [
+    44.573,
+    -13.522,
+    46.497,
+    -12.078
+   ],
+   "packs": [],
+   "region": "regions/w-myt.geojson",
+   "country": "yt"
+  },
+  {
+   "id": "p-dnk-1",
+   "name": "Denmark: Jutland and Funen",
+   "kind": "region",
+   "bbox": [
+    7.982,
+    54.635,
+    10.97,
+    57.862
+   ],
+   "packs": [],
+   "region": "regions/p-dnk-1.geojson",
+   "country": "dk"
+  },
+  {
+   "id": "p-dnk-2",
+   "name": "Denmark: Zealand and islands",
+   "kind": "region",
+   "bbox": [
+    10.93,
+    54.381,
+    15.309,
+    57.864
+   ],
+   "packs": [],
+   "region": "regions/p-dnk-2.geojson",
+   "country": "dk"
+  },
+  {
+   "id": "w-moz",
+   "name": "Mozambique",
+   "kind": "country",
+   "bbox": [
+    30.108,
+    -26.96,
+    40.995,
+    -10.366
+   ],
+   "packs": [],
+   "region": "regions/w-moz.geojson",
+   "country": "mz"
+  },
+  {
+   "id": "w-pry",
+   "name": "Paraguay",
+   "kind": "country",
+   "bbox": [
+    -62.782,
+    -27.685,
+    -54.069,
+    -19.186
+   ],
+   "packs": [],
+   "region": "regions/w-pry.geojson",
+   "country": "py"
+  },
+  {
+   "id": "w-guf",
+   "name": "French Guiana",
+   "kind": "country",
+   "bbox": [
+    -54.757,
+    1.987,
+    -50.706,
+    6.504
+   ],
+   "packs": [],
+   "region": "regions/w-guf.geojson",
+   "country": "gf"
+  },
+  {
+   "id": "w-bbo",
+   "name": "Somaliland: Berbera",
+   "kind": "country",
+   "bbox": [
+    44.75,
+    10.2,
+    45.15,
+    10.6
+   ],
+   "packs": [],
+   "region": "regions/w-bbo.geojson",
+   "country": "so"
+  },
+  {
+   "id": "w-kkr",
+   "name": "French Polynesia: Kaukura",
+   "kind": "country",
+   "bbox": [
+    -146.98,
+    -15.75,
+    -146.78,
+    -15.55
+   ],
+   "packs": [],
+   "region": "regions/w-kkr.geojson",
+   "country": "pf"
+  },
+  {
+   "id": "w-tgj",
+   "name": "New Caledonia: Tiga",
+   "kind": "country",
+   "bbox": [
+    167.7,
+    -21.2,
+    167.95,
+    -20.95
+   ],
+   "packs": [],
+   "region": "regions/w-tgj.geojson",
+   "country": "nc"
+  },
+  {
+   "id": "w-awk",
+   "name": "Wake Island",
+   "kind": "country",
+   "bbox": [
+    166.5,
+    19.2,
+    166.75,
+    19.4
+   ],
+   "packs": [],
+   "region": "regions/w-awk.geojson",
+   "country": "um"
+  },
+  {
+   "id": "w-tra",
+   "name": "Japan: Tarama",
+   "kind": "country",
+   "bbox": [
+    124.6,
+    24.62,
+    124.8,
+    24.78
+   ],
+   "packs": [],
+   "region": "regions/w-tra.geojson",
+   "country": "jp"
+  },
+  {
+   "id": "w-cck",
+   "name": "Cocos (Keeling) Islands",
+   "kind": "country",
+   "bbox": [
+    96.7,
+    -12.35,
+    97.0,
+    -11.75
+   ],
+   "packs": [],
+   "region": "regions/w-cck.geojson",
+   "country": "cc"
+  },
+  {
+   "id": "w-xch",
+   "name": "Christmas Island",
+   "kind": "country",
+   "bbox": [
+    105.5,
+    -10.6,
+    105.78,
+    -10.38
+   ],
+   "packs": [],
+   "region": "regions/w-xch.geojson",
+   "country": "cx"
+  },
+  {
+   "id": "i-clare-island",
+   "name": "Clare Island (Ireland)",
+   "kind": "country",
+   "bbox": [
+    -10.753,
+    53.249,
+    -9.219,
+    54.255
+   ],
+   "packs": [],
+   "region": "regions/i-clare-island.geojson"
+  },
+  {
+   "id": "i-shapinsay",
+   "name": "Shapinsay (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -3.62,
+    58.658,
+    -2.098,
+    59.44
+   ],
+   "packs": [],
+   "region": "regions/i-shapinsay.geojson"
+  },
+  {
+   "id": "i-lismore",
+   "name": "Lismore (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -6.133,
+    56.168,
+    -4.867,
+    56.882
+   ],
+   "packs": [],
+   "region": "regions/i-lismore.geojson"
+  },
+  {
+   "id": "i-muckle-roe",
+   "name": "Muckle Roe (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -2.039,
+    60.064,
+    -0.722,
+    60.683
+   ],
+   "packs": [],
+   "region": "regions/i-muckle-roe.geojson"
+  },
+  {
+   "id": "i-isle-of-gigha",
+   "name": "Isle of Gigha (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -6.227,
+    55.414,
+    -5.273,
+    55.952
+   ],
+   "packs": [],
+   "region": "regions/i-isle-of-gigha.geojson"
+  },
+  {
+   "id": "i-great-cumbrae-",
+   "name": "Great Cumbrae Island (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -5.358,
+    55.522,
+    -4.482,
+    56.014
+   ],
+   "packs": [],
+   "region": "regions/i-great-cumbrae-.geojson"
+  },
+  {
+   "id": "i-vatersay",
+   "name": "Vatersay (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -7.948,
+    56.708,
+    -7.13,
+    57.154
+   ],
+   "packs": [],
+   "region": "regions/i-vatersay.geojson"
+  },
+  {
+   "id": "i-papa-westray",
+   "name": "Papa Westray (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -3.312,
+    59.139,
+    -2.47,
+    59.567
+   ],
+   "packs": [],
+   "region": "regions/i-papa-westray.geojson"
+  },
+  {
+   "id": "i-iona",
+   "name": "Iona (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -6.795,
+    56.117,
+    -6.025,
+    56.567
+   ],
+   "packs": [],
+   "region": "regions/i-iona.geojson"
+  },
+  {
+   "id": "i-flotta",
+   "name": "Flotta (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -3.529,
+    58.62,
+    -2.705,
+    59.046
+   ],
+   "packs": [],
+   "region": "regions/i-flotta.geojson"
+  },
+  {
+   "id": "i-papa-stour",
+   "name": "Papa Stour (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -2.119,
+    60.126,
+    -1.281,
+    60.54
+   ],
+   "packs": [],
+   "region": "regions/i-papa-stour.geojson"
+  },
+  {
+   "id": "i-eriskay",
+   "name": "Eriskay (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -7.641,
+    56.884,
+    -6.939,
+    57.266
+   ],
+   "packs": [],
+   "region": "regions/i-eriskay.geojson"
+  },
+  {
+   "id": "i-north-ronaldsa",
+   "name": "North Ronaldsay (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -2.798,
+    59.184,
+    -2.054,
+    59.562
+   ],
+   "packs": [],
+   "region": "regions/i-north-ronaldsa.geojson"
+  },
+  {
+   "id": "i-egilsay",
+   "name": "Egilsay (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -3.275,
+    58.966,
+    -2.559,
+    59.334
+   ],
+   "packs": [],
+   "region": "regions/i-egilsay.geojson"
+  },
+  {
+   "id": "i-delos",
+   "name": "Delos (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.056,
+    37.19,
+    25.439,
+    37.524
+   ],
+   "packs": [],
+   "region": "regions/i-delos.geojson"
+  },
+  {
+   "id": "i-rocas-atoll",
+   "name": "Rocas Atoll (Brazil)",
+   "kind": "country",
+   "bbox": [
+    -33.922,
+    -3.986,
+    -33.682,
+    -3.746
+   ],
+   "packs": [],
+   "region": "regions/i-rocas-atoll.geojson"
+  },
+  {
+   "id": "i-alejandro-selk",
+   "name": "Alejandro Selkirk Island (Chile)",
+   "kind": "country",
+   "bbox": [
+    -80.945,
+    -33.889,
+    -80.657,
+    -33.649
+   ],
+   "packs": [],
+   "region": "regions/i-alejandro-selk.geojson"
+  },
+  {
+   "id": "i-bouvet-island",
+   "name": "Bouvet Island (Norway)",
+   "kind": "country",
+   "bbox": [
+    3.154,
+    -54.54,
+    3.566,
+    -54.3
+   ],
+   "packs": [],
+   "region": "regions/i-bouvet-island.geojson"
+  },
+  {
+   "id": "i-palmyra-atoll",
+   "name": "Palmyra Atoll (United States)",
+   "kind": "country",
+   "bbox": [
+    -162.204,
+    5.763,
+    -161.962,
+    6.003
+   ],
+   "packs": [],
+   "region": "regions/i-palmyra-atoll.geojson"
+  },
+  {
+   "id": "i-kingman-reef",
+   "name": "Kingman Reef (United States)",
+   "kind": "country",
+   "bbox": [
+    -162.538,
+    6.263,
+    -162.296,
+    6.503
+   ],
+   "packs": [],
+   "region": "regions/i-kingman-reef.geojson"
+  },
+  {
+   "id": "i-tarawa",
+   "name": "Tarawa (Kiribati)",
+   "kind": "country",
+   "bbox": [
+    172.88,
+    1.313,
+    173.12,
+    1.553
+   ],
+   "packs": [],
+   "region": "regions/i-tarawa.geojson"
+  },
+  {
+   "id": "i-eigg",
+   "name": "Eigg (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -6.387,
+    56.78,
+    -5.947,
+    57.02
+   ],
+   "packs": [],
+   "region": "regions/i-eigg.geojson"
+  },
+  {
+   "id": "i-hornos-island",
+   "name": "Hornos Island (Chile)",
+   "kind": "country",
+   "bbox": [
+    -67.507,
+    -56.067,
+    -66.774,
+    -55.799
+   ],
+   "packs": [],
+   "region": "regions/i-hornos-island.geojson"
+  },
+  {
+   "id": "i-ko-phi-phi",
+   "name": "Ko Phi Phi (Thailand)",
+   "kind": "country",
+   "bbox": [
+    98.649,
+    7.62,
+    98.891,
+    7.86
+   ],
+   "packs": [],
+   "region": "regions/i-ko-phi-phi.geojson"
+  },
+  {
+   "id": "i-agalega",
+   "name": "Agaléga (Mauritius)",
+   "kind": "country",
+   "bbox": [
+    56.513,
+    -10.535,
+    56.757,
+    -10.295
+   ],
+   "packs": [],
+   "region": "regions/i-agalega.geojson"
+  },
+  {
+   "id": "i-nonouti",
+   "name": "Nonouti (Kiribati)",
+   "kind": "country",
+   "bbox": [
+    174.213,
+    -0.787,
+    174.453,
+    -0.52
+   ],
+   "packs": [],
+   "region": "regions/i-nonouti.geojson"
+  },
+  {
+   "id": "i-avsa",
+   "name": "Avşa (Turkey)",
+   "kind": "country",
+   "bbox": [
+    27.353,
+    40.387,
+    27.669,
+    40.651
+   ],
+   "packs": [],
+   "region": "regions/i-avsa.geojson"
+  },
+  {
+   "id": "i-ko-tao",
+   "name": "Ko Tao (Thailand)",
+   "kind": "country",
+   "bbox": [
+    99.709,
+    9.794,
+    99.995,
+    10.21
+   ],
+   "packs": [],
+   "region": "regions/i-ko-tao.geojson"
+  },
+  {
+   "id": "i-makronisos",
+   "name": "Makronisos (Greece)",
+   "kind": "country",
+   "bbox": [
+    23.893,
+    37.457,
+    24.272,
+    37.82
+   ],
+   "packs": [],
+   "region": "regions/i-makronisos.geojson"
+  },
+  {
+   "id": "i-saria-island",
+   "name": "Saria island (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.506,
+    35.75,
+    27.368,
+    35.99
+   ],
+   "packs": [],
+   "region": "regions/i-saria-island.geojson"
+  },
+  {
+   "id": "i-niuatoputapu",
+   "name": "Niuatoputapu (Tonga)",
+   "kind": "country",
+   "bbox": [
+    -173.904,
+    -16.079,
+    -173.654,
+    -15.839
+   ],
+   "packs": [],
+   "region": "regions/i-niuatoputapu.geojson"
+  },
+  {
+   "id": "i-leipsoi",
+   "name": "Leipsoi (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.599,
+    37.18,
+    26.901,
+    37.42
+   ],
+   "packs": [],
+   "region": "regions/i-leipsoi.geojson"
+  },
+  {
+   "id": "i-kuria",
+   "name": "Kuria (Kiribati)",
+   "kind": "country",
+   "bbox": [
+    173.28,
+    0.097,
+    173.52,
+    0.337
+   ],
+   "packs": [],
+   "region": "regions/i-kuria.geojson"
+  },
+  {
+   "id": "i-pserimos",
+   "name": "Pserimos (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.991,
+    36.82,
+    27.291,
+    37.089
+   ],
+   "packs": [],
+   "region": "regions/i-pserimos.geojson"
+  },
+  {
+   "id": "i-ailinglaplap-a",
+   "name": "Ailinglaplap Atoll (Marshall Islands)",
+   "kind": "country",
+   "bbox": [
+    168.176,
+    7.38,
+    168.903,
+    8.122
+   ],
+   "packs": [],
+   "region": "regions/i-ailinglaplap-a.geojson"
+  },
+  {
+   "id": "i-dokos",
+   "name": "Dokos (Greece)",
+   "kind": "country",
+   "bbox": [
+    23.153,
+    37.212,
+    23.472,
+    37.453
+   ],
+   "packs": [],
+   "region": "regions/i-dokos.geojson"
+  },
+  {
+   "id": "i-oinousses",
+   "name": "Oinousses (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.064,
+    38.383,
+    26.393,
+    38.637
+   ],
+   "packs": [],
+   "region": "regions/i-oinousses.geojson"
+  },
+  {
+   "id": "i-rineia",
+   "name": "Rineia (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.055,
+    37.28,
+    25.384,
+    37.52
+   ],
+   "packs": [],
+   "region": "regions/i-rineia.geojson"
+  },
+  {
+   "id": "i-inaccessible-i",
+   "name": "Inaccessible Island (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -12.825,
+    -37.438,
+    -12.465,
+    -37.183
+   ],
+   "packs": [],
+   "region": "regions/i-inaccessible-i.geojson"
+  },
+  {
+   "id": "i-dia",
+   "name": "Dia (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.072,
+    35.327,
+    25.581,
+    35.605
+   ],
+   "packs": [],
+   "region": "regions/i-dia.geojson"
+  },
+  {
+   "id": "i-agistri",
+   "name": "Agistri (Greece)",
+   "kind": "country",
+   "bbox": [
+    23.195,
+    37.572,
+    23.513,
+    37.83
+   ],
+   "packs": [],
+   "region": "regions/i-agistri.geojson"
+  },
+  {
+   "id": "i-fugloy",
+   "name": "Fugloy (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -6.599,
+    62.215,
+    -6.044,
+    62.455
+   ],
+   "packs": [],
+   "region": "regions/i-fugloy.geojson"
+  },
+  {
+   "id": "i-othonoi",
+   "name": "Othonoi (Greece)",
+   "kind": "country",
+   "bbox": [
+    19.24,
+    39.731,
+    19.601,
+    39.971
+   ],
+   "packs": [],
+   "region": "regions/i-othonoi.geojson"
+  },
+  {
+   "id": "i-skuvoy",
+   "name": "Skúvoy (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -7.071,
+    61.647,
+    -6.563,
+    61.887
+   ],
+   "packs": [],
+   "region": "regions/i-skuvoy.geojson"
+  },
+  {
+   "id": "i-nolsoy",
+   "name": "Nólsoy (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -6.912,
+    61.865,
+    -6.402,
+    62.105
+   ],
+   "packs": [],
+   "region": "regions/i-nolsoy.geojson"
+  },
+  {
+   "id": "i-boracay",
+   "name": "Boracay (Philippines)",
+   "kind": "country",
+   "bbox": [
+    121.797,
+    11.85,
+    122.043,
+    12.09
+   ],
+   "packs": [],
+   "region": "regions/i-boracay.geojson"
+  },
+  {
+   "id": "i-therasia",
+   "name": "Therasia (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.184,
+    36.217,
+    25.482,
+    36.553
+   ],
+   "packs": [],
+   "region": "regions/i-therasia.geojson"
+  },
+  {
+   "id": "i-clipperton-isl",
+   "name": "Clipperton Island (France)",
+   "kind": "country",
+   "bbox": [
+    -109.339,
+    10.174,
+    -109.095,
+    10.414
+   ],
+   "packs": [],
+   "region": "regions/i-clipperton-isl.geojson"
+  },
+  {
+   "id": "i-kastellorizo",
+   "name": "Kastellorizo (Greece)",
+   "kind": "country",
+   "bbox": [
+    29.436,
+    36.025,
+    29.734,
+    36.265
+   ],
+   "packs": [],
+   "region": "regions/i-kastellorizo.geojson"
+  },
+  {
+   "id": "i-inis-meain",
+   "name": "Inis Meáin (Ireland)",
+   "kind": "country",
+   "bbox": [
+    -9.846,
+    52.965,
+    -9.39,
+    53.253
+   ],
+   "packs": [],
+   "region": "regions/i-inis-meain.geojson"
+  },
+  {
+   "id": "i-schoinoussa",
+   "name": "Schoinoussa (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.372,
+    36.615,
+    25.714,
+    37.077
+   ],
+   "packs": [],
+   "region": "regions/i-schoinoussa.geojson"
+  },
+  {
+   "id": "i-levitha",
+   "name": "Levitha (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.265,
+    36.891,
+    26.61,
+    37.131
+   ],
+   "packs": [],
+   "region": "regions/i-levitha.geojson"
+  },
+  {
+   "id": "i-inis-oirr",
+   "name": "Inis Oírr (Ireland)",
+   "kind": "country",
+   "bbox": [
+    -9.727,
+    52.927,
+    -9.327,
+    53.178
+   ],
+   "packs": [],
+   "region": "regions/i-inis-oirr.geojson"
+  },
+  {
+   "id": "i-ven",
+   "name": "Ven (Sweden)",
+   "kind": "country",
+   "bbox": [
+    12.481,
+    55.786,
+    12.909,
+    56.026
+   ],
+   "packs": [],
+   "region": "regions/i-ven.geojson"
+  },
+  {
+   "id": "i-makin",
+   "name": "Makin (Kiribati)",
+   "kind": "country",
+   "bbox": [
+    172.69,
+    3.214,
+    173.106,
+    3.491
+   ],
+   "packs": [],
+   "region": "regions/i-makin.geojson"
+  },
+  {
+   "id": "i-despotiko",
+   "name": "Despotiko (Greece)",
+   "kind": "country",
+   "bbox": [
+    24.85,
+    36.84,
+    25.15,
+    37.103
+   ],
+   "packs": [],
+   "region": "regions/i-despotiko.geojson"
+  },
+  {
+   "id": "i-arkoi",
+   "name": "Arkoi (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.457,
+    37.26,
+    26.959,
+    37.591
+   ],
+   "packs": [],
+   "region": "regions/i-arkoi.geojson"
+  },
+  {
+   "id": "i-jarvis-island",
+   "name": "Jarvis Island (United States)",
+   "kind": "country",
+   "bbox": [
+    -160.117,
+    -0.492,
+    -159.877,
+    -0.252
+   ],
+   "packs": [],
+   "region": "regions/i-jarvis-island.geojson"
+  },
+  {
+   "id": "i-hooge",
+   "name": "Hooge (Germany)",
+   "kind": "country",
+   "bbox": [
+    8.337,
+    54.415,
+    8.751,
+    54.689
+   ],
+   "packs": [],
+   "region": "regions/i-hooge.geojson"
+  },
+  {
+   "id": "i-hestur",
+   "name": "Hestur (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -7.15,
+    61.834,
+    -6.64,
+    62.074
+   ],
+   "packs": [],
+   "region": "regions/i-hestur.geojson"
+  },
+  {
+   "id": "i-bikini-atoll",
+   "name": "Bikini Atoll (Marshall Islands)",
+   "kind": "country",
+   "bbox": [
+    165.23,
+    11.48,
+    165.523,
+    11.72
+   ],
+   "packs": [],
+   "region": "regions/i-bikini-atoll.geojson"
+  },
+  {
+   "id": "i-enewetak-atoll",
+   "name": "Enewetak Atoll (Marshall Islands)",
+   "kind": "country",
+   "bbox": [
+    160.794,
+    9.763,
+    162.455,
+    11.678
+   ],
+   "packs": [],
+   "region": "regions/i-enewetak-atoll.geojson"
+  },
+  {
+   "id": "i-navassa-island",
+   "name": "Navassa Island (United States)",
+   "kind": "country",
+   "bbox": [
+    -75.139,
+    18.283,
+    -74.887,
+    18.523
+   ],
+   "packs": [],
+   "region": "regions/i-navassa-island.geojson"
+  },
+  {
+   "id": "i-chrysi",
+   "name": "Chrysi (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.562,
+    34.752,
+    25.854,
+    34.992
+   ],
+   "packs": [],
+   "region": "regions/i-chrysi.geojson"
+  },
+  {
+   "id": "i-tikopia",
+   "name": "Tikopia (Solomon Islands)",
+   "kind": "country",
+   "bbox": [
+    168.709,
+    -12.416,
+    168.955,
+    -12.176
+   ],
+   "packs": [],
+   "region": "regions/i-tikopia.geojson"
+  },
+  {
+   "id": "i-sazan-island",
+   "name": "Sazan Island (Albania / Italy)",
+   "kind": "country",
+   "bbox": [
+    19.122,
+    40.375,
+    19.438,
+    40.615
+   ],
+   "packs": [],
+   "region": "regions/i-sazan-island.geojson"
+  },
+  {
+   "id": "i-antipaxos",
+   "name": "Antipaxos (Greece)",
+   "kind": "country",
+   "bbox": [
+    20.076,
+    39.029,
+    20.392,
+    39.283
+   ],
+   "packs": [],
+   "region": "regions/i-antipaxos.geojson"
+  },
+  {
+   "id": "i-gyali",
+   "name": "Gyali (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.722,
+    36.278,
+    27.265,
+    36.782
+   ],
+   "packs": [],
+   "region": "regions/i-gyali.geojson"
+  },
+  {
+   "id": "i-ailuk-atoll",
+   "name": "Ailuk Atoll (Marshall Islands)",
+   "kind": "country",
+   "bbox": [
+    168.985,
+    9.797,
+    170.149,
+    12.284
+   ],
+   "packs": [],
+   "region": "regions/i-ailuk-atoll.geojson"
+  },
+  {
+   "id": "i-pukapuka",
+   "name": "Pukapuka (Cook Islands)",
+   "kind": "country",
+   "bbox": [
+    -165.972,
+    -13.338,
+    -163.041,
+    -10.763
+   ],
+   "packs": [],
+   "region": "regions/i-pukapuka.geojson"
+  },
+  {
+   "id": "i-farmakonisi",
+   "name": "Farmakonisi (Greece)",
+   "kind": "country",
+   "bbox": [
+    26.922,
+    37.17,
+    27.236,
+    37.491
+   ],
+   "packs": [],
+   "region": "regions/i-farmakonisi.geojson"
+  },
+  {
+   "id": "i-antipsara",
+   "name": "Antipsara (Greece)",
+   "kind": "country",
+   "bbox": [
+    25.285,
+    38.156,
+    25.661,
+    38.662
+   ],
+   "packs": [],
+   "region": "regions/i-antipsara.geojson"
+  },
+  {
+   "id": "i-fakaofo",
+   "name": "Fakaofo (New Zealand)",
+   "kind": "country",
+   "bbox": [
+    -171.872,
+    -9.5,
+    -171.097,
+    -9.098
+   ],
+   "packs": [],
+   "region": "regions/i-fakaofo.geojson"
+  },
+  {
+   "id": "i-lindisfarne",
+   "name": "Lindisfarne (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -2.015,
+    55.56,
+    -1.589,
+    55.8
+   ],
+   "packs": [],
+   "region": "regions/i-lindisfarne.geojson"
+  },
+  {
+   "id": "i-neuwerk",
+   "name": "Neuwerk (Germany)",
+   "kind": "country",
+   "bbox": [
+    8.294,
+    53.801,
+    8.734,
+    54.074
+   ],
+   "packs": [],
+   "region": "regions/i-neuwerk.geojson"
+  },
+  {
+   "id": "i-giannutri",
+   "name": "Giannutri (Italy)",
+   "kind": "country",
+   "bbox": [
+    10.938,
+    42.13,
+    11.262,
+    42.37
+   ],
+   "packs": [],
+   "region": "regions/i-giannutri.geojson"
+  },
+  {
+   "id": "i-howland-island",
+   "name": "Howland Island (United States)",
+   "kind": "country",
+   "bbox": [
+    -176.736,
+    0.687,
+    -176.496,
+    0.927
+   ],
+   "packs": [],
+   "region": "regions/i-howland-island.geojson"
+  },
+  {
+   "id": "i-stora-dimun",
+   "name": "Stóra Dímun (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -7.008,
+    61.574,
+    -6.502,
+    61.814
+   ],
+   "packs": [],
+   "region": "regions/i-stora-dimun.geojson"
+  },
+  {
+   "id": "i-tory-island",
+   "name": "Tory Island (Ireland)",
+   "kind": "country",
+   "bbox": [
+    -8.433,
+    55.096,
+    -8.011,
+    55.384
+   ],
+   "packs": [],
+   "region": "regions/i-tory-island.geojson"
+  },
+  {
+   "id": "i-islet-of-rolas",
+   "name": "Islet of Rolas (São Tomé and Príncipe)",
+   "kind": "country",
+   "bbox": [
+    6.402,
+    -0.124,
+    6.642,
+    0.116
+   ],
+   "packs": [],
+   "region": "regions/i-islet-of-rolas.geojson"
+  },
+  {
+   "id": "i-johnston-atoll",
+   "name": "Johnston Atoll (United States)",
+   "kind": "country",
+   "bbox": [
+    -169.659,
+    16.608,
+    -169.409,
+    16.848
+   ],
+   "packs": [],
+   "region": "regions/i-johnston-atoll.geojson"
+  },
+  {
+   "id": "i-grode",
+   "name": "Gröde (Germany)",
+   "kind": "country",
+   "bbox": [
+    8.517,
+    54.516,
+    8.931,
+    54.756
+   ],
+   "packs": [],
+   "region": "regions/i-grode.geojson"
+  },
+  {
+   "id": "i-memmert",
+   "name": "Memmert (Germany)",
+   "kind": "country",
+   "bbox": [
+    6.644,
+    53.518,
+    7.086,
+    53.758
+   ],
+   "packs": [],
+   "region": "regions/i-memmert.geojson"
+  },
+  {
+   "id": "i-koltur",
+   "name": "Koltur (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -7.251,
+    61.869,
+    -6.72,
+    62.109
+   ],
+   "packs": [],
+   "region": "regions/i-koltur.geojson"
+  },
+  {
+   "id": "i-baker-island",
+   "name": "Baker Island (United States)",
+   "kind": "country",
+   "bbox": [
+    -176.599,
+    0.075,
+    -176.359,
+    0.315
+   ],
+   "packs": [],
+   "region": "regions/i-baker-island.geojson"
+  },
+  {
+   "id": "i-martin-garcia-",
+   "name": "Martín García Island (Argentina)",
+   "kind": "country",
+   "bbox": [
+    -58.395,
+    -34.302,
+    -58.105,
+    -34.062
+   ],
+   "packs": [],
+   "region": "regions/i-martin-garcia-.geojson"
+  },
+  {
+   "id": "i-bardsey-island",
+   "name": "Bardsey Island (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    -4.989,
+    52.637,
+    -4.593,
+    52.877
+   ],
+   "packs": [],
+   "region": "regions/i-bardsey-island.geojson"
+  },
+  {
+   "id": "i-puka-puka",
+   "name": "Puka-Puka (France)",
+   "kind": "country",
+   "bbox": [
+    -138.944,
+    -14.94,
+    -138.696,
+    -14.7
+   ],
+   "packs": [],
+   "region": "regions/i-puka-puka.geojson"
+  },
+  {
+   "id": "i-litla-dimun",
+   "name": "Lítla Dímun (Faroe Islands)",
+   "kind": "country",
+   "bbox": [
+    -6.962,
+    61.387,
+    -6.456,
+    61.753
+   ],
+   "packs": [],
+   "region": "regions/i-litla-dimun.geojson"
+  },
+  {
+   "id": "i-okinoshima",
+   "name": "Okinoshima (Japan)",
+   "kind": "country",
+   "bbox": [
+    129.961,
+    33.871,
+    130.251,
+    34.364
+   ],
+   "packs": [],
+   "region": "regions/i-okinoshima.geojson"
+  },
+  {
+   "id": "i-isla-salas-y-g",
+   "name": "Isla Salas y Gómez (Chile)",
+   "kind": "country",
+   "bbox": [
+    -105.497,
+    -26.592,
+    -105.229,
+    -26.352
+   ],
+   "packs": [],
+   "region": "regions/i-isla-salas-y-g.geojson"
+  },
+  {
+   "id": "i-ball-s-pyramid",
+   "name": "Ball's Pyramid (Australia)",
+   "kind": "country",
+   "bbox": [
+    159.111,
+    -31.874,
+    159.393,
+    -31.634
+   ],
+   "packs": [],
+   "region": "regions/i-ball-s-pyramid.geojson"
+  },
+  {
+   "id": "i-snake-island",
+   "name": "Snake Island (Ukraine)",
+   "kind": "country",
+   "bbox": [
+    30.034,
+    45.135,
+    30.374,
+    45.375
+   ],
+   "packs": [],
+   "region": "regions/i-snake-island.geojson"
+  },
+  {
+   "id": "i-ilha-da-queima",
+   "name": "Ilha da Queimada Grande (Brazil)",
+   "kind": "country",
+   "bbox": [
+    -46.807,
+    -24.606,
+    -46.543,
+    -24.366
+   ],
+   "packs": [],
+   "region": "regions/i-ilha-da-queima.geojson"
+  },
+  {
+   "id": "i-anuta",
+   "name": "Anuta (Solomon Islands)",
+   "kind": "country",
+   "bbox": [
+    169.727,
+    -11.917,
+    170.196,
+    -11.491
+   ],
+   "packs": [],
+   "region": "regions/i-anuta.geojson"
+  },
+  {
+   "id": "i-niulakita",
+   "name": "Niulakita (Tuvalu)",
+   "kind": "country",
+   "bbox": [
+    179.378,
+    -10.87,
+    179.622,
+    -10.63
+   ],
+   "packs": [],
+   "region": "regions/i-niulakita.geojson"
+  },
+  {
+   "id": "i-skellig-michae",
+   "name": "Skellig Michael (Ireland)",
+   "kind": "country",
+   "bbox": [
+    -10.735,
+    51.582,
+    -10.267,
+    52.082
+   ],
+   "packs": [],
+   "region": "regions/i-skellig-michae.geojson"
+  },
+  {
+   "id": "i-principality-o",
+   "name": "Principality of Sealand (United Kingdom)",
+   "kind": "country",
+   "bbox": [
+    1.288,
+    51.774,
+    1.676,
+    52.014
+   ],
+   "packs": [],
+   "region": "regions/i-principality-o.geojson"
+  },
+  {
+   "id": "i-bassas-da-indi",
+   "name": "Bassas da India (France)",
+   "kind": "country",
+   "bbox": [
+    39.543,
+    -21.603,
+    39.801,
+    -21.363
+   ],
+   "packs": [],
+   "region": "regions/i-bassas-da-indi.geojson"
+  },
+  {
+   "id": "i-santa-cruz-del",
+   "name": "Santa Cruz del Islote (Colombia)",
+   "kind": "country",
+   "bbox": [
+    -75.981,
+    9.666,
+    -75.737,
+    9.906
+   ],
+   "packs": [],
+   "region": "regions/i-santa-cruz-del.geojson"
+  },
+  {
+   "id": "i-market",
+   "name": "Märket (Finland / Sweden)",
+   "kind": "country",
+   "bbox": [
+    18.755,
+    60.153,
+    19.474,
+    60.435
+   ],
+   "packs": [],
+   "region": "regions/i-market.geojson"
+  },
+  {
+   "id": "i-krakatoa",
+   "name": "Krakatoa (Indonesia)",
+   "kind": "country",
+   "bbox": [
+    105.302,
+    -6.222,
+    105.544,
+    -5.917
+   ],
+   "packs": [],
+   "region": "regions/i-krakatoa.geojson"
+  },
+  {
+   "id": "i-ko-phi-phi-don",
+   "name": "Ko Phi Phi Don (ประเทศไทย)",
+   "kind": "country",
+   "bbox": [
+    98.656,
+    7.632,
+    98.953,
+    7.935
+   ],
+   "packs": [],
+   "region": "regions/i-ko-phi-phi-don.geojson"
+  },
+  {
+   "id": "i-perhentian-bes",
+   "name": "Perhentian Besar (Malaysia)",
+   "kind": "country",
+   "bbox": [
+    102.635,
+    5.783,
+    103.014,
+    6.023
+   ],
+   "packs": [],
+   "region": "regions/i-perhentian-bes.geojson"
+  },
+  {
+   "id": "i-san-andres-isl",
+   "name": "San Andres Island (Philippines)",
+   "kind": "country",
+   "bbox": [
+    123.892,
+    12.253,
+    124.138,
+    12.534
+   ],
+   "packs": [],
+   "region": "regions/i-san-andres-isl.geojson"
+  },
+  {
+   "id": "i-mamanuca-islan",
+   "name": "Mamanuca Islands (Philippines)",
+   "kind": "country",
+   "bbox": [
+    119.705,
+    5.289,
+    120.613,
+    5.996
+   ],
+   "packs": [],
+   "region": "regions/i-mamanuca-islan.geojson"
+  },
+  {
+   "id": "i-ko-samet",
+   "name": "Ko Samet (ประเทศไทย)",
+   "kind": "country",
+   "bbox": [
+    101.325,
+    12.432,
+    101.571,
+    12.672
+   ],
+   "packs": [],
+   "region": "regions/i-ko-samet.geojson"
+  },
+  {
+   "id": "i-ko-mak",
+   "name": "Ko Mak (ประเทศไทย)",
+   "kind": "country",
+   "bbox": [
+    98.466,
+    8.115,
+    98.728,
+    8.406
+   ],
+   "packs": [],
+   "region": "regions/i-ko-mak.geojson"
+  },
+  {
+   "id": "i-ko-sichang",
+   "name": "Ko Sichang (ประเทศไทย)",
+   "kind": "country",
+   "bbox": [
+    100.643,
+    12.864,
+    100.932,
+    13.273
+   ],
+   "packs": [],
+   "region": "regions/i-ko-sichang.geojson"
+  },
+  {
+   "id": "i-ko-muk",
+   "name": "Ko Muk (ประเทศไทย)",
+   "kind": "country",
+   "bbox": [
+    99.049,
+    7.193,
+    99.415,
+    7.505
+   ],
+   "packs": [],
+   "region": "regions/i-ko-muk.geojson"
+  },
+  {
+   "id": "i-ko-lipe",
+   "name": "Ko Lipe (ประเทศไทย)",
+   "kind": "country",
+   "bbox": [
+    98.933,
+    5.678,
+    99.473,
+    6.608
+   ],
+   "packs": [],
+   "region": "regions/i-ko-lipe.geojson"
+  },
+  {
+   "id": "i-con-co",
+   "name": "Cồn Cỏ (Việt Nam)",
+   "kind": "country",
+   "bbox": [
+    107.213,
+    17.039,
+    107.465,
+    17.279
+   ],
+   "packs": [],
+   "region": "regions/i-con-co.geojson"
+  },
+  {
+   "id": "i-ly-son",
+   "name": "Lý Sơn (Việt Nam)",
+   "kind": "country",
+   "bbox": [
+    108.993,
+    15.261,
+    109.241,
+    15.501
+   ],
+   "packs": [],
+   "region": "regions/i-ly-son.geojson"
+  },
+  {
+   "id": "w-xkx",
+   "name": "Kosovo",
+   "kind": "country",
+   "bbox": [
+    20.022,
+    41.84,
+    21.777,
+    43.264
+   ],
+   "packs": [],
+   "region": "regions/w-xkx.geojson",
+   "country": "xk"
+  },
+  {
+   "id": "w-sol",
+   "name": "Somaliland",
+   "kind": "country",
+   "bbox": [
+    42.645,
+    7.946,
+    49.114,
+    11.604
+   ],
+   "packs": [],
+   "region": "regions/w-sol.geojson",
+   "country": "so"
+  },
+  {
+   "id": "w-sjm",
+   "name": "Svalbard",
+   "kind": "country",
+   "bbox": [
+    10.456,
+    74.332,
+    33.518,
+    80.833
+   ],
+   "packs": [],
+   "region": "regions/w-sjm.geojson",
+   "country": "no"
   }
  ]
 }
