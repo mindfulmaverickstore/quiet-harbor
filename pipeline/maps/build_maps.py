@@ -51,13 +51,48 @@ def run(cmd, **kw):
 # Thai under the Cambodia map), Vientiane's box takes in Nong Khai, Kota Bharu's the far south, and the Thai islands' own maps.
 THAI_GROUND_TOO = {'w-khm', 'w-lao', 'w-mys', 'vientiane', 'kotabharu', 'i-ko-phi-phi', 'i-ko-phi-phi-don', 'i-ko-tao',
                    'i-ko-samet', 'i-ko-mak', 'i-ko-sichang', 'i-ko-muk', 'i-ko-lipe'}
+# Greek and Cyrillic (romanize.py): the language each country's maps are read in ('el' Greek; the rest Cyrillic tables).
+SCRIPT_COUNTRIES = {'gr': 'el', 'cy': 'el', 'ru': 'ru', 'ua': 'uk', 'by': 'be', 'bg': 'bg', 'rs': 'sr', 'me': 'sr', 'ba': 'sr',
+                    'mk': 'mk', 'kz': 'kk', 'kg': 'ky', 'tj': 'tg', 'mn': 'mn'}
+ISO3 = {'grc': 'gr', 'cyp': 'cy', 'rus': 'ru', 'ukr': 'ua', 'blr': 'by', 'bgr': 'bg', 'srb': 'rs', 'mne': 'me', 'mkd': 'mk',
+        'kaz': 'kz', 'kgz': 'kg', 'mng': 'mn', 'tjk': 'tj', 'bih': 'ba'}
+ISLAND_COUNTRIES = {'Greece': 'gr', 'Cyprus': 'cy', 'Russia': 'ru', 'Ukraine': 'ua'}
+# Maps of other countries holding some of that ground (a border strip, a city box across the border), with the language of
+# the ground they hold most of (measured 11 Dec 2026). Transnistria (Moldova) reads Russian; North Kosovo has Serbian names.
+SCRIPT_GROUND_TOO = {
+    'andijon': 'ky', 'estonia': 'ru', 'huocheng': 'kk', 'namangan': 'ky', 'p-chn-2': 'mn', 'p-chn-3': 'mn',
+    'p-hun-3': 'sr', 'p-nor-1': 'ru', 'p-rou-1': 'sr', 'p-rou-3': 'bg', 'p-usa-1a': 'ru', 'pristina': 'sr',
+    'tashkent': 'kk', 'vilnius': 'be', 'w-afg': 'tg', 'w-geo': 'ru', 'w-hrv': 'sr', 'w-ltu': 'be',
+    'w-lva': 'ru', 'w-mda': 'ru', 'w-uzb': 'ky', 'w-xkx': 'sr'}
+
+
+PLACES_BY_ID = {}  # filled in main()
+
+
+def _country(place):
+    if place.get('country'):
+        return place['country']
+    parent = PLACES_BY_ID.get(place.get('parent') or '', {})
+    if parent.get('country'):
+        return parent['country']
+    m = re.match(r'[pw]-([a-z]{3})', place['id'])
+    if m:
+        return ISO3.get(m.group(1))
+    m = re.search(r'· ([^·]+)$', place.get('name', ''))
+    return ISLAND_COUNTRIES.get(m.group(1).strip()) if m else None
+
+
+def latin_language(place):
+    """How the map's local-script names get a Latin spelling (add_latin_names.py): 'th' Thai, 'el' Greek, a Cyrillic language
+    code (romanize.TABLES), or None for maps that need none. Only names wholly in that script are touched."""
+    if (place.get('country') == 'th' or place['id'].startswith('p-tha') or place.get('parent') == 'w-tha'
+            or place['id'] in THAI_GROUND_TOO):
+        return 'th'
+    return SCRIPT_GROUND_TOO.get(place['id']) or SCRIPT_COUNTRIES.get(_country(place))
 
 
 def needs_latin_names(place):
-    """Maps holding Thai ground (Thailand's cities and pieces, and THAI_GROUND_TOO): names written only in Thai get a Latin
-    spelling. Only Thai-script names are touched, so the rest of a neighbour's map stays as it is."""
-    return (place.get('country') == 'th' or place['id'].startswith('p-tha') or place.get('parent') == 'w-tha'
-            or place['id'] in THAI_GROUND_TOO)
+    return latin_language(place) is not None
 
 
 def cut_area(place):
@@ -152,6 +187,7 @@ def main():
     a.source = resolve_source(a.source)
 
     places = json.load(open(os.path.join(HERE, a.places)))['places']
+    PLACES_BY_ID.update({x['id']: x for x in places})
     if a.all_ids:
         print(' '.join(p['id'] for p in places))
         return
@@ -200,12 +236,13 @@ def main():
                     failed.append(p['id'])
                     continue
                 if needs_latin_names(p):
-                    # Thai-only names get a Latin spelling, so the map is readable for visitors (add_latin_names.py).
+                    # Thai-, Greek- or Cyrillic-only names get a Latin spelling, so the map is readable for visitors (add_latin_names.py).
                     spelt = os.path.join(tmp, 'latin.pmtiles')
-                    r = run([sys.executable, os.path.join(HERE, 'add_latin_names.py'), out, spelt])
+                    lang = latin_language(p)
+                    r = run([sys.executable, os.path.join(HERE, 'add_latin_names.py'), out, spelt, lang if lang not in ('th', 'el') else 'ru'])
                     print('  Latin names:', (r.stdout or r.stderr).strip()[-200:])
                     if r.returncode != 0 or not os.path.exists(spelt):
-                        failed.append(p['id'])  # never publish a Thai map without its spellings by accident
+                        failed.append(p['id'])  # never publish such a map without its spellings by accident
                         continue
                     os.replace(spelt, out)
                 size_mb = os.path.getsize(out) / 1e6

@@ -66,7 +66,7 @@ jobs:
         run: |
           gh release download -R protomaps/go-pmtiles -p '*Linux_x86_64*' -D tool
           cd tool && (ls *.tar.gz >/dev/null 2>&1 && tar xzf *.tar.gz || unzip -o *.zip) && chmod +x pmtiles && ./pmtiles version
-      - name: Latin spellings for Thai names (Thailand maps only)
+      - name: Latin spellings (Thai needs pythainlp; Greek and Cyrillic need nothing)
         run: pip install pythainlp
       - name: Cut the map and upload it
         env:

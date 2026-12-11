@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Adds a Latin-letter spelling to the names on a map that exist only in Thai script, so a traveller who cannot read Thai
-still sees something readable ("Thanon Nimman He Min" next to the Thai street name's place on the map).
+"""Adds a Latin-letter spelling to the names on a map that exist only in Thai, Greek or Cyrillic script, so a traveller who
+cannot read them still sees something readable ("Thanon Nimman He Min", "Odos Ermou", "Ulitsa Lenina").
 
-  python3 pipeline/maps/add_latin_names.py city.pmtiles city-latin.pmtiles
+  python3 pipeline/maps/add_latin_names.py city.pmtiles city-latin.pmtiles [cyrillic language, default ru]
+
+Greek and Cyrillic: fixed letter tables in romanize.py (the official system of each country where there is one); the
+Cyrillic language (ru, uk, be, bg, sr, mk, kk, ky, tg, mn) is the map's own, as build_maps.py passes it.
 
 Known wrong spellings already in `name:en` (WRONG_ENGLISH) are corrected too.
 
@@ -21,7 +24,12 @@ import functools, gzip, multiprocessing, re, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.')
 from make_light import fields, put_varint, read_pmtiles, write_pmtiles  # noqa: E402
 
+from romanize import CYRILLIC, GREEK, cyrillic, greek  # noqa: E402
+
 THAI = re.compile('[฀-๿]')
+# Names in any of these scripts get a spelling (Greek and Cyrillic since 12 Dec 2026, by romanize.py's letter tables).
+FOREIGN = re.compile('[฀-๿\u0370-\u03ff\u1f00-\u1fff\u0400-\u052f]')
+LANG = 'ru'  # how Cyrillic is read on this map (romanize.TABLES): set from the command line
 # Words the transliteration gets wrong, or whose usual English spelling is not the official transcription (Mahidol,
 # Sukhumvit, Central). Found inside any name, longest first, so a compound is matched before its parts. Add to this list
 # whenever someone spots a wrong spelling on the map; rebuild the Thailand maps to apply it.
@@ -43,7 +51,14 @@ _FIXES_RE = re.compile('(' + '|'.join(re.escape(k) for k in sorted(FIXES, key=le
 
 @functools.lru_cache(maxsize=None)
 def latin(name):
-    """The Latin spelling of a name, or None when there is none to add."""
+    """The Latin spelling of a name, or None when there is none to add. A name mixing scripts gets none."""
+    scripts = bool(THAI.search(name)) + bool(GREEK.search(name)) + bool(CYRILLIC.search(name))
+    if scripts != 1:
+        return None
+    if GREEK.search(name):
+        return greek(name)
+    if CYRILLIC.search(name):
+        return cyrillic(name, LANG)
     from pythainlp.tokenize import word_tokenize
     from pythainlp.transliterate import romanize
 
@@ -138,7 +153,7 @@ def rewrite_layer(body):
         spelt = None
         if any(k == name_key for k, _ in pairs) and not any(k == en_key for k, _ in pairs):
             text = string_of(values[next(v for k, v in pairs if k == name_key)])
-            if text and THAI.search(text):
+            if text and FOREIGN.search(text):
                 spelt = latin(text)
         if spelt:
             tags = tags + [en_key, value_id(spelt)]
@@ -157,8 +172,9 @@ def rewrite_layer(body):
 
 
 def rewrite_tile(tile):
-    # Quick skip: a tile with no Thai letters (UTF-8 starts E0 B8 or E0 B9) has nothing to add.
-    if b'\xe0\xb8' not in tile and b'\xe0\xb9' not in tile:
+    # Quick skip: a tile with no Thai (UTF-8 E0 B8, E0 B9), Greek (CE, CF, E1 BC to E1 BF) or Cyrillic (D0 to D4) letters has
+    # nothing to add. Those bytes can also turn up in shapes, which only costs a closer look.
+    if not any(b in tile for b in (b'\xe0\xb8', b'\xe0\xb9', b'\xce', b'\xcf', b'\xd0', b'\xd1', b'\xd2', b'\xd3', b'\xd4')) and b'\xe1\xbc' not in tile:
         return tile
     out = []
     for no, wt, start, v, end in fields(tile):
@@ -171,7 +187,8 @@ def rewrite_tile(tile):
 
 
 def work(item):
-    tid, run, blob, gz = item
+    global LANG
+    tid, run, blob, gz, LANG = item
     raw = gzip.decompress(blob) if gz else blob
     new = rewrite_tile(raw)
     if new is raw and gz:
@@ -179,11 +196,11 @@ def work(item):
     return tid, run, gzip.compress(new, 9)
 
 
-def main(src, dst, processes=None):
+def main(src, dst, lang='ru', processes=None):
     header, meta, ic, tc, tiles = read_pmtiles(src)
     if ic != 2:
         meta = gzip.compress(meta, 9)
-    items = [(tid, run, blob, tc == 2) for tid, run, blob in tiles]
+    items = [(tid, run, blob, tc == 2, lang) for tid, run, blob in tiles]
     with multiprocessing.Pool(processes) as pool:
         done = list(pool.imap(work, items, chunksize=64))
     header = bytearray(header)
@@ -195,4 +212,4 @@ def main(src, dst, processes=None):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
