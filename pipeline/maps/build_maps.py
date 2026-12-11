@@ -154,6 +154,10 @@ def main():
         print('missing:', ', '.join(p['id'] for p in places if p['id'] not in done) or 'none')
         return
     if a.missing:
+        # If most maps look missing, the published address can't be read (on 11 Dec 2026 it refused access and a later round
+        # would have rebuilt every map): list nothing rather than everything.
+        if len(done) < 0.5 * len(places):
+            sys.exit(f'only {len(done)} of {len(places)} maps found at {PUBLIC}: is the address readable? Not listing them all as missing.')
         print(' '.join(p['id'] for p in places if p['id'] not in done))
         return
 
@@ -213,6 +217,10 @@ def main():
         path = os.path.join(HERE, 'catalog.json')
         json.dump(cat, open(path, 'w'), indent=1)
         print(f"catalogue: {len(cat['maps'])} maps")
+        # Never replace the live list with a much shorter one: on 11 Dec 2026 the published address refused access and an
+        # empty catalogue went live. A real drop that big would be a mistake anyway.
+        if len(cat['maps']) < 0.9 * len(places):
+            sys.exit(f"catalogue has only {len(cat['maps'])} of {len(places)} maps (is {PUBLIC} readable?): not uploaded")
         if not a.no_upload:
             print('catalog.json uploaded' if upload(path, 'maps/catalog.json', 'application/json') else 'catalog upload failed')
 
