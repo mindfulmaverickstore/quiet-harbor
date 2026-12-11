@@ -29407,7 +29407,7 @@
   },
   {
    "id": "i-clare-island",
-   "name": "Clare Island (Ireland)",
+   "name": "Clare Island · Ireland",
    "kind": "country",
    "bbox": [
     -10.753,
@@ -29420,7 +29420,7 @@
   },
   {
    "id": "i-shapinsay",
-   "name": "Shapinsay (United Kingdom)",
+   "name": "Shapinsay · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -3.62,
@@ -29433,7 +29433,7 @@
   },
   {
    "id": "i-lismore",
-   "name": "Lismore (United Kingdom)",
+   "name": "Lismore · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -6.133,
@@ -29446,7 +29446,7 @@
   },
   {
    "id": "i-muckle-roe",
-   "name": "Muckle Roe (United Kingdom)",
+   "name": "Muckle Roe · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -2.039,
@@ -29459,7 +29459,7 @@
   },
   {
    "id": "i-isle-of-gigha",
-   "name": "Isle of Gigha (United Kingdom)",
+   "name": "Isle of Gigha · United Kingdom",
    "kind": "country",
    "bbox": [
     -6.227,
@@ -29472,7 +29472,7 @@
   },
   {
    "id": "i-great-cumbrae-",
-   "name": "Great Cumbrae Island (United Kingdom)",
+   "name": "Great Cumbrae Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -5.358,
@@ -29485,7 +29485,7 @@
   },
   {
    "id": "i-vatersay",
-   "name": "Vatersay (United Kingdom)",
+   "name": "Vatersay · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -7.948,
@@ -29498,7 +29498,7 @@
   },
   {
    "id": "i-papa-westray",
-   "name": "Papa Westray (United Kingdom)",
+   "name": "Papa Westray · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -3.312,
@@ -29511,7 +29511,7 @@
   },
   {
    "id": "i-iona",
-   "name": "Iona (United Kingdom)",
+   "name": "Iona · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -6.795,
@@ -29524,7 +29524,7 @@
   },
   {
    "id": "i-flotta",
-   "name": "Flotta (United Kingdom)",
+   "name": "Flotta · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -3.529,
@@ -29537,7 +29537,7 @@
   },
   {
    "id": "i-papa-stour",
-   "name": "Papa Stour (United Kingdom)",
+   "name": "Papa Stour · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -2.119,
@@ -29550,7 +29550,7 @@
   },
   {
    "id": "i-eriskay",
-   "name": "Eriskay (United Kingdom)",
+   "name": "Eriskay · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -7.641,
@@ -29563,7 +29563,7 @@
   },
   {
    "id": "i-north-ronaldsa",
-   "name": "North Ronaldsay (United Kingdom)",
+   "name": "North Ronaldsay · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -2.798,
@@ -29576,7 +29576,7 @@
   },
   {
    "id": "i-egilsay",
-   "name": "Egilsay (United Kingdom)",
+   "name": "Egilsay · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -3.275,
@@ -29589,7 +29589,7 @@
   },
   {
    "id": "i-delos",
-   "name": "Delos (Greece)",
+   "name": "Delos · Island · Greece",
    "kind": "country",
    "bbox": [
     25.056,
@@ -29602,7 +29602,7 @@
   },
   {
    "id": "i-rocas-atoll",
-   "name": "Rocas Atoll (Brazil)",
+   "name": "Rocas Atoll · Brazil",
    "kind": "country",
    "bbox": [
     -33.922,
@@ -29615,7 +29615,7 @@
   },
   {
    "id": "i-alejandro-selk",
-   "name": "Alejandro Selkirk Island (Chile)",
+   "name": "Alejandro Selkirk Island · Chile",
    "kind": "country",
    "bbox": [
     -80.945,
@@ -29628,7 +29628,7 @@
   },
   {
    "id": "i-bouvet-island",
-   "name": "Bouvet Island (Norway)",
+   "name": "Bouvet Island · Norway",
    "kind": "country",
    "bbox": [
     3.154,
@@ -29641,7 +29641,7 @@
   },
   {
    "id": "i-palmyra-atoll",
-   "name": "Palmyra Atoll (United States)",
+   "name": "Palmyra Atoll · United States",
    "kind": "country",
    "bbox": [
     -162.204,
@@ -29654,7 +29654,7 @@
   },
   {
    "id": "i-kingman-reef",
-   "name": "Kingman Reef (United States)",
+   "name": "Kingman Reef · United States",
    "kind": "country",
    "bbox": [
     -162.538,
@@ -29667,7 +29667,7 @@
   },
   {
    "id": "i-tarawa",
-   "name": "Tarawa (Kiribati)",
+   "name": "Tarawa · Island · Kiribati",
    "kind": "country",
    "bbox": [
     172.88,
@@ -29680,7 +29680,7 @@
   },
   {
    "id": "i-eigg",
-   "name": "Eigg (United Kingdom)",
+   "name": "Eigg · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -6.387,
@@ -29693,7 +29693,7 @@
   },
   {
    "id": "i-hornos-island",
-   "name": "Hornos Island (Chile)",
+   "name": "Hornos Island · Chile",
    "kind": "country",
    "bbox": [
     -67.507,
@@ -29706,7 +29706,7 @@
   },
   {
    "id": "i-ko-phi-phi",
-   "name": "Ko Phi Phi (Thailand)",
+   "name": "Ko Phi Phi · Island · Thailand",
    "kind": "country",
    "bbox": [
     98.649,
@@ -29719,7 +29719,7 @@
   },
   {
    "id": "i-agalega",
-   "name": "Agaléga (Mauritius)",
+   "name": "Agaléga · Island · Mauritius",
    "kind": "country",
    "bbox": [
     56.513,
@@ -29732,7 +29732,7 @@
   },
   {
    "id": "i-nonouti",
-   "name": "Nonouti (Kiribati)",
+   "name": "Nonouti · Island · Kiribati",
    "kind": "country",
    "bbox": [
     174.213,
@@ -29745,7 +29745,7 @@
   },
   {
    "id": "i-avsa",
-   "name": "Avşa (Turkey)",
+   "name": "Avşa · Island · Turkey",
    "kind": "country",
    "bbox": [
     27.353,
@@ -29758,7 +29758,7 @@
   },
   {
    "id": "i-ko-tao",
-   "name": "Ko Tao (Thailand)",
+   "name": "Ko Tao · Island · Thailand",
    "kind": "country",
    "bbox": [
     99.709,
@@ -29771,7 +29771,7 @@
   },
   {
    "id": "i-makronisos",
-   "name": "Makronisos (Greece)",
+   "name": "Makronisos · Island · Greece",
    "kind": "country",
    "bbox": [
     23.893,
@@ -29784,7 +29784,7 @@
   },
   {
    "id": "i-saria-island",
-   "name": "Saria island (Greece)",
+   "name": "Saria Island · Greece",
    "kind": "country",
    "bbox": [
     26.506,
@@ -29797,7 +29797,7 @@
   },
   {
    "id": "i-niuatoputapu",
-   "name": "Niuatoputapu (Tonga)",
+   "name": "Niuatoputapu · Island · Tonga",
    "kind": "country",
    "bbox": [
     -173.904,
@@ -29810,7 +29810,7 @@
   },
   {
    "id": "i-leipsoi",
-   "name": "Leipsoi (Greece)",
+   "name": "Leipsoi · Island · Greece",
    "kind": "country",
    "bbox": [
     26.599,
@@ -29823,7 +29823,7 @@
   },
   {
    "id": "i-kuria",
-   "name": "Kuria (Kiribati)",
+   "name": "Kuria · Island · Kiribati",
    "kind": "country",
    "bbox": [
     173.28,
@@ -29836,7 +29836,7 @@
   },
   {
    "id": "i-pserimos",
-   "name": "Pserimos (Greece)",
+   "name": "Pserimos · Island · Greece",
    "kind": "country",
    "bbox": [
     26.991,
@@ -29849,7 +29849,7 @@
   },
   {
    "id": "i-ailinglaplap-a",
-   "name": "Ailinglaplap Atoll (Marshall Islands)",
+   "name": "Ailinglaplap Atoll · Marshall Islands",
    "kind": "country",
    "bbox": [
     168.176,
@@ -29862,7 +29862,7 @@
   },
   {
    "id": "i-dokos",
-   "name": "Dokos (Greece)",
+   "name": "Dokos · Island · Greece",
    "kind": "country",
    "bbox": [
     23.153,
@@ -29875,7 +29875,7 @@
   },
   {
    "id": "i-oinousses",
-   "name": "Oinousses (Greece)",
+   "name": "Oinousses · Island · Greece",
    "kind": "country",
    "bbox": [
     26.064,
@@ -29888,7 +29888,7 @@
   },
   {
    "id": "i-rineia",
-   "name": "Rineia (Greece)",
+   "name": "Rineia · Island · Greece",
    "kind": "country",
    "bbox": [
     25.055,
@@ -29901,7 +29901,7 @@
   },
   {
    "id": "i-inaccessible-i",
-   "name": "Inaccessible Island (United Kingdom)",
+   "name": "Inaccessible Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -12.825,
@@ -29914,7 +29914,7 @@
   },
   {
    "id": "i-dia",
-   "name": "Dia (Greece)",
+   "name": "Dia · Island · Greece",
    "kind": "country",
    "bbox": [
     25.072,
@@ -29927,7 +29927,7 @@
   },
   {
    "id": "i-agistri",
-   "name": "Agistri (Greece)",
+   "name": "Agistri · Island · Greece",
    "kind": "country",
    "bbox": [
     23.195,
@@ -29940,7 +29940,7 @@
   },
   {
    "id": "i-fugloy",
-   "name": "Fugloy (Faroe Islands)",
+   "name": "Fugloy · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -6.599,
@@ -29953,7 +29953,7 @@
   },
   {
    "id": "i-othonoi",
-   "name": "Othonoi (Greece)",
+   "name": "Othonoi · Island · Greece",
    "kind": "country",
    "bbox": [
     19.24,
@@ -29966,7 +29966,7 @@
   },
   {
    "id": "i-skuvoy",
-   "name": "Skúvoy (Faroe Islands)",
+   "name": "Skúvoy · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -7.071,
@@ -29979,7 +29979,7 @@
   },
   {
    "id": "i-nolsoy",
-   "name": "Nólsoy (Faroe Islands)",
+   "name": "Nólsoy · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -6.912,
@@ -29992,7 +29992,7 @@
   },
   {
    "id": "i-boracay",
-   "name": "Boracay (Philippines)",
+   "name": "Boracay · Island · Philippines",
    "kind": "country",
    "bbox": [
     121.797,
@@ -30005,7 +30005,7 @@
   },
   {
    "id": "i-therasia",
-   "name": "Therasia (Greece)",
+   "name": "Therasia · Island · Greece",
    "kind": "country",
    "bbox": [
     25.184,
@@ -30018,7 +30018,7 @@
   },
   {
    "id": "i-clipperton-isl",
-   "name": "Clipperton Island (France)",
+   "name": "Clipperton Island · France",
    "kind": "country",
    "bbox": [
     -109.339,
@@ -30031,7 +30031,7 @@
   },
   {
    "id": "i-kastellorizo",
-   "name": "Kastellorizo (Greece)",
+   "name": "Kastellorizo · Island · Greece",
    "kind": "country",
    "bbox": [
     29.436,
@@ -30044,7 +30044,7 @@
   },
   {
    "id": "i-inis-meain",
-   "name": "Inis Meáin (Ireland)",
+   "name": "Inis Meáin · Island · Ireland",
    "kind": "country",
    "bbox": [
     -9.846,
@@ -30057,7 +30057,7 @@
   },
   {
    "id": "i-schoinoussa",
-   "name": "Schoinoussa (Greece)",
+   "name": "Schoinoussa · Island · Greece",
    "kind": "country",
    "bbox": [
     25.372,
@@ -30070,7 +30070,7 @@
   },
   {
    "id": "i-levitha",
-   "name": "Levitha (Greece)",
+   "name": "Levitha · Island · Greece",
    "kind": "country",
    "bbox": [
     26.265,
@@ -30083,7 +30083,7 @@
   },
   {
    "id": "i-inis-oirr",
-   "name": "Inis Oírr (Ireland)",
+   "name": "Inis Oírr · Island · Ireland",
    "kind": "country",
    "bbox": [
     -9.727,
@@ -30096,7 +30096,7 @@
   },
   {
    "id": "i-ven",
-   "name": "Ven (Sweden)",
+   "name": "Ven · Island · Sweden",
    "kind": "country",
    "bbox": [
     12.481,
@@ -30109,7 +30109,7 @@
   },
   {
    "id": "i-makin",
-   "name": "Makin (Kiribati)",
+   "name": "Makin · Island · Kiribati",
    "kind": "country",
    "bbox": [
     172.69,
@@ -30122,7 +30122,7 @@
   },
   {
    "id": "i-despotiko",
-   "name": "Despotiko (Greece)",
+   "name": "Despotiko · Island · Greece",
    "kind": "country",
    "bbox": [
     24.85,
@@ -30135,7 +30135,7 @@
   },
   {
    "id": "i-arkoi",
-   "name": "Arkoi (Greece)",
+   "name": "Arkoi · Island · Greece",
    "kind": "country",
    "bbox": [
     26.457,
@@ -30148,7 +30148,7 @@
   },
   {
    "id": "i-jarvis-island",
-   "name": "Jarvis Island (United States)",
+   "name": "Jarvis Island · United States",
    "kind": "country",
    "bbox": [
     -160.117,
@@ -30161,7 +30161,7 @@
   },
   {
    "id": "i-hooge",
-   "name": "Hooge (Germany)",
+   "name": "Hooge · Island · Germany",
    "kind": "country",
    "bbox": [
     8.337,
@@ -30174,7 +30174,7 @@
   },
   {
    "id": "i-hestur",
-   "name": "Hestur (Faroe Islands)",
+   "name": "Hestur · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -7.15,
@@ -30187,7 +30187,7 @@
   },
   {
    "id": "i-bikini-atoll",
-   "name": "Bikini Atoll (Marshall Islands)",
+   "name": "Bikini Atoll · Marshall Islands",
    "kind": "country",
    "bbox": [
     165.23,
@@ -30200,7 +30200,7 @@
   },
   {
    "id": "i-enewetak-atoll",
-   "name": "Enewetak Atoll (Marshall Islands)",
+   "name": "Enewetak Atoll · Marshall Islands",
    "kind": "country",
    "bbox": [
     160.794,
@@ -30213,7 +30213,7 @@
   },
   {
    "id": "i-navassa-island",
-   "name": "Navassa Island (United States)",
+   "name": "Navassa Island · United States",
    "kind": "country",
    "bbox": [
     -75.139,
@@ -30226,7 +30226,7 @@
   },
   {
    "id": "i-chrysi",
-   "name": "Chrysi (Greece)",
+   "name": "Chrysi · Island · Greece",
    "kind": "country",
    "bbox": [
     25.562,
@@ -30239,7 +30239,7 @@
   },
   {
    "id": "i-tikopia",
-   "name": "Tikopia (Solomon Islands)",
+   "name": "Tikopia · Island · Solomon Islands",
    "kind": "country",
    "bbox": [
     168.709,
@@ -30252,7 +30252,7 @@
   },
   {
    "id": "i-sazan-island",
-   "name": "Sazan Island (Albania / Italy)",
+   "name": "Sazan Island · Albania / Italy",
    "kind": "country",
    "bbox": [
     19.122,
@@ -30265,7 +30265,7 @@
   },
   {
    "id": "i-antipaxos",
-   "name": "Antipaxos (Greece)",
+   "name": "Antipaxos · Island · Greece",
    "kind": "country",
    "bbox": [
     20.076,
@@ -30278,7 +30278,7 @@
   },
   {
    "id": "i-gyali",
-   "name": "Gyali (Greece)",
+   "name": "Gyali · Island · Greece",
    "kind": "country",
    "bbox": [
     26.722,
@@ -30291,7 +30291,7 @@
   },
   {
    "id": "i-ailuk-atoll",
-   "name": "Ailuk Atoll (Marshall Islands)",
+   "name": "Ailuk Atoll · Marshall Islands",
    "kind": "country",
    "bbox": [
     168.985,
@@ -30304,7 +30304,7 @@
   },
   {
    "id": "i-pukapuka",
-   "name": "Pukapuka (Cook Islands)",
+   "name": "Pukapuka · Island · Cook Islands",
    "kind": "country",
    "bbox": [
     -165.972,
@@ -30317,7 +30317,7 @@
   },
   {
    "id": "i-farmakonisi",
-   "name": "Farmakonisi (Greece)",
+   "name": "Farmakonisi · Island · Greece",
    "kind": "country",
    "bbox": [
     26.922,
@@ -30330,7 +30330,7 @@
   },
   {
    "id": "i-antipsara",
-   "name": "Antipsara (Greece)",
+   "name": "Antipsara · Island · Greece",
    "kind": "country",
    "bbox": [
     25.285,
@@ -30343,7 +30343,7 @@
   },
   {
    "id": "i-fakaofo",
-   "name": "Fakaofo (New Zealand)",
+   "name": "Fakaofo · Island · New Zealand",
    "kind": "country",
    "bbox": [
     -171.872,
@@ -30356,7 +30356,7 @@
   },
   {
    "id": "i-lindisfarne",
-   "name": "Lindisfarne (United Kingdom)",
+   "name": "Lindisfarne · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -2.015,
@@ -30369,7 +30369,7 @@
   },
   {
    "id": "i-neuwerk",
-   "name": "Neuwerk (Germany)",
+   "name": "Neuwerk · Island · Germany",
    "kind": "country",
    "bbox": [
     8.294,
@@ -30382,7 +30382,7 @@
   },
   {
    "id": "i-giannutri",
-   "name": "Giannutri (Italy)",
+   "name": "Giannutri · Island · Italy",
    "kind": "country",
    "bbox": [
     10.938,
@@ -30395,7 +30395,7 @@
   },
   {
    "id": "i-howland-island",
-   "name": "Howland Island (United States)",
+   "name": "Howland Island · United States",
    "kind": "country",
    "bbox": [
     -176.736,
@@ -30408,7 +30408,7 @@
   },
   {
    "id": "i-stora-dimun",
-   "name": "Stóra Dímun (Faroe Islands)",
+   "name": "Stóra Dímun · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -7.008,
@@ -30421,7 +30421,7 @@
   },
   {
    "id": "i-tory-island",
-   "name": "Tory Island (Ireland)",
+   "name": "Tory Island · Ireland",
    "kind": "country",
    "bbox": [
     -8.433,
@@ -30434,7 +30434,7 @@
   },
   {
    "id": "i-islet-of-rolas",
-   "name": "Islet of Rolas (São Tomé and Príncipe)",
+   "name": "Islet of Rolas · São Tomé and Príncipe",
    "kind": "country",
    "bbox": [
     6.402,
@@ -30447,7 +30447,7 @@
   },
   {
    "id": "i-johnston-atoll",
-   "name": "Johnston Atoll (United States)",
+   "name": "Johnston Atoll · United States",
    "kind": "country",
    "bbox": [
     -169.659,
@@ -30460,7 +30460,7 @@
   },
   {
    "id": "i-grode",
-   "name": "Gröde (Germany)",
+   "name": "Gröde · Island · Germany",
    "kind": "country",
    "bbox": [
     8.517,
@@ -30473,7 +30473,7 @@
   },
   {
    "id": "i-memmert",
-   "name": "Memmert (Germany)",
+   "name": "Memmert · Island · Germany",
    "kind": "country",
    "bbox": [
     6.644,
@@ -30486,7 +30486,7 @@
   },
   {
    "id": "i-koltur",
-   "name": "Koltur (Faroe Islands)",
+   "name": "Koltur · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -7.251,
@@ -30499,7 +30499,7 @@
   },
   {
    "id": "i-baker-island",
-   "name": "Baker Island (United States)",
+   "name": "Baker Island · United States",
    "kind": "country",
    "bbox": [
     -176.599,
@@ -30512,7 +30512,7 @@
   },
   {
    "id": "i-martin-garcia-",
-   "name": "Martín García Island (Argentina)",
+   "name": "Martín García Island · Argentina",
    "kind": "country",
    "bbox": [
     -58.395,
@@ -30525,7 +30525,7 @@
   },
   {
    "id": "i-bardsey-island",
-   "name": "Bardsey Island (United Kingdom)",
+   "name": "Bardsey Island · United Kingdom",
    "kind": "country",
    "bbox": [
     -4.989,
@@ -30538,7 +30538,7 @@
   },
   {
    "id": "i-puka-puka",
-   "name": "Puka-Puka (France)",
+   "name": "Puka-Puka · Island · France",
    "kind": "country",
    "bbox": [
     -138.944,
@@ -30551,7 +30551,7 @@
   },
   {
    "id": "i-litla-dimun",
-   "name": "Lítla Dímun (Faroe Islands)",
+   "name": "Lítla Dímun · Island · Faroe Islands",
    "kind": "country",
    "bbox": [
     -6.962,
@@ -30564,7 +30564,7 @@
   },
   {
    "id": "i-okinoshima",
-   "name": "Okinoshima (Japan)",
+   "name": "Okinoshima · Island · Japan",
    "kind": "country",
    "bbox": [
     129.961,
@@ -30577,7 +30577,7 @@
   },
   {
    "id": "i-isla-salas-y-g",
-   "name": "Isla Salas y Gómez (Chile)",
+   "name": "Isla Salas y Gómez · Island · Chile",
    "kind": "country",
    "bbox": [
     -105.497,
@@ -30590,7 +30590,7 @@
   },
   {
    "id": "i-ball-s-pyramid",
-   "name": "Ball's Pyramid (Australia)",
+   "name": "Ball's Pyramid · Island · Australia",
    "kind": "country",
    "bbox": [
     159.111,
@@ -30603,7 +30603,7 @@
   },
   {
    "id": "i-snake-island",
-   "name": "Snake Island (Ukraine)",
+   "name": "Snake Island · Ukraine",
    "kind": "country",
    "bbox": [
     30.034,
@@ -30616,7 +30616,7 @@
   },
   {
    "id": "i-ilha-da-queima",
-   "name": "Ilha da Queimada Grande (Brazil)",
+   "name": "Ilha da Queimada Grande · Island · Brazil",
    "kind": "country",
    "bbox": [
     -46.807,
@@ -30629,7 +30629,7 @@
   },
   {
    "id": "i-anuta",
-   "name": "Anuta (Solomon Islands)",
+   "name": "Anuta · Island · Solomon Islands",
    "kind": "country",
    "bbox": [
     169.727,
@@ -30642,7 +30642,7 @@
   },
   {
    "id": "i-niulakita",
-   "name": "Niulakita (Tuvalu)",
+   "name": "Niulakita · Island · Tuvalu",
    "kind": "country",
    "bbox": [
     179.378,
@@ -30655,7 +30655,7 @@
   },
   {
    "id": "i-skellig-michae",
-   "name": "Skellig Michael (Ireland)",
+   "name": "Skellig Michael · Island · Ireland",
    "kind": "country",
    "bbox": [
     -10.735,
@@ -30668,7 +30668,7 @@
   },
   {
    "id": "i-principality-o",
-   "name": "Principality of Sealand (United Kingdom)",
+   "name": "Principality of Sealand · Island · United Kingdom",
    "kind": "country",
    "bbox": [
     1.288,
@@ -30681,7 +30681,7 @@
   },
   {
    "id": "i-bassas-da-indi",
-   "name": "Bassas da India (France)",
+   "name": "Bassas da India · Island · France",
    "kind": "country",
    "bbox": [
     39.543,
@@ -30694,7 +30694,7 @@
   },
   {
    "id": "i-santa-cruz-del",
-   "name": "Santa Cruz del Islote (Colombia)",
+   "name": "Santa Cruz del Islote · Island · Colombia",
    "kind": "country",
    "bbox": [
     -75.981,
@@ -30707,7 +30707,7 @@
   },
   {
    "id": "i-market",
-   "name": "Märket (Finland / Sweden)",
+   "name": "Märket · Island · Finland / Sweden",
    "kind": "country",
    "bbox": [
     18.755,
@@ -30720,7 +30720,7 @@
   },
   {
    "id": "i-krakatoa",
-   "name": "Krakatoa (Indonesia)",
+   "name": "Krakatoa · Island · Indonesia",
    "kind": "country",
    "bbox": [
     105.302,
@@ -30733,7 +30733,7 @@
   },
   {
    "id": "i-ko-phi-phi-don",
-   "name": "Ko Phi Phi Don (Thailand)",
+   "name": "Ko Phi Phi Don · Island · Thailand",
    "kind": "country",
    "bbox": [
     98.656,
@@ -30746,7 +30746,7 @@
   },
   {
    "id": "i-perhentian-bes",
-   "name": "Perhentian Besar (Malaysia)",
+   "name": "Perhentian Besar · Island · Malaysia",
    "kind": "country",
    "bbox": [
     102.635,
@@ -30759,7 +30759,7 @@
   },
   {
    "id": "i-san-andres-isl",
-   "name": "San Andres Island (Philippines)",
+   "name": "San Andres Island · Philippines",
    "kind": "country",
    "bbox": [
     123.892,
@@ -30772,7 +30772,7 @@
   },
   {
    "id": "i-mamanuca-islan",
-   "name": "Mamanuca Islands (Philippines)",
+   "name": "Mamanuca Islands · Philippines",
    "kind": "country",
    "bbox": [
     119.705,
@@ -30785,7 +30785,7 @@
   },
   {
    "id": "i-ko-samet",
-   "name": "Ko Samet (Thailand)",
+   "name": "Ko Samet · Island · Thailand",
    "kind": "country",
    "bbox": [
     101.325,
@@ -30798,7 +30798,7 @@
   },
   {
    "id": "i-ko-mak",
-   "name": "Ko Mak (Thailand)",
+   "name": "Ko Mak · Island · Thailand",
    "kind": "country",
    "bbox": [
     98.466,
@@ -30811,7 +30811,7 @@
   },
   {
    "id": "i-ko-sichang",
-   "name": "Ko Sichang (Thailand)",
+   "name": "Ko Sichang · Island · Thailand",
    "kind": "country",
    "bbox": [
     100.643,
@@ -30824,7 +30824,7 @@
   },
   {
    "id": "i-ko-muk",
-   "name": "Ko Muk (Thailand)",
+   "name": "Ko Muk · Island · Thailand",
    "kind": "country",
    "bbox": [
     99.049,
@@ -30837,7 +30837,7 @@
   },
   {
    "id": "i-ko-lipe",
-   "name": "Ko Lipe (Thailand)",
+   "name": "Ko Lipe · Island · Thailand",
    "kind": "country",
    "bbox": [
     98.933,
@@ -30850,7 +30850,7 @@
   },
   {
    "id": "i-con-co",
-   "name": "Cồn Cỏ (Việt Nam)",
+   "name": "Cồn Cỏ · Island · Vietnam",
    "kind": "country",
    "bbox": [
     107.213,
@@ -30863,7 +30863,7 @@
   },
   {
    "id": "i-ly-son",
-   "name": "Lý Sơn (Việt Nam)",
+   "name": "Lý Sơn · Island · Vietnam",
    "kind": "country",
    "bbox": [
     108.993,
