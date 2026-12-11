@@ -47,9 +47,17 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+# Other maps that hold Thai ground: the neighbours' pieces take in a strip of Thailand along the border (Ban At Sanchao showed in
+# Thai under the Cambodia map), Vientiane's box takes in Nong Khai, Kota Bharu's the far south, and the Thai islands' own maps.
+THAI_GROUND_TOO = {'w-khm', 'w-lao', 'w-mys', 'vientiane', 'kotabharu', 'i-ko-phi-phi', 'i-ko-phi-phi-don', 'i-ko-tao',
+                   'i-ko-samet', 'i-ko-mak', 'i-ko-sichang', 'i-ko-muk', 'i-ko-lipe'}
+
+
 def needs_latin_names(place):
-    """Maps of Thailand (cities and the country's pieces): names written only in Thai get a Latin spelling."""
-    return place.get('country') == 'th' or place['id'].startswith('p-tha') or place.get('parent') == 'w-tha'
+    """Maps holding Thai ground (Thailand's cities and pieces, and THAI_GROUND_TOO): names written only in Thai get a Latin
+    spelling. Only Thai-script names are touched, so the rest of a neighbour's map stays as it is."""
+    return (place.get('country') == 'th' or place['id'].startswith('p-tha') or place.get('parent') == 'w-tha'
+            or place['id'] in THAI_GROUND_TOO)
 
 
 def cut_area(place):
