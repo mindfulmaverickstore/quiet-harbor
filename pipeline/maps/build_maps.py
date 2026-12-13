@@ -49,8 +49,13 @@ def run(cmd, **kw):
 
 # Other maps that hold Thai ground: the neighbours' pieces take in a strip of Thailand along the border (Ban At Sanchao showed in
 # Thai under the Cambodia map), Vientiane's box takes in Nong Khai, Kota Bharu's the far south, and the Thai islands' own maps.
-THAI_GROUND_TOO = {'w-khm', 'w-lao', 'w-mys', 'vientiane', 'kotabharu', 'i-ko-phi-phi', 'i-ko-phi-phi-don', 'i-ko-tao',
+THAI_GROUND_TOO = {'vientiane', 'kotabharu', 'i-ko-phi-phi', 'i-ko-phi-phi-don', 'i-ko-tao',
                    'i-ko-samet', 'i-ko-mak', 'i-ko-sichang', 'i-ko-muk', 'i-ko-lipe'}
+# Every map of a country bordering Thailand (Myanmar, Laos, Cambodia, Malaysia) counts too, so a neighbour's map is never left
+# out by hand again: Myanmar's p-mmr-1 was, and Mae Sai showed in Thai under it (13 Dec 2026). Only names wholly in Thai
+# script are touched, so Burmese, Lao, Khmer and Malay names stay as they are.
+THAI_NEIGHBOURS = {'mm', 'la', 'kh', 'my'}
+THAI_NEIGHBOUR_IDS = re.compile(r'[pw]-(mmr|lao|khm|mys)(-|$)')
 # Greek and Cyrillic (romanize.py): the language each country's maps are read in ('el' Greek; the rest Cyrillic tables).
 SCRIPT_COUNTRIES = {'gr': 'el', 'cy': 'el', 'ru': 'ru', 'ua': 'uk', 'by': 'be', 'bg': 'bg', 'rs': 'sr', 'me': 'sr', 'ba': 'sr',
                     'mk': 'mk', 'kz': 'kk', 'kg': 'ky', 'tj': 'tg', 'mn': 'mn'}
@@ -86,7 +91,8 @@ def latin_language(place):
     """How the map's local-script names get a Latin spelling (add_latin_names.py): 'th' Thai, 'el' Greek, a Cyrillic language
     code (romanize.TABLES), or None for maps that need none. Only names wholly in that script are touched."""
     if (place.get('country') == 'th' or place['id'].startswith('p-tha') or place.get('parent') == 'w-tha'
-            or place['id'] in THAI_GROUND_TOO):
+            or place['id'] in THAI_GROUND_TOO or THAI_NEIGHBOUR_IDS.match(place['id'])
+            or (place.get('country') or PLACES_BY_ID.get(place.get('parent') or '', {}).get('country')) in THAI_NEIGHBOURS):
         return 'th'
     return SCRIPT_GROUND_TOO.get(place['id']) or SCRIPT_COUNTRIES.get(_country(place))
 
