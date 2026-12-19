@@ -1,0 +1,70 @@
+# Copies one Protomaps world build (about 140 GB) straight from build.protomaps.com into R2 as world/<build>.pmtiles.
+# Streams: nothing is written to the runner's disk (about 14 GB free), only a few hundred MB of memory are used.
+# mode "speedtest" copies just the first 2 GB to world/speedtest.bin and reports the speed, to estimate the full run.
+name: Copy world file
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: 'Build name from build-metadata.protomaps.dev/builds.json, without .pmtiles (e.g. 20261218)'
+        required: true
+      mode:
+        description: 'speedtest (first 2 GB only) or full'
+        required: true
+        default: speedtest
+        type: choice
+        options: [speedtest, full]
+
+env:
+  RCLONE_CONFIG_R2_TYPE: s3
+  RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+  RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  RCLONE_CONFIG_R2_ENDPOINT: ${{ format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
+  RCLONE_CONFIG_R2_REGION: auto
+  RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  BUILD: ${{ github.event.inputs.build }}
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    # GitHub's limit for one job is 6 hours; at 50 MB/s the full file takes about 47 minutes.
+    timeout-minutes: 350
+    steps:
+      - name: Get rclone
+        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+      - name: Check the build name and size
+        run: |
+          [[ "$BUILD" =~ ^[0-9]{8}$ ]] || { echo "Build must be 8 digits"; exit 1; }
+          curl -fsSL https://build-metadata.protomaps.dev/builds.json -o builds.json
+          SIZE=$(jq -r --arg k "$BUILD.pmtiles" '.[] | select(.key == $k) | .size' builds.json)
+          [ -n "$SIZE" ] || { echo "No such build"; exit 1; }
+          echo "SIZE=$SIZE" >> "$GITHUB_ENV"
+          echo "Build $BUILD: $SIZE bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Speed test (first 2 GB)
+        if: github.event.inputs.mode == 'speedtest'
+        run: |
+          START=$(date +%s)
+          curl -fsS -r 0-2147483647 "https://build.protomaps.com/$BUILD.pmtiles" \
+            | rclone rcat "r2:$R2_BUCKET/world/speedtest.bin" --s3-chunk-size 64M --s3-upload-concurrency 8
+          SECS=$(( $(date +%s) - START ))
+          GOT=$(rclone size "r2:$R2_BUCKET/world/speedtest.bin" --json | jq .bytes)
+          rclone deletefile "r2:$R2_BUCKET/world/speedtest.bin"
+          echo "2 GB in ${SECS}s ($(( GOT / 1048576 / (SECS > 0 ? SECS : 1) )) MB/s); full file about $(( SIZE / 2147483648 * SECS / 60 )) minutes" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Copy the whole file
+        if: github.event.inputs.mode == 'full'
+        run: |
+          # copyurl streams the download into a multipart upload (64 MB parts, 8 at a time: about 512 MB of memory).
+          rclone copyurl "https://build.protomaps.com/$BUILD.pmtiles" "r2:$R2_BUCKET/world/$BUILD.pmtiles" \
+            --s3-chunk-size 64M --s3-upload-concurrency 8 --stats 5m --stats-one-line -v --retries 1 \
+            --header-upload "Content-Type: application/vnd.pmtiles"
+      - name: Check the copy
+        if: github.event.inputs.mode == 'full'
+        run: |
+          GOT=$(rclone size "r2:$R2_BUCKET/world/$BUILD.pmtiles" --json | jq .bytes)
+          echo "R2 world/$BUILD.pmtiles: $GOT bytes, expected $SIZE" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$GOT" = "$SIZE" ] || { echo "Size differs"; exit 1; }
+          # The file starts with the PMTiles mark ("PMTiles" then version 3).
+          rclone cat "r2:$R2_BUCKET/world/$BUILD.pmtiles" --count 8 | xxd | tee -a "$GITHUB_STEP_SUMMARY"
