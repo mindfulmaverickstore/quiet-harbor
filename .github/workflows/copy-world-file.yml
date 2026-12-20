@@ -1,5 +1,6 @@
 # Copies one Protomaps world build (about 140 GB) straight from build.protomaps.com into R2 as world/<build>.pmtiles.
-# Streams: nothing is written to the runner's disk (about 14 GB free), only a few hundred MB of memory are used.
+# Streams: nothing is written to the runner's disk (about 14 GB free). The file is copied in 128 MB pieces (byte ranges),
+# 8 at a time, each into one part of a multipart upload with its own retries, so a dropped download repeats one piece only.
 # mode "speedtest" copies just the first 2 GB to world/speedtest.bin and reports the speed, to estimate the full run.
 name: Copy world file
 
@@ -17,24 +18,21 @@ on:
         options: [speedtest, full]
 
 env:
-  RCLONE_CONFIG_R2_TYPE: s3
-  RCLONE_CONFIG_R2_PROVIDER: Cloudflare
-  RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-  RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-  RCLONE_CONFIG_R2_ENDPOINT: ${{ format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
-  RCLONE_CONFIG_R2_REGION: auto
-  RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2_ENDPOINT: ${{ format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
   R2_BUCKET: ${{ secrets.R2_BUCKET }}
   BUILD: ${{ github.event.inputs.build }}
+  MODE: ${{ github.event.inputs.mode }}
 
 jobs:
   copy:
     runs-on: ubuntu-latest
-    # GitHub's limit for one job is 6 hours; at 50 MB/s the full file takes about 47 minutes.
+    # GitHub's limit for one job is 6 hours; at 80 MB/s the full file takes about 30 minutes.
     timeout-minutes: 350
     steps:
-      - name: Get rclone
-        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+      - name: Get tools
+        run: pip install -q boto3 requests
       - name: Check the build name and size
         run: |
           [[ "$BUILD" =~ ^[0-9]{8}$ ]] || { echo "Build must be 8 digits"; exit 1; }
@@ -43,28 +41,71 @@ jobs:
           [ -n "$SIZE" ] || { echo "No such build"; exit 1; }
           echo "SIZE=$SIZE" >> "$GITHUB_ENV"
           echo "Build $BUILD: $SIZE bytes" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Speed test (first 2 GB)
-        if: github.event.inputs.mode == 'speedtest'
+      - name: Copy
+        shell: python
         run: |
-          START=$(date +%s)
-          curl -fsS -r 0-2147483647 "https://build.protomaps.com/$BUILD.pmtiles" \
-            | rclone rcat "r2:$R2_BUCKET/world/speedtest.bin" --s3-chunk-size 64M --s3-upload-concurrency 8
-          SECS=$(( $(date +%s) - START ))
-          GOT=$(rclone size "r2:$R2_BUCKET/world/speedtest.bin" --json | jq .bytes)
-          rclone deletefile "r2:$R2_BUCKET/world/speedtest.bin"
-          echo "2 GB in ${SECS}s ($(( GOT / 1048576 / (SECS > 0 ? SECS : 1) )) MB/s); full file about $(( SIZE / 2147483648 * SECS / 60 )) minutes" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Copy the whole file
-        if: github.event.inputs.mode == 'full'
-        run: |
-          # copyurl streams the download into a multipart upload (64 MB parts, 8 at a time: about 512 MB of memory).
-          rclone copyurl "https://build.protomaps.com/$BUILD.pmtiles" "r2:$R2_BUCKET/world/$BUILD.pmtiles" \
-            --s3-chunk-size 64M --s3-upload-concurrency 8 --stats 5m --stats-one-line -v --retries 1 \
-            --header-upload "Content-Type: application/vnd.pmtiles"
-      - name: Check the copy
-        if: github.event.inputs.mode == 'full'
-        run: |
-          GOT=$(rclone size "r2:$R2_BUCKET/world/$BUILD.pmtiles" --json | jq .bytes)
-          echo "R2 world/$BUILD.pmtiles: $GOT bytes, expected $SIZE" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$GOT" = "$SIZE" ] || { echo "Size differs"; exit 1; }
-          # The file starts with the PMTiles mark ("PMTiles" then version 3).
-          rclone cat "r2:$R2_BUCKET/world/$BUILD.pmtiles" --count 8 | xxd | tee -a "$GITHUB_STEP_SUMMARY"
+          import os, sys, time, threading, boto3, requests
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from botocore.config import Config
+
+          s3 = boto3.client('s3', endpoint_url=os.environ['R2_ENDPOINT'], region_name='auto',
+                            config=Config(retries={'max_attempts': 5, 'mode': 'standard'}, max_pool_connections=16))
+          bucket, build, mode = os.environ['R2_BUCKET'], os.environ['BUILD'], os.environ['MODE']
+          size = int(os.environ['SIZE'])
+          url = f'https://build.protomaps.com/{build}.pmtiles'
+          key = f'world/{build}.pmtiles' if mode == 'full' else 'world/speedtest.bin'
+          if mode != 'full':
+              size = 2 * 1024**3
+          PART = 128 * 1024**2
+
+          # Unfinished uploads left under world/ by an earlier failed run are removed first (they are billed as storage).
+          for u in s3.list_multipart_uploads(Bucket=bucket, Prefix='world/').get('Uploads', []):
+              print('Removing unfinished upload', u['Key'], u['UploadId'][:12])
+              s3.abort_multipart_upload(Bucket=bucket, Key=u['Key'], UploadId=u['UploadId'])
+
+          up = s3.create_multipart_upload(Bucket=bucket, Key=key, ContentType='application/vnd.pmtiles')['UploadId']
+          ranges = [(i + 1, start, min(start + PART, size) - 1) for i, start in enumerate(range(0, size, PART))]
+          done, lock, started = [0], threading.Lock(), time.time()
+
+          def copy(part):
+              n, a, b = part
+              for attempt in range(1, 9):
+                  try:
+                      r = requests.get(url, headers={'Range': f'bytes={a}-{b}'}, timeout=120)
+                      r.raise_for_status()
+                      data = r.content
+                      if len(data) != b - a + 1:
+                          raise IOError(f'got {len(data)} bytes, wanted {b - a + 1}')
+                      etag = s3.upload_part(Bucket=bucket, Key=key, UploadId=up, PartNumber=n, Body=data)['ETag']
+                      with lock:
+                          done[0] += 1
+                          if done[0] % 50 == 0 or done[0] == len(ranges):
+                              secs = time.time() - started
+                              print(f'{done[0]}/{len(ranges)} pieces, {done[0] * PART / secs / 1048576:.0f} MB/s', flush=True)
+                      return {'PartNumber': n, 'ETag': etag}
+                  except Exception as e:
+                      print(f'piece {n} attempt {attempt} failed: {e}', flush=True)
+                      time.sleep(min(60, 5 * attempt))
+              raise RuntimeError(f'piece {n} failed 8 times')
+
+          try:
+              with ThreadPoolExecutor(8) as pool:
+                  parts = [f.result() for f in as_completed([pool.submit(copy, p) for p in ranges])]
+              parts.sort(key=lambda p: p['PartNumber'])
+              s3.complete_multipart_upload(Bucket=bucket, Key=key, UploadId=up, MultipartUpload={'Parts': parts})
+          except Exception:
+              s3.abort_multipart_upload(Bucket=bucket, Key=key, UploadId=up)
+              raise
+
+          secs = time.time() - started
+          got = s3.head_object(Bucket=bucket, Key=key)['ContentLength']
+          head = s3.get_object(Bucket=bucket, Key=key, Range='bytes=0-7')['Body'].read()
+          msg = f'{key}: {got} bytes (expected {size}) in {secs / 60:.0f} min, {got / secs / 1048576:.0f} MB/s; starts {head!r}'
+          if mode != 'full':
+              s3.delete_object(Bucket=bucket, Key=key)
+              msg += f'; full file about {int(os.environ["SIZE"]) / (got / secs) / 60:.0f} min'
+          print(msg)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(msg + '\n')
+          if got != size or not head.startswith(b'PMTiles'):
+              sys.exit('Copy does not match')
