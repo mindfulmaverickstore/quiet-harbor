@@ -15,8 +15,8 @@ import argparse, gzip, json, math, os, sys, tempfile, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_maps as bm  # upload() and the public address
-from pmtiles.reader import Reader, MmapSource, all_tiles
-from pmtiles.tile import zxy_to_tileid  # noqa: F401  (kept for readers who want to inspect tiles)
+from pmtiles.reader import Reader, MmapSource
+from pmtiles.tile import deserialize_directory, tileid_to_zxy, zxy_to_tileid
 import mapbox_vector_tile as mvt
 
 FOOD_KINDS = {'restaurant', 'fast_food', 'cafe', 'bar', 'pub', 'ice_cream', 'bakery', 'biergarten', 'food_court', 'marketplace'}
@@ -24,19 +24,37 @@ CHUNK = 20_000
 EXTENT = 4096
 
 
+def top_tiles(source):
+    """(z, x, y), bytes of the most detailed tiles that hold places. Each different tile is opened once: Greenland's map repeats
+    its blank ice tiles 26 million times, and opening every one took hours."""
+    header = Reader(source).header()
+    first = zxy_to_tileid(header['max_zoom'], 0, 0)
+    without = set()  # where the tiles with no places sit in the file
+
+    def walk(offset, length):
+        for e in deserialize_directory(source(offset, length)):
+            if e.run_length == 0:
+                yield from walk(header['leaf_directory_offset'] + e.offset, e.length)
+            elif e.tile_id + e.run_length > first and e.offset not in without:
+                data = source(header['tile_data_offset'] + e.offset, e.length)
+                try:
+                    data = gzip.decompress(data)
+                except OSError:
+                    pass
+                if b'pois' not in data:  # the layer's name is written as is in the tile
+                    without.add(e.offset)
+                    continue
+                for i in range(max(e.tile_id, first), e.tile_id + e.run_length):
+                    yield tileid_to_zxy(i), data
+
+    yield from walk(header['root_offset'], header['root_length'])
+
+
 def named_places(path, kinds):
     """(name, kind, lat, lon) of every named place of these kinds in the file's most detailed tiles."""
     seen = {}
     with open(path, 'rb') as f:
-        source = MmapSource(f)
-        top = Reader(source).header()['max_zoom']
-        for (z, x, y), data in all_tiles(source):
-            if z != top:
-                continue
-            try:
-                data = gzip.decompress(data)
-            except OSError:
-                pass
+        for (z, x, y), data in top_tiles(MmapSource(f)):
             layer = mvt.decode(data).get('pois')
             if not layer:
                 continue
