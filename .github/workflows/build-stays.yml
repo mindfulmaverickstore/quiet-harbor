@@ -1,0 +1,97 @@
+# Lists the named places to stay in every published map, as one small file per square degree. Uploads nothing to storage: the result
+# is kept with the run (artifact "stays", 3 days) to be checked first.
+# Run it from GitHub: Actions > "Build stays" > Run workflow.
+# Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET.
+name: Build stays
+
+on:
+  workflow_dispatch:
+    inputs:
+      places:
+        description: 'all, or map ids separated by spaces'
+        required: true
+        default: 'all'
+
+permissions:
+  contents: read
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  AWS_DEFAULT_REGION: auto
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+  S3_ENDPOINT: ${{ format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
+  S3_BUCKET: ${{ secrets.R2_BUCKET }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.list.outputs.groups }}
+    steps:
+      - id: list
+        env:
+          PLACES: ${{ github.event.inputs.places }}
+        shell: python
+        run: |
+          import gzip, json, os, subprocess
+          raw = subprocess.run(['aws', 's3', 'cp', f"s3://{os.environ['S3_BUCKET']}/maps/catalog.json", '-', '--endpoint-url', os.environ['S3_ENDPOINT']], capture_output=True, check=True).stdout
+          maps = json.loads(gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw)['maps']
+          want = os.environ['PLACES'].split()
+          if want != ['all']:
+              maps = [m for m in maps if m['id'] in want]
+          # Groups of about the same size, biggest maps first.
+          groups = [[0, []] for _ in range(min(20, len(maps)))]
+          for m in sorted(maps, key=lambda m: -(m['mb'] or 0)):
+              g = min(groups, key=lambda g: g[0])
+              g[0] += (m['mb'] or 0) + 2
+              g[1].append(m['id'])
+          print(len(maps), 'maps')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('groups=' + json.dumps([{'n': i, 'ids': ' '.join(g[1])} for i, g in enumerate(groups)]) + '\n')
+
+  read:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: read ${{ matrix.group.n }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -q pmtiles mapbox-vector-tile
+      - run: python3 pipeline/maps/build_stays.py --parts parts --ids ${{ matrix.group.ids }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.group.n }}
+          path: parts
+          retention-days: 1
+
+  # Skipped if any map could not be read, so a list with holes is never mistaken for the whole one.
+  join:
+    needs: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -q pmtiles mapbox-vector-tile
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - run: ls parts | wc -l && python3 pipeline/maps/build_stays.py --merge parts --out stays
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stays
+          path: stays
+          retention-days: 3

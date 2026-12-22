@@ -24,8 +24,8 @@ CHUNK = 20_000
 EXTENT = 4096
 
 
-def food_places(path):
-    """(name, kind, lat, lon) of every named food place in the file's most detailed tiles."""
+def named_places(path, kinds):
+    """(name, kind, lat, lon) of every named place of these kinds in the file's most detailed tiles."""
     seen = {}
     with open(path, 'rb') as f:
         source = MmapSource(f)
@@ -43,7 +43,7 @@ def food_places(path):
             n = 2 ** z
             for ft in layer['features']:
                 p = ft['properties']
-                if p.get('kind') not in FOOD_KINDS or not p.get('name'):
+                if p.get('kind') not in kinds or not p.get('name'):
                     continue
                 px, py = ft['geometry']['coordinates']
                 lon = (x + px / EXTENT) / n * 360 - 180
@@ -107,7 +107,7 @@ def main():
                 with urllib.request.urlopen(req, timeout=120) as r, open(local, 'wb') as f:
                     while chunk := r.read(8 << 20):
                         f.write(chunk)
-                rows = food_places(local)
+                rows = named_places(local, FOOD_KINDS)
             except Exception as e:  # a missing or broken map must not stop the others
                 print(f'{pid}: failed ({e})')
                 failed.append(pid)
