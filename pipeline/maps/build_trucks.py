@@ -46,7 +46,8 @@ fsq = db.execute(f"""
 print('Foursquare trucks:', len(fsq))
 
 trucks, grid = [], {}
-def add(t):
+def add(t, wins=False):
+    # wins: a record that must not be lost to the merge (a council booking carries the dates): it takes over the older one.
     gy, gx = int(t['lat'] / 0.0005), int(t['lon'] / 0.0005)
     n = norm(t['name'])
     # The same truck in both sources: within 60 m with a similar name.
@@ -55,10 +56,14 @@ def add(t):
             for o in grid.get((gy + dy, gx + dx), []):
                 if abs(o['lat'] - t['lat']) < 0.0006 and abs(o['lon'] - t['lon']) < 0.0008:
                     m = norm(o['name'])
-                    if n and m and (n in m or m in n):
+                    if n and m and (n in m or m in n) and not (wins and o.get('booked')):
                         for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
                             if t.get(k) and not o.get(k):
                                 o[k] = t[k]
+                        if wins:
+                            merged = {**o, **t}
+                            o.clear()
+                            o.update(merged)
                         return
     grid.setdefault((gy, gx), []).append(t)
     trucks.append(t)
@@ -151,6 +156,37 @@ try:
     print('Brussels spots added')
 except Exception as e:
     print('Brussels feed skipped:', e)
+
+# Brisbane City Council, "Food Trucks and Coffee Carts" (CC BY 4.0, credit: Brisbane City Council). The council's sites are empty
+# unless someone has booked them, so only trucks with an upcoming booking are added: one per truck per site, with its dates.
+# The council's "Vegan" tag means vegan food is offered, not that the truck is vegan, so it sets "options", never "diet".
+try:
+    base = 'https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/bne-food-trucks-'
+    feed = lambda name: json.load(urllib.request.urlopen(urllib.request.Request(f'{base}{name}/exports/json', headers={'User-Agent': 'map-build/1.0'}), timeout=60))
+    vehicles = {v['vehicle_id']: v for v in feed('vehicles')}
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=10))).date().isoformat()  # Brisbane's date
+    booked = {}
+    for r in feed('bookings'):
+        if r.get('geopoint') and r.get('name') and (r.get('booking_date') or '') >= today:
+            booked.setdefault((r['location_id'], r['vehicle_id']), []).append(r)
+    for (site, vehicle), rows in booked.items():
+        rows.sort(key=lambda r: r['booking_date'])
+        r, v = rows[0], vehicles.get(vehicle, {})
+        days = list(dict.fromkeys(datetime.date.fromisoformat(x['booking_date']).strftime('%a %-d %b') for x in rows))
+        sells = ', '.join(r.get('category') or [])
+        note = (f'{sells}. ' if sells else '') + 'Booked ' + ', '.join(days[:4]) + (' and later' if len(days) > 4 else '') + '; bookings can change'
+        t = {'id': f'bne/{site}/{vehicle}', 'name': r['name'].strip(), 'lat': round(r['geopoint']['lat'], 6), 'lon': round(r['geopoint']['lon'], 6),
+             'src': 'Brisbane City Council', 'updated': today, 'fixed': True, 'booked': True, 'city': 'Brisbane', 'note': note}
+        if r.get('street'):
+            t['street'] = ', '.join(x for x in (r['street'], r.get('suburb')) if x)
+        for k, f in (('website', 'website'), ('instagram', 'instagram_url'), ('facebook', 'facebook_url')):
+            if v.get(f): t[k] = v[f].split('?')[0] if k == 'instagram' else v[f]  # no tracking codes
+        if 'Vegan' in (r.get('dietary_category') or []):
+            t['options'] = True
+        add(t, wins=True)
+    print('Brisbane booked spots added:', len(booked))
+except Exception as e:
+    print('Brisbane feed skipped:', e)
 
 tiles = {}
 for t in trucks:
