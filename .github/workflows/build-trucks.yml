@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: pip install duckdb
+      - run: pip install duckdb pillow
       - name: Build and upload
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

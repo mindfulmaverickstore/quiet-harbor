@@ -9,9 +9,10 @@ Sources: Overture Maps, category "food_truck_stand" (CDLA Permissive 2.0), and F
 Trucks move, so each one carries the day its source last had it ("updated") and the layer says so; "diet" is set only when
 the name carries one of our matching words (MATCH_RULES), since neither source flags diets for trucks.
 """
-import datetime, gzip, json, math, os, re, subprocess, tempfile, unicodedata, urllib.parse, urllib.request
+import datetime, gzip, io, json, math, os, re, subprocess, tempfile, unicodedata, urllib.parse, urllib.request
 
 import duckdb
+from PIL import Image, ImageOps
 
 RULES = json.loads(os.environ['MATCH_RULES'])
 ENDPOINT, BUCKET = os.environ['S3_ENDPOINT'], os.environ['S3_BUCKET']
@@ -160,6 +161,24 @@ except Exception as e:
 # Brisbane City Council, "Food Trucks and Coffee Carts" (CC BY 4.0, credit: Brisbane City Council). The council's sites are empty
 # unless someone has booked them, so only trucks with an upcoming booking are added: one per truck per site, with its dates.
 # The council's "Vegan" tag means vegan food is offered, not that the truck is vegan, so it sets "options", never "diet".
+# Each truck's cover photo is under the same licence: a smaller copy is kept on our own storage (trucks/photos/), so phones
+# never have to contact the council. The whole picture is kept, never cropped.
+PHOTOS = tempfile.mkdtemp()
+
+
+def keep_photo(f):
+    name = f'{f["id"]}.jpg'
+    path = os.path.join(PHOTOS, name)
+    if not os.path.exists(path):
+        raw = urllib.request.urlopen(urllib.request.Request(f['url'], headers={'User-Agent': 'map-build/1.0'}), timeout=60).read()
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGBA')
+        im.thumbnail((900, 600))
+        flat = Image.new('RGB', im.size, 'white')  # see-through logos get a white ground
+        flat.paste(im, mask=im.getchannel('A'))
+        flat.save(path, 'JPEG', quality=80)
+    return f'photos/{name}'
+
+
 try:
     base = 'https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/bne-food-trucks-'
     feed = lambda name: json.load(urllib.request.urlopen(urllib.request.Request(f'{base}{name}/exports/json', headers={'User-Agent': 'map-build/1.0'}), timeout=60))
@@ -177,6 +196,22 @@ try:
         note = (f'{sells}. ' if sells else '') + 'Booked ' + ', '.join(days[:4]) + (' and later' if len(days) > 4 else '') + '; bookings can change'
         t = {'id': f'bne/{site}/{vehicle}', 'name': r['name'].strip(), 'lat': round(r['geopoint']['lat'], 6), 'lon': round(r['geopoint']['lon'], 6),
              'src': 'Brisbane City Council', 'updated': today, 'fixed': True, 'booked': True, 'city': 'Brisbane', 'note': note}
+        # The times as Brisbane time, so the phone can say "Here now" wherever it is set to.
+        # Back-to-back bookings (10:00-15:00 then 15:00-21:00) are one visit.
+        when = []
+        for start, end in sorted((f'{x["booking_date"]}T{x["start"]}+10:00', f'{x["booking_date"]}T{x["finish"]}+10:00') for x in rows if x.get('start') and x.get('finish')):
+            if when and start <= when[-1][1]:
+                when[-1][1] = max(when[-1][1], end)
+            else:
+                when.append([start, end])
+        t['when'] = when
+        if sells:
+            t['sells'] = sells
+        if v.get('cover_photo'):
+            try:
+                t['photo'] = keep_photo(v['cover_photo'])
+            except Exception as e:
+                print('photo skipped:', r['name'], e)
         if r.get('street'):
             t['street'] = ', '.join(x for x in (r['street'], r.get('suburb')) if x)
         for k, f in (('website', 'website'), ('instagram', 'instagram_url'), ('facebook', 'facebook_url')):
@@ -202,7 +237,10 @@ with open(os.path.join(out, 'index.json'), 'w') as f:
     json.dump({'built': datetime.date.today().isoformat(), 'overture': OVERTURE, 'foursquare': FSQ_RELEASE,
                'credit': 'Overture Maps Foundation; Foursquare Open Source Places (Apache 2.0)', 'tiles': {k: len(v) for k, v in tiles.items()}}, f)
 subprocess.run(['aws', 's3', 'sync', out, f's3://{BUCKET}/trucks/', '--endpoint-url', ENDPOINT, '--delete', '--content-type', 'application/json',
-                '--content-encoding', 'gzip', '--exclude', 'index.json', '--only-show-errors'], check=True)
+                '--content-encoding', 'gzip', '--exclude', 'index.json', '--exclude', 'photos/*', '--only-show-errors'], check=True)
+if os.listdir(PHOTOS):
+    subprocess.run(['aws', 's3', 'sync', PHOTOS, f's3://{BUCKET}/trucks/photos/', '--endpoint-url', ENDPOINT, '--delete', '--content-type', 'image/jpeg',
+                    '--cache-control', 'max-age=86400', '--only-show-errors'], check=True)
 subprocess.run(['aws', 's3', 'cp', os.path.join(out, 'index.json'), f's3://{BUCKET}/trucks/index.json', '--endpoint-url', ENDPOINT,
                 '--content-type', 'application/json', '--only-show-errors'], check=True)
 print('uploaded', len(tiles), 'squares')
