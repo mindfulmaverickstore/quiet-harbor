@@ -237,10 +237,10 @@ with open(os.path.join(out, 'index.json'), 'w') as f:
     json.dump({'built': datetime.date.today().isoformat(), 'overture': OVERTURE, 'foursquare': FSQ_RELEASE,
                'credit': 'Overture Maps Foundation; Foursquare Open Source Places (Apache 2.0)', 'tiles': {k: len(v) for k, v in tiles.items()}}, f)
 subprocess.run(['aws', 's3', 'sync', out, f's3://{BUCKET}/trucks/', '--endpoint-url', ENDPOINT, '--delete', '--content-type', 'application/json',
-                '--content-encoding', 'gzip', '--exclude', 'index.json', '--exclude', 'photos/*', '--only-show-errors'], check=True)
+                '--content-encoding', 'gzip', '--cache-control', 'max-age=3600', '--exclude', 'index.json', '--exclude', 'photos/*', '--only-show-errors'], check=True)
 if os.listdir(PHOTOS):
     subprocess.run(['aws', 's3', 'sync', PHOTOS, f's3://{BUCKET}/trucks/photos/', '--endpoint-url', ENDPOINT, '--delete', '--content-type', 'image/jpeg',
                     '--cache-control', 'max-age=86400', '--only-show-errors'], check=True)
 subprocess.run(['aws', 's3', 'cp', os.path.join(out, 'index.json'), f's3://{BUCKET}/trucks/index.json', '--endpoint-url', ENDPOINT,
-                '--content-type', 'application/json', '--only-show-errors'], check=True)
+                '--content-type', 'application/json', '--cache-control', 'max-age=3600', '--only-show-errors'], check=True)
 print('uploaded', len(tiles), 'squares')
