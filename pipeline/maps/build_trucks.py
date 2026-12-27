@@ -7,9 +7,16 @@ data: trucks/<lat>_<lon>.json (gzip), plus trucks/index.json.
 Sources: Overture Maps, category "food_truck_stand" (CDLA Permissive 2.0), and Foursquare Open Source Places, category "Food Truck"
 (Apache 2.0). Closed ones and ones Overture doubts exist (confidence under 0.3) are left out. A truck seen in both is kept once.
 Trucks move, so each one carries the day its source last had it ("updated") and the layer says so; "diet" is set only when
-the name carries one of our matching words (MATCH_RULES), since neither source flags diets for trucks.
+the name carries one of our matching words (MATCH_RULES), since neither source flags diets for trucks. City lists add more.
+
+Every source stands on its own. A good read is saved (trucks-build/<source>.json.gz); one that fails, comes back empty or has
+shrunk by more than a tenth is replaced by that saved copy, so one source's trouble never removes or holds back another's.
+The run then ends as failed (GitHub emails that) and the schedule tries again, twice a day, until every source reads cleanly.
+trucks-build/status.json records what happened (the admin page shows it). The list published before is kept in
+trucks-previous/. By hand: ACCEPT=sf,brisbane takes a smaller read as real; RESTORE=true puts the previous list back;
+TEST_FAIL=true only fails the run, to see that the email arrives.
 """
-import datetime, gzip, io, json, math, os, re, subprocess, tempfile, unicodedata, urllib.parse, urllib.request
+import datetime, gzip, io, json, math, os, re, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
 
 import duckdb
 from PIL import Image, ImageOps
@@ -21,80 +28,130 @@ FSQ_TRUCK = '4bf58dd8d48988d1cb941735'
 # Trucks come and go: only Foursquare listings refreshed in the last two years are kept.
 CUTOFF = (datetime.date.today() - datetime.timedelta(days=730)).isoformat()
 NAME_A = re.compile(RULES['name_a'])
-norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', (s or '').lower()))
+# "&" and "and" are the same name.
+norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', (s or '').lower().replace('&', ' and ')))
 
-cat = json.load(urllib.request.urlopen('https://stac.overturemaps.org/catalog.json', timeout=30))
-OVERTURE = cat['latest']
-OV_DAY = OVERTURE[:10]
-db = duckdb.connect()
-db.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';")
-# Overture's files are public: read them without our storage keys (they would be refused).
-db.execute("CREATE OR REPLACE SECRET ov (TYPE S3, KEY_ID '', SECRET '', REGION 'us-west-2', SCOPE 's3://overturemaps-us-west-2')")
+NOW = datetime.datetime.now(datetime.timezone.utc)
+TODAY = NOW.date().isoformat()
+BRISBANE_NOW = NOW.astimezone(datetime.timezone(datetime.timedelta(hours=10)))
+# The week's build is due from Monday 09:40 (UTC): a scheduled run does nothing once that week's has passed.
+WEEK = '{}-W{:02d}'.format(*(NOW - datetime.timedelta(hours=9, minutes=40)).isocalendar()[:2])
+ACCEPT = {x.strip() for x in os.environ.get('ACCEPT', '').split(',') if x.strip()}
+RUN = '{}/{}/actions/runs/{}'.format(*(os.environ.get(k, '') for k in ('GITHUB_SERVER_URL', 'GITHUB_REPOSITORY', 'GITHUB_RUN_ID')))
 
-ov = db.execute(f"""
-    select id, names.primary, bbox.ymin, bbox.xmin, websites[1], phones[1], addresses[1].freeform, addresses[1].locality, socials
-    from read_parquet('s3://overturemaps-us-west-2/release/{OVERTURE}/theme=places/type=place/*', hive_partitioning=1)
-    where taxonomy.primary = 'food_truck_stand' and names.primary is not null
-      and coalesce(operating_status, 'open') <> 'permanently_closed' and (confidence is null or confidence >= 0.3)""").fetchall()
-print('Overture trucks:', len(ov))
 
-db.execute(f"CREATE SECRET hf (TYPE HUGGINGFACE, TOKEN '{os.environ['HF_TOKEN']}')")
-fsq = db.execute(f"""
-    select fsq_place_id, name, latitude, longitude, website, tel, address, locality, cast(date_refreshed as varchar), instagram, facebook_id
-    from read_parquet('hf://datasets/foursquare/fsq-os-places/release/dt={FSQ_RELEASE}/places/parquet/*.parquet')
-    where date_closed is null and name is not null and latitude is not null and list_contains(fsq_category_ids, '{FSQ_TRUCK}')
-      and cast(date_refreshed as varchar) >= '{CUTOFF}'""").fetchall()
-print('Foursquare trucks:', len(fsq))
+def aws(*args, **kw):
+    return subprocess.run(['aws', 's3', *args, '--endpoint-url', ENDPOINT], check=kw.pop('check', True), **kw)
 
-trucks, grid = [], {}
-def add(t, wins=False):
-    # wins: a record that must not be lost to the merge (a council booking carries the dates): it takes over the older one.
-    gy, gx = int(t['lat'] / 0.0005), int(t['lon'] / 0.0005)
-    n = norm(t['name'])
-    # The same truck in both sources: within 60 m with a similar name.
-    for dy in (-1, 0, 1):
-        for dx in (-1, 0, 1):
-            for o in grid.get((gy + dy, gx + dx), []):
-                if abs(o['lat'] - t['lat']) < 0.0006 and abs(o['lon'] - t['lon']) < 0.0008:
-                    m = norm(o['name'])
-                    if n and m and (n in m or m in n) and not (wins and o.get('booked')):
-                        for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
-                            if t.get(k) and not o.get(k):
-                                o[k] = t[k]
-                        if wins:
-                            merged = {**o, **t}
-                            o.clear()
-                            o.update(merged)
-                        return
-    grid.setdefault((gy, gx), []).append(t)
-    trucks.append(t)
 
-for gid, name, lat, lon, web, phone, street, city, socials in ov:
-    t = {'id': f'ov/{gid}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': 'Overture Maps', 'updated': OV_DAY}
-    for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city)):
-        if v: t[k] = str(v)
-    for u in socials or []:
-        low = str(u).lower()
-        if 'instagram.com' in low and 'instagram' not in t:
-            t['instagram'] = str(u)
-        elif ('facebook.com' in low or 'fb.com' in low) and 'facebook' not in t:
-            t['facebook'] = str(u)
-    add(t)
-for fid, name, lat, lon, web, phone, street, city, refreshed, ig, fb in fsq:
-    t = {'id': f'fsq/{fid}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': 'Foursquare', 'updated': (refreshed or '')[:10]}
-    for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city)):
-        if v: t[k] = str(v)
-    if ig:
-        t['instagram'] = f'https://www.instagram.com/{str(ig).strip().lstrip("@")}'
-    if fb:
-        t['facebook'] = f'https://www.facebook.com/{fb}'
-    add(t)
+def names_under(prefix):
+    r = aws('ls', f's3://{BUCKET}/{prefix}', check=False, capture_output=True, text=True)
+    if r.returncode and r.stderr.strip():  # an empty folder answers with an error code and no message
+        raise RuntimeError(f'could not list {prefix}: {r.stderr.strip()[:200]}')
+    return {line.split()[-1] for line in r.stdout.splitlines() if line.strip()}
+
+
+def read_stored(prefix, name):
+    if name not in names_under(prefix):
+        return None
+    return aws('cp', f's3://{BUCKET}/{prefix}{name}', '-', capture_output=True).stdout
+
+
+def store(data, key, *headers):
+    with tempfile.NamedTemporaryFile() as f:
+        f.write(data)
+        f.flush()
+        aws('cp', f.name, f's3://{BUCKET}/{key}', '--only-show-errors', *headers)
+
+
+# The list files from one folder to another, photos apart. Every file is copied (a plain sync would skip ones it takes to be
+# newer), then the ones the source no longer has are removed.
+def copy_list(frm, to):
+    args = (f's3://{BUCKET}/{frm}', f's3://{BUCKET}/{to}', '--exclude', 'photos/*', '--only-show-errors')
+    aws('cp', *args, '--recursive')
+    aws('sync', *args, '--delete')
+
+
+def write_status(status):
+    status['checked'] = NOW.isoformat(timespec='seconds')
+    status['run'] = RUN
+    store(json.dumps(status, ensure_ascii=False).encode(), 'trucks-build/status.json', '--content-type', 'application/json', '--cache-control', 'max-age=60')
+
+
+# An error as one short line, without any of our keys in it (the status file can be read by anyone).
+def plain(e):
+    # Our own complaints (ValueError) read as they are; anything else is named too.
+    text = ((str(e) if type(e) is ValueError else f'{type(e).__name__}: {e}').splitlines() or [''])[0]
+    for k in ('HF_TOKEN', 'MATCH_RULES', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'S3_ENDPOINT', 'S3_BUCKET'):
+        if len(os.environ.get(k, '')) > 5:
+            text = text.replace(os.environ[k], '...')
+    return text[:200]
+
+
+def fetch_json(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'map-build/1.0'}), timeout=60))
+
+
+def database():
+    db = duckdb.connect()
+    db.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';")
+    return db
+
+
+# ===== The sources. Each returns the trucks as we list them, or raises. =====
+
+def from_overture():
+    release = json.load(urllib.request.urlopen('https://stac.overturemaps.org/catalog.json', timeout=30))['latest']
+    db = database()
+    # Overture's files are public: read them without our storage keys (they would be refused).
+    db.execute("CREATE OR REPLACE SECRET ov (TYPE S3, KEY_ID '', SECRET '', REGION 'us-west-2', SCOPE 's3://overturemaps-us-west-2')")
+    rows = db.execute(f"""
+        select id, names.primary, bbox.ymin, bbox.xmin, websites[1], phones[1], addresses[1].freeform, addresses[1].locality, socials
+        from read_parquet('s3://overturemaps-us-west-2/release/{release}/theme=places/type=place/*', hive_partitioning=1)
+        where taxonomy.primary = 'food_truck_stand' and names.primary is not null
+          and coalesce(operating_status, 'open') <> 'permanently_closed' and (confidence is null or confidence >= 0.3)""").fetchall()
+    out = []
+    for gid, name, lat, lon, web, phone, street, city, socials in rows:
+        t = {'id': f'ov/{gid}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': 'Overture Maps', 'updated': release[:10]}
+        for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city)):
+            if v: t[k] = str(v)
+        for u in socials or []:
+            low = str(u).lower()
+            if 'instagram.com' in low and 'instagram' not in t:
+                t['instagram'] = str(u)
+            elif ('facebook.com' in low or 'fb.com' in low) and 'facebook' not in t:
+                t['facebook'] = str(u)
+        out.append(t)
+    return {'trucks': out, 'release': release}
+
+
+def from_foursquare():
+    db = database()
+    db.execute(f"CREATE SECRET hf (TYPE HUGGINGFACE, TOKEN '{os.environ['HF_TOKEN']}')")
+    rows = db.execute(f"""
+        select fsq_place_id, name, latitude, longitude, website, tel, address, locality, cast(date_refreshed as varchar), instagram, facebook_id
+        from read_parquet('hf://datasets/foursquare/fsq-os-places/release/dt={FSQ_RELEASE}/places/parquet/*.parquet')
+        where date_closed is null and name is not null and latitude is not null and list_contains(fsq_category_ids, '{FSQ_TRUCK}')
+          and cast(date_refreshed as varchar) >= '{CUTOFF}'""").fetchall()
+    out = []
+    for fid, name, lat, lon, web, phone, street, city, refreshed, ig, fb in rows:
+        t = {'id': f'fsq/{fid}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': 'Foursquare', 'updated': (refreshed or '')[:10]}
+        for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city)):
+            if v: t[k] = str(v)
+        if ig:
+            t['instagram'] = f'https://www.instagram.com/{str(ig).strip().lstrip("@")}'
+        if fb:
+            t['facebook'] = f'https://www.facebook.com/{fb}'
+        out.append(t)
+    return {'trucks': out}
+
 
 # City of Vancouver Open Data, "Food Vendors": permitted street food spots (Open Government Licence - Vancouver). Fixed spots, so
 # they are marked "fixed"; the description is kept, and a description with one of our matching words sets "diet".
-try:
+def from_vancouver():
+    out = []
     url = 'https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/food-vendors/records?limit=100'
-    for r in json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'map-build/1.0'}), timeout=60)).get('results', []):
+    for r in fetch_json(url).get('results', []):
         pt = r.get('geo_point_2d')
         if not pt or r.get('status') not in (None, 'open'):
             continue
@@ -106,18 +163,18 @@ try:
         if r.get('location'):
             t['street'] = r['location']
         t['city'] = 'Vancouver'
-        add(t)
         if NAME_A.search(desc.lower()):
             t['diet'] = True
-    print('Vancouver spots added')
-except Exception as e:
-    print('Vancouver feed skipped:', e)
+        out.append(t)
+    return {'trucks': out}
+
 
 # City and County of San Francisco, "Mobile Food Facility Permit" (public domain, ODC-PDDL): trucks and carts with a current
 # permit, one record per spot they may use. Fixed spots, so they are marked "fixed"; what they sell is kept as the note.
-try:
+def from_san_francisco():
+    out = []
     url = "https://data.sf.gov/resource/rqzj-sfat.json?$limit=5000&$where=status in('APPROVED','ISSUED')"
-    sf = json.load(urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=":/?=&$,'()"), headers={'User-Agent': 'map-build/1.0'}), timeout=60))
+    sf = fetch_json(urllib.parse.quote(url, safe=":/?=&$,'()"))
     today = datetime.date.today().isoformat()
     for r in sf:
         if not r.get('latitude') or not r.get('applicant') or str(r.get('expirationdate', '9999'))[:10] < today:
@@ -129,18 +186,18 @@ try:
             t['note'] = food[:140]
         if r.get('address'):
             t['street'] = r['address'].title()
-        add(t)
         if NAME_A.search(food.lower()):
             t['diet'] = True
-    print('San Francisco spots added')
-except Exception as e:
-    print('San Francisco feed skipped:', e)
+        out.append(t)
+    return {'trucks': out}
+
 
 # City of Brussels, "Food trucks / commerces ambulants" (CC0, public domain): the selected food truck and mobile trader spots that
 # have a map position (some only list a roaming area, so they are left out). Stalls selling jewellery and the like are skipped.
-try:
+def from_brussels():
+    out = []
     url = 'https://opendata.brussels.be/api/explore/v2.1/catalog/datasets/bxl_food_trucks_commerces_ambulants/records?limit=100'
-    for r in json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'map-build/1.0'}), timeout=60)).get('results', []):
+    for r in fetch_json(url).get('results', []):
         pt = r.get('coordonnees_geographiques')
         food = (r.get('produits') or '').strip()
         if not pt or not r.get('nom') or re.search(r'bijou|v[eê]tement|jewel|textile|maroquin|accessoire', food.lower()):
@@ -151,43 +208,36 @@ try:
             t['note'] = food[:140]
         if r.get('localisation'):
             t['street'] = r['localisation'][:120]
-        add(t)
         if NAME_A.search(food.lower()):
             t['diet'] = True
-    print('Brussels spots added')
-except Exception as e:
-    print('Brussels feed skipped:', e)
+        out.append(t)
+    return {'trucks': out}
+
 
 # Brisbane City Council, "Food Trucks and Coffee Carts" (CC BY 4.0, credit: Brisbane City Council). The council's sites are empty
-# unless someone has booked them, so only trucks with an upcoming booking are added: one per truck per site, with its dates.
-# The council's "Vegan" tag means vegan food is offered, not that the truck is vegan, so it sets "options", never "diet".
-# Each truck's cover photo is under the same licence: a smaller copy is kept on our own storage (trucks/photos/), so phones
-# never have to contact the council. The whole picture is kept, never cropped.
-PHOTOS = tempfile.mkdtemp()
+# unless someone has booked them, so only trucks with an upcoming booking are on the map: one per truck per site, with its dates.
+# Vendors with nothing booked are listed for search only. The council's "Vegan" tag means vegan food is offered, not that the
+# truck is vegan, so it sets "options", never "diet". "_photo" is the council's picture, copied below.
+def links_of(v):
+    out = {}
+    for k, f in (('website', 'website'), ('instagram', 'instagram_url'), ('facebook', 'facebook_url')):
+        if v.get(f): out[k] = v[f].split('?')[0] if k == 'instagram' else v[f]  # no tracking codes
+    if 'Vegan' in (v.get('dietary_category') or []):
+        out['options'] = True
+    if v.get('cover_photo'):
+        out['_photo'] = {'id': v['cover_photo']['id'], 'url': v['cover_photo']['url']}
+    return out
 
 
-def keep_photo(f):
-    name = f'{f["id"]}.jpg'
-    path = os.path.join(PHOTOS, name)
-    if not os.path.exists(path):
-        raw = urllib.request.urlopen(urllib.request.Request(f['url'], headers={'User-Agent': 'map-build/1.0'}), timeout=60).read()
-        im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGBA')
-        im.thumbnail((900, 600))
-        flat = Image.new('RGB', im.size, 'white')  # see-through logos get a white ground
-        flat.paste(im, mask=im.getchannel('A'))
-        flat.save(path, 'JPEG', quality=80)
-    return f'photos/{name}'
-
-
-try:
+def from_brisbane():
     base = 'https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/bne-food-trucks-'
-    feed = lambda name: json.load(urllib.request.urlopen(urllib.request.Request(f'{base}{name}/exports/json', headers={'User-Agent': 'map-build/1.0'}), timeout=60))
-    vehicles = {v['vehicle_id']: v for v in feed('vehicles')}
-    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=10))).date().isoformat()  # Brisbane's date
+    vehicles = {v['vehicle_id']: v for v in fetch_json(f'{base}vehicles/exports/json')}
+    today = BRISBANE_NOW.date().isoformat()
     booked = {}
-    for r in feed('bookings'):
+    for r in fetch_json(f'{base}bookings/exports/json'):
         if r.get('geopoint') and r.get('name') and (r.get('booking_date') or '') >= today:
             booked.setdefault((r['location_id'], r['vehicle_id']), []).append(r)
+    out = []
     for (site, vehicle), rows in booked.items():
         rows.sort(key=lambda r: r['booking_date'])
         r, v = rows[0], vehicles.get(vehicle, {})
@@ -207,40 +257,208 @@ try:
         t['when'] = when
         if sells:
             t['sells'] = sells
-        if v.get('cover_photo'):
-            try:
-                t['photo'] = keep_photo(v['cover_photo'])
-            except Exception as e:
-                print('photo skipped:', r['name'], e)
         if r.get('street'):
             t['street'] = ', '.join(x for x in (r['street'], r.get('suburb')) if x)
-        for k, f in (('website', 'website'), ('instagram', 'instagram_url'), ('facebook', 'facebook_url')):
-            if v.get(f): t[k] = v[f].split('?')[0] if k == 'instagram' else v[f]  # no tracking codes
+        t.update(links_of(v))
         if 'Vegan' in (r.get('dietary_category') or []):
             t['options'] = True
+        out.append(t)
+    booked_names = {norm(rows[0]['name']) for rows in booked.values()}
+    booked_ids = {vehicle for _, vehicle in booked}
+    idle = []
+    for vid, v in vehicles.items():
+        name = (v.get('name') or '').strip()
+        if not name or vid in booked_ids or norm(name) in booked_names:
+            continue
+        sells = v.get('category')
+        sells = ', '.join(sells) if isinstance(sells, list) else (sells or '')
+        idle.append({'id': f'bne/{vid}', 'name': name, **({'sells': sells} if sells else {}), **links_of(v)})
+    # The vendor list is what is measured for a sudden drop: bookings rise and fall with the season.
+    return {'trucks': out, 'vendors': idle, 'size': len(vehicles)}
+
+
+SOURCES = (('overture', from_overture), ('foursquare', from_foursquare), ('vancouver', from_vancouver), ('sf', from_san_francisco),
+           ('brussels', from_brussels), ('brisbane', from_brisbane))
+
+
+# A source's fresh read, or else its saved last good one.
+def read(name, fetch, results, good):
+    saved = read_stored('trucks-build/', f'{name}.json.gz')
+    saved = json.loads(gzip.decompress(saved)) if saved else None
+    note = ''
+    for attempt in range(3):  # a short hiccup is over in a minute
+        try:
+            got = fetch()
+            got.setdefault('size', len(got['trucks']))
+            got['day'] = TODAY
+            if not got['trucks']:
+                raise ValueError('nothing came back')
+            if saved and name not in ACCEPT and got['size'] < saved['size'] * 0.9:
+                raise ValueError(f'only {got["size"]:,} came back, the last good read had {saved["size"]:,}')
+            good[name] = gzip.compress(json.dumps(got, ensure_ascii=False).encode())  # before the merging below changes it
+            results[name] = {'ok': True, 'count': len(got['trucks']), 'from': TODAY}
+            print(f'{name}: {len(got["trucks"]):,}')
+            return got
+        except Exception as e:
+            note = plain(e)
+            print(f'{name}: attempt {attempt + 1} failed: {note}')
+            if attempt < 2:
+                time.sleep(30)
+    results[name] = {'ok': False, 'count': len(saved['trucks']) if saved else 0, 'from': saved['day'] if saved else None, 'note': note}
+    return saved
+
+
+trucks, grid = [], {}
+def add(t, wins=False):
+    # wins: a record that must not be lost to the merge (a council booking carries the dates): it takes over the older one.
+    gy, gx = int(t['lat'] / 0.0005), int(t['lon'] / 0.0005)
+    n = norm(t['name'])
+    # The same truck in both sources: within 60 m with a similar name, or within 200 m with exactly the same name.
+    for dy in range(-4, 5):
+        for dx in range(-4, 5):
+            for o in grid.get((gy + dy, gx + dx), []):
+                north, east = abs(o['lat'] - t['lat']), abs(o['lon'] - t['lon'])
+                if north < 0.0018 and east < 0.002:
+                    m = norm(o['name'])
+                    near = north < 0.0006 and east < 0.0008
+                    if n and m and (n == m or (near and (n in m or m in n))) and not (wins and o.get('booked')):
+                        for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
+                            if t.get(k) and not o.get(k):
+                                o[k] = t[k]
+                        if wins:
+                            merged = {**o, **t}
+                            o.clear()
+                            o.update(merged)
+                        return
+    grid.setdefault((gy, gx), []).append(t)
+    trucks.append(t)
+
+
+# A copy of the council's picture on our own storage (trucks/photos/), at most 2048 across, never cropped, so phones never have
+# to contact the council. One that can't be fetched keeps the copy stored before.
+def keep_photo(cover, folder, stored, fresh, warnings):
+    name = f'{cover["id"]}.jpg'
+    path = os.path.join(folder, name)
+    if fresh and not os.path.exists(path):
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(cover['url'], headers={'User-Agent': 'map-build/1.0'}), timeout=60).read()
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGBA')
+            im.thumbnail((2048, 2048))  # sharp enough to zoom into
+            flat = Image.new('RGB', im.size, 'white')  # see-through logos get a white ground
+            flat.paste(im, mask=im.getchannel('A'))
+            flat.save(path, 'JPEG', quality=82)
+        except Exception as e:
+            warnings.append(f'photo {name} not fetched: {plain(e)}')
+    return f'photos/{name}' if os.path.exists(path) or name in stored else None
+
+
+def build(last):
+    results, good, warnings = {}, {}, []
+    got = {name: read(name, fetch, results, good) for name, fetch in SOURCES}
+    failed = [n for n, r in results.items() if not r['ok']]
+    missing = [n for n in failed if got[n] is None]
+    status = {'clean': last.get('clean', True) if missing else not failed, 'sources': results, 'warnings': warnings, 'built': last.get('built'), 'total': last.get('total')}
+    if missing:
+        # Only before a source has ever been saved: publishing would drop what is live from it.
+        warnings.append(f'nothing published: no saved copy yet for {", ".join(missing)}')
+        return status, failed
+
+    trucks.clear()
+    grid.clear()
+    for name, _ in SOURCES[:-1]:
+        for t in got[name]['trucks']:
+            add(t)
+
+    photos = tempfile.mkdtemp()
+    stored = names_under('trucks/photos/')
+    bne, fresh = got['brisbane'], results['brisbane']['ok']
+    now = BRISBANE_NOW.isoformat(timespec='minutes')
+    for t in bne['trucks'] + bne['vendors']:
+        cover = t.pop('_photo', None)
+        name = cover and keep_photo(cover, photos, stored, fresh, warnings)
+        if name:
+            t['photo'] = name
+    booked = bne['trucks']
+    if not fresh:  # from the saved copy: visits that are over are dropped
+        for t in booked:
+            t['when'] = [v for v in t['when'] if v[1] > now]
+        booked = [t for t in booked if t['when']]
+    for t in booked:
         add(t, wins=True)
-    print('Brisbane booked spots added:', len(booked))
-except Exception as e:
-    print('Brisbane feed skipped:', e)
 
-tiles = {}
-for t in trucks:
-    t['diet'] = t.get('diet') or bool(NAME_A.search(t['name'].lower()))
-    tiles.setdefault(f'{math.floor(t["lat"])}_{math.floor(t["lon"])}', []).append(t)
-print(f'kept {len(trucks)} trucks ({sum(t["diet"] for t in trucks)} with a matching name) in {len(tiles)} squares')
+    # Vendors with nothing booked have no place on the map. Where another source already lists one, that listing gets the
+    # council's picture and links; the rest go in trucks/vendors.json, which the app only searches by name.
+    vendors = []
+    for v in bne['vendors']:
+        same = [t for t in trucks if norm(t['name']) == norm(v['name']) and abs(t['lat'] + 27.47) < 0.6 and abs(t['lon'] - 153.03) < 0.6]
+        extra = {k: v[k] for k in ('photo', 'website', 'instagram', 'facebook', 'options') if k in v}
+        for t in same:
+            for k, value in extra.items():
+                if not t.get(k):
+                    t[k] = value
+                    if k == 'photo':
+                        t['photoBy'] = 'Brisbane City Council'
+        if not same:
+            vendors.append({**v, 'lat': -27.4698, 'lon': 153.0251, 'src': 'Brisbane City Council', 'updated': bne['day'],
+                            'city': 'Brisbane', 'noSpot': True, 'diet': bool(NAME_A.search(v['name'].lower()))})
 
-out = tempfile.mkdtemp()
-for key, ts in tiles.items():
-    with open(os.path.join(out, f'{key}.json'), 'wb') as f:
-        f.write(gzip.compress(json.dumps({'trucks': ts}, ensure_ascii=False, separators=(',', ':')).encode(), 9))
-with open(os.path.join(out, 'index.json'), 'w') as f:
-    json.dump({'built': datetime.date.today().isoformat(), 'overture': OVERTURE, 'foursquare': FSQ_RELEASE,
-               'credit': 'Overture Maps Foundation; Foursquare Open Source Places (Apache 2.0)', 'tiles': {k: len(v) for k, v in tiles.items()}}, f)
-subprocess.run(['aws', 's3', 'sync', out, f's3://{BUCKET}/trucks/', '--endpoint-url', ENDPOINT, '--delete', '--content-type', 'application/json',
-                '--content-encoding', 'gzip', '--cache-control', 'max-age=3600', '--exclude', 'index.json', '--exclude', 'photos/*', '--only-show-errors'], check=True)
-if os.listdir(PHOTOS):
-    subprocess.run(['aws', 's3', 'sync', PHOTOS, f's3://{BUCKET}/trucks/photos/', '--endpoint-url', ENDPOINT, '--delete', '--content-type', 'image/jpeg',
-                    '--cache-control', 'max-age=86400', '--only-show-errors'], check=True)
-subprocess.run(['aws', 's3', 'cp', os.path.join(out, 'index.json'), f's3://{BUCKET}/trucks/index.json', '--endpoint-url', ENDPOINT,
-                '--content-type', 'application/json', '--cache-control', 'max-age=3600', '--only-show-errors'], check=True)
-print('uploaded', len(tiles), 'squares')
+    tiles = {}
+    for t in trucks:
+        t['diet'] = t.get('diet') or bool(NAME_A.search(t['name'].lower()))
+        tiles.setdefault(f'{math.floor(t["lat"])}_{math.floor(t["lon"])}', []).append(t)
+    print(f'kept {len(trucks)} trucks ({sum(t["diet"] for t in trucks)} with a matching name) in {len(tiles)} squares, {len(vendors)} search only')
+
+    out = tempfile.mkdtemp()
+    for key, ts in tiles.items():
+        with open(os.path.join(out, f'{key}.json'), 'wb') as f:
+            f.write(gzip.compress(json.dumps({'trucks': ts}, ensure_ascii=False, separators=(',', ':')).encode(), 9))
+    with open(os.path.join(out, 'vendors.json'), 'wb') as f:
+        f.write(gzip.compress(json.dumps({'trucks': vendors}, ensure_ascii=False, separators=(',', ':')).encode(), 9))
+    index = {'built': TODAY, 'overture': got['overture']['release'], 'foursquare': FSQ_RELEASE,
+             'credit': 'Overture Maps Foundation; Foursquare Open Source Places (Apache 2.0)', 'tiles': {k: len(v) for k, v in tiles.items()}}
+
+    # Keep the list being replaced, if it was a clean one.
+    if last.get('clean', True) and 'index.json' in names_under('trucks/'):
+        copy_list('trucks/', 'trucks-previous/')
+    aws('sync', out, f's3://{BUCKET}/trucks/', '--delete', '--content-type', 'application/json', '--content-encoding', 'gzip',
+        '--cache-control', 'max-age=3600', '--exclude', 'index.json', '--exclude', 'photos/*', '--only-show-errors')
+    if os.listdir(photos):
+        # Old pictures are only cleared away after a run where every one of the current ones was fetched.
+        clear = ['--delete'] if fresh and not warnings else []
+        aws('sync', photos, f's3://{BUCKET}/trucks/photos/', *clear, '--content-type', 'image/jpeg', '--cache-control', 'max-age=86400', '--only-show-errors')
+    store(json.dumps(index).encode(), 'trucks/index.json', '--content-type', 'application/json', '--cache-control', 'max-age=3600')
+    for name, data in good.items():
+        store(data, f'trucks-build/{name}.json.gz')
+    status.update(built=NOW.isoformat(timespec='seconds'), total=len(trucks))
+    print('uploaded', len(tiles), 'squares')
+    return status, failed
+
+
+def main():
+    if os.environ.get('TEST_FAIL') == 'true':
+        sys.exit('Test failure, asked for by hand: nothing was read or changed.')
+    last = json.loads(read_stored('trucks-build/', 'status.json') or b'{}')
+    if os.environ.get('RESTORE') == 'true':
+        if 'index.json' not in names_under('trucks-previous/'):
+            sys.exit('There is no previous list to put back.')
+        copy_list('trucks-previous/', 'trucks/')
+        write_status({**last, 'passed': WEEK, 'warnings': [f'the previous list was put back on {TODAY}']})
+        print('Previous list put back.')
+        return
+    if os.environ.get('SCHEDULED') == 'true' and last.get('passed') == WEEK:
+        write_status(last)  # shows the schedule is still running
+        print(f'The build for {WEEK} has already passed: nothing to do.')
+        return
+    try:
+        status, failed = build(last)
+    except BaseException as e:
+        write_status({**{k: v for k, v in last.items() if k != 'passed'}, 'clean': False, 'crash': plain(e)})
+        raise
+    if not failed:
+        status['passed'] = WEEK
+    write_status(status)
+    if failed:
+        sys.exit(f'Not clean: {", ".join(failed)}. The other sources were published; this will be tried again.')
+
+
+main()
