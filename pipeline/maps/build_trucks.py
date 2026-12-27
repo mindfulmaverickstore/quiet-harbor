@@ -313,7 +313,9 @@ def add(t, wins=False):
     # wins: a record that must not be lost to the merge (a council booking carries the dates): it takes over the older one.
     gy, gx = int(t['lat'] / 0.0005), int(t['lon'] / 0.0005)
     n = norm(t['name'])
-    # The same truck in both sources: within 60 m with a similar name, or within 200 m with exactly the same name.
+    # The same truck in both sources: within 60 m with a similar name. Further apart (200 m) only with exactly the same name,
+    # and never a city's own spot: one operator, or a plain name like "Hot Dogs", can hold several permitted spots close by.
+    # (A booking may still take over a worldwide listing that far off.)
     for dy in range(-4, 5):
         for dx in range(-4, 5):
             for o in grid.get((gy + dy, gx + dx), []):
@@ -321,7 +323,8 @@ def add(t, wins=False):
                 if north < 0.0018 and east < 0.002:
                     m = norm(o['name'])
                     near = north < 0.0006 and east < 0.0008
-                    if n and m and (n == m or (near and (n in m or m in n))) and not (wins and o.get('booked')):
+                    far = n == m and not o.get('fixed') and (wins or not t.get('fixed'))
+                    if n and m and (far or (near and (n in m or m in n))) and not (wins and o.get('booked')):
                         for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
                             if t.get(k) and not o.get(k):
                                 o[k] = t[k]
