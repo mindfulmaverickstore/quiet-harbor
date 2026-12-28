@@ -1,0 +1,31 @@
+# Once a week: looks through open data catalogs for food truck lists we have not looked at yet, and writes them to
+# trucks-build/discover.json (the admin page shows them). Adds nothing to the map. A catalog that does not answer makes the
+# run fail, which GitHub emails. About 3 minutes, free on a public repository. Secrets: R2_* for our tiles.
+name: Find new food truck lists
+
+on:
+  schedule:
+    - cron: '23 10 * * 1'
+  workflow_dispatch:
+
+jobs:
+  find:
+    # Only the public repository has the storage keys; elsewhere it is skipped.
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Search and report
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          S3_ENDPOINT: ${{ format('https://{0}.r2.cloudflarestorage.com', secrets.R2_ACCOUNT_ID) }}
+          S3_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python3 pipeline/maps/find_truck_lists.py
