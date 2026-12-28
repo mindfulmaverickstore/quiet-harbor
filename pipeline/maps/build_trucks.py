@@ -17,6 +17,7 @@ trucks-previous/. By hand: ACCEPT=sf,brisbane takes a smaller read as real; REST
 TEST_FAIL=true only fails the run, to see that the email arrives.
 """
 import datetime, gzip, io, json, math, os, re, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
 
 import duckdb
 from PIL import Image, ImageOps
@@ -214,6 +215,107 @@ def from_brussels():
     return {'trucks': out}
 
 
+# City of Ottawa open data, "Street Food Vendors 2025": the approved carts and trucks and their designated spaces (Open Government
+# Licence - City of Ottawa; the app carries its credit line). Fixed spots. The city updates the list when vendors change, so
+# "updated" is the day it last did.
+def from_ottawa():
+    url = 'https://services.arcgis.com/G6F8XLCl5KtAlZ2G/arcgis/rest/services/Street_Food_Vendors_2023/FeatureServer/0'
+    edited = fetch_json(f'{url}?f=json')['editingInfo']['dataLastEditDate']
+    day = datetime.datetime.fromtimestamp(edited / 1000, datetime.timezone.utc).date().isoformat()
+    out = []
+    for f in fetch_json(f'{url}/query?where=1%3D1&outFields=*&returnGeometry=false&f=json')['features']:
+        r = f['attributes']
+        if not r.get('Latitude') or not r.get('Trade_Name'):
+            continue
+        # The city writes names in capitals.
+        name = re.sub(r"[A-Za-z]+(?:'[A-Za-z]+)?", lambda m: m.group().capitalize(), r['Trade_Name'].strip())
+        t = {'id': f'ott/{r["Space_Number"]}', 'name': name, 'lat': round(r['Latitude'], 6), 'lon': round(r['Longitude'], 6),
+             'src': 'City of Ottawa', 'updated': day, 'fixed': True, 'city': 'Ottawa'}
+        if r.get('Location_Description'):
+            t['street'] = r['Location_Description']
+        out.append(t)
+    return {'trucks': out}
+
+
+# Visits in order, with back-to-back or repeated ones (10:00-15:00 then 15:00-21:00) as one.
+def one_visit(visits):
+    out = []
+    for start, end in sorted(visits):
+        if out and start <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], end)
+        else:
+            out.append([start, end])
+    return out
+
+
+# A city's weekly timetable turned into dated visits for the next three weeks, one listing per truck per place, like a
+# council's bookings. "slots": (name, place, lat, lon, weekday 0 = Monday, start, finish, extra fields), times as (hour, minute).
+# "season": the first and last (month, day) the city's trucks trade; outside it there are no visits.
+def timetable(prefix, zone, slots, src, city, updated, season=None):
+    today = NOW.astimezone(ZoneInfo(zone)).date()
+    days = [today + datetime.timedelta(days=i) for i in range(21)]
+    if season:
+        days = [d for d in days if season[0] <= (d.month, d.day) <= season[1]]
+    listed = {}
+    for name, place, lat, lon, weekday, start, finish, extra in slots:
+        t = listed.setdefault((norm(place), norm(name)), {
+            'id': f'{prefix}/{norm(place)}/{norm(name)}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': src,
+            'updated': updated, 'fixed': True, 'booked': True, 'city': city, 'street': place, 'when': [], **extra})
+        for d in days:
+            if d.weekday() == weekday:
+                a = datetime.datetime.combine(d, datetime.time(*start), ZoneInfo(zone))
+                b = datetime.datetime.combine(d, datetime.time(*finish), ZoneInfo(zone))
+                if b <= a:  # past midnight
+                    b += datetime.timedelta(days=1)
+                t['when'].append([a.isoformat(timespec='minutes'), b.isoformat(timespec='minutes')])
+    trucks = [t for t in listed.values() if t['when']]
+    for t in trucks:
+        t['when'] = one_visit(t['when'])
+    # A truck with no visit coming is listed for search only.
+    seen = {norm(t['name']) for t in trucks}
+    vendors = {}
+    for t in listed.values():
+        if norm(t['name']) not in seen:
+            vendors.setdefault(norm(t['name']), {'id': f'{prefix}/{norm(t["name"])}', 'name': t['name'],
+                                                 **{k: t[k] for k in ('website', 'instagram', 'facebook') if k in t}})
+    return {'trucks': trucks, 'vendors': list(vendors.values()), 'size': len(slots), 'off_season': bool(season) and not days}
+
+
+# City of Boston, "food_truck_schedule" (PDDL, public domain): which truck has which city site on which weekday. The city's
+# trucks do not trade from 1 November to 31 March (boston.gov, Food Truck Lottery: site rules).
+def from_boston():
+    url = 'https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/food_truck_schedule/FeatureServer/0'
+    week = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+    def clock(text):  # "11am", "3pm"
+        hour, half = re.fullmatch(r'(\d{1,2})(am|pm)', text.strip().lower()).groups()
+        return (int(hour) % 12 + (12 if half == 'pm' else 0), 0)
+    slots = []
+    for f in fetch_json(f'{url}/query?where=1%3D1&outFields=*&returnGeometry=false&f=json')['features']:
+        r = f['attributes']
+        start, finish = r['Hours'].split('-')
+        link = (r.get('Link') or '').strip()
+        extra = {'instagram': link.split('?')[0]} if 'instagram.com' in link else {'website': link} if link.startswith('http') else {}
+        slots.append((r['Truck'].strip(), r['Location'].strip(), r['y'], r['x'], week.index(r['Day'].strip().lower()), clock(start), clock(finish), extra))
+    return timetable('bos', 'America/New_York', slots, 'City of Boston', 'Boston', TODAY, season=((4, 1), (10, 31)))
+
+
+# Ville de Saint-Maur-des-Fosses open data, "Points de foodtrucks hebdomadaires" (Licence Ouverte 2.0, Etalab): the weekly
+# rota of the town's food truck places. Free slots are left out, and so are the contact details in the list.
+def from_saint_maur():
+    api = 'https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/points-de-foodtrucks-hebdomadaires@saint-maur'
+    day = fetch_json(api)['metas']['default']['modified'][:10]
+    slots = []
+    for r in fetch_json(f'{api}/records?limit=100')['results']:
+        name = (r.get('foodtruck') or '').strip()
+        hours = re.findall(r'(\d{1,2})h(\d\d)?\s*-\s*(\d{1,2})h(\d\d)?', r.get('horaires') or '')
+        if not hours or not name:
+            continue
+        for h1, m1, h2, m2 in hours:  # "11h-15h et 16h-22h"
+            slots.append((name[:1].upper() + name[1:], r['lieu'].strip(), r['ycoord'], r['xcoord'], int(r['jour'][:2]) - 1,
+                          (int(h1), int(m1 or 0)), (int(h2), int(m2 or 0)), {}))
+    return timetable('stm', 'Europe/Paris', slots, 'Ville de Saint-Maur-des-Fossés', 'Saint-Maur-des-Fossés', day)
+
+
 # Brisbane City Council, "Food Trucks and Coffee Carts" (CC BY 4.0, credit: Brisbane City Council). The council's sites are empty
 # unless someone has booked them, so only trucks with an upcoming booking are on the map: one per truck per site, with its dates.
 # Vendors with nothing booked are listed for search only. The council's "Vegan" tag means vegan food is offered, not that the
@@ -247,14 +349,7 @@ def from_brisbane():
         t = {'id': f'bne/{site}/{vehicle}', 'name': r['name'].strip(), 'lat': round(r['geopoint']['lat'], 6), 'lon': round(r['geopoint']['lon'], 6),
              'src': 'Brisbane City Council', 'updated': today, 'fixed': True, 'booked': True, 'city': 'Brisbane', 'note': note}
         # The times as Brisbane time, so the phone can say "Here now" wherever it is set to.
-        # Back-to-back bookings (10:00-15:00 then 15:00-21:00) are one visit.
-        when = []
-        for start, end in sorted((f'{x["booking_date"]}T{x["start"]}+10:00', f'{x["booking_date"]}T{x["finish"]}+10:00') for x in rows if x.get('start') and x.get('finish')):
-            if when and start <= when[-1][1]:
-                when[-1][1] = max(when[-1][1], end)
-            else:
-                when.append([start, end])
-        t['when'] = when
+        t['when'] = one_visit([f'{x["booking_date"]}T{x["start"]}+10:00', f'{x["booking_date"]}T{x["finish"]}+10:00'] for x in rows if x.get('start') and x.get('finish'))
         if sells:
             t['sells'] = sells
         if r.get('street'):
@@ -278,8 +373,14 @@ def from_brisbane():
 
 
 SOURCES = (('overture', from_overture), ('foursquare', from_foursquare), ('vancouver', from_vancouver), ('sf', from_san_francisco),
-           ('brussels', from_brussels), ('brisbane', from_brisbane))
-CITY_SPOTS, WORLDWIDE = ('vancouver', 'sf', 'brussels'), ('overture', 'foursquare')  # Brisbane's bookings are added last
+           ('brussels', from_brussels), ('ottawa', from_ottawa), ('boston', from_boston), ('saintmaur', from_saint_maur),
+           ('brisbane', from_brisbane))
+CITY_SPOTS, WORLDWIDE = ('vancouver', 'sf', 'brussels', 'ottawa'), ('overture', 'foursquare')
+# Visits with dates, added last so that they take over a worldwide listing of the same truck. For each: where its search-only
+# vendors are filed, and whose list they are.
+BOOKED = {'brisbane': (-27.4698, 153.0251, 'Brisbane City Council', 'Brisbane'),
+          'boston': (42.3601, -71.0589, 'City of Boston', 'Boston'),
+          'saintmaur': (48.7993, 2.4937, 'Ville de Saint-Maur-des-Fossés', 'Saint-Maur-des-Fossés')}
 
 
 # A source's fresh read, or else its saved last good one.
@@ -292,12 +393,14 @@ def read(name, fetch, results, good):
             got = fetch()
             got.setdefault('size', len(got['trucks']))
             got['day'] = TODAY
-            if not got['trucks']:
+            if not got['size'] or not (got['trucks'] or got.get('off_season')):
                 raise ValueError('nothing came back')
             if saved and name not in ACCEPT and got['size'] < saved['size'] * 0.9:
                 raise ValueError(f'only {got["size"]:,} came back, the last good read had {saved["size"]:,}')
             good[name] = gzip.compress(json.dumps(got, ensure_ascii=False).encode())  # before the merging below changes it
             results[name] = {'ok': True, 'count': len(got['trucks']), 'from': TODAY}
+            if got.get('off_season'):
+                results[name]['note'] = 'off season, search only'
             print(f'{name}: {len(got["trucks"]):,}')
             return got
         except Exception as e:
@@ -388,36 +491,37 @@ def build(last):
 
     photos = tempfile.mkdtemp()
     stored = names_under('trucks/photos/')
-    bne, fresh = got['brisbane'], results['brisbane']['ok']
-    now = BRISBANE_NOW.isoformat(timespec='minutes')
-    for t in bne['trucks'] + bne['vendors']:
+    fresh = results['brisbane']['ok']
+    for t in got['brisbane']['trucks'] + got['brisbane']['vendors']:
         cover = t.pop('_photo', None)
         name = cover and keep_photo(cover, photos, stored, fresh, warnings)
         if name:
             t['photo'] = name
-    booked = bne['trucks']
-    if not fresh:  # from the saved copy: visits that are over are dropped
+    for source in BOOKED:
+        booked = got[source]['trucks']
+        if not results[source]['ok']:  # from the saved copy: visits that are over are dropped
+            for t in booked:
+                t['when'] = [v for v in t['when'] if datetime.datetime.fromisoformat(v[1]) > NOW]
+            booked = [t for t in booked if t['when']]
         for t in booked:
-            t['when'] = [v for v in t['when'] if v[1] > now]
-        booked = [t for t in booked if t['when']]
-    for t in booked:
-        add(t, wins=True)
+            add(t, wins=True)
 
     # Vendors with nothing booked have no place on the map. Where another source already lists one, that listing gets the
-    # council's picture and links; the rest go in trucks/vendors.json, which the app only searches by name.
+    # city's picture and links; the rest go in trucks/vendors.json, which the app only searches by name.
     vendors = []
-    for v in bne['vendors']:
-        same = [t for t in trucks if norm(t['name']) == norm(v['name']) and abs(t['lat'] + 27.47) < 0.6 and abs(t['lon'] - 153.03) < 0.6]
-        extra = {k: v[k] for k in ('photo', 'website', 'instagram', 'facebook', 'options') if k in v}
-        for t in same:
-            for k, value in extra.items():
-                if not t.get(k):
-                    t[k] = value
-                    if k == 'photo':
-                        t['photoBy'] = 'Brisbane City Council'
-        if not same:
-            vendors.append({**v, 'lat': -27.4698, 'lon': 153.0251, 'src': 'Brisbane City Council', 'updated': bne['day'],
-                            'city': 'Brisbane', 'noSpot': True, 'diet': bool(NAME_A.search(v['name'].lower()))})
+    for source, (lat, lon, src, city) in BOOKED.items():
+        for v in got[source]['vendors']:
+            same = [t for t in trucks if norm(t['name']) == norm(v['name']) and abs(t['lat'] - lat) < 0.6 and abs(t['lon'] - lon) < 0.6]
+            extra = {k: v[k] for k in ('photo', 'website', 'instagram', 'facebook', 'options') if k in v}
+            for t in same:
+                for k, value in extra.items():
+                    if not t.get(k):
+                        t[k] = value
+                        if k == 'photo':
+                            t['photoBy'] = src
+            if not same:
+                vendors.append({**v, 'lat': lat, 'lon': lon, 'src': src, 'updated': got[source]['day'],
+                                'city': city, 'noSpot': True, 'diet': bool(NAME_A.search(v['name'].lower()))})
 
     tiles = {}
     for t in trucks:

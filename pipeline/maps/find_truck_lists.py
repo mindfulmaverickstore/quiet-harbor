@@ -19,6 +19,9 @@ TERMS = ('food truck', 'foodtruck', 'mobile food', 'mobile food vendor', 'street
 
 # Lists already looked at: catalog key -> what was decided. Anything here is not shown again.
 REVIEWED = {
+    'arcgis/437d8cb34b58481b9d7b07ea88912b0c': 'in the app',
+    'arcgis/331876c8e15b4e608cbbfabdef2abce9': 'in the app',
+    'ods/points-de-foodtrucks-hebdomadaires@saint-maur': 'in the app',
     'www.data.qld.gov.au/bne-food-trucks-vehicles': 'in the app',
     'www.data.qld.gov.au/bne-food-trucks-locations': 'in the app',
     'www.data.qld.gov.au/bne-food-trucks-bookings': 'in the app',
