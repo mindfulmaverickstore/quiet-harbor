@@ -279,6 +279,7 @@ def from_brisbane():
 
 SOURCES = (('overture', from_overture), ('foursquare', from_foursquare), ('vancouver', from_vancouver), ('sf', from_san_francisco),
            ('brussels', from_brussels), ('brisbane', from_brisbane))
+CITY_SPOTS, WORLDWIDE = ('vancouver', 'sf', 'brussels'), ('overture', 'foursquare')  # Brisbane's bookings are added last
 
 
 # A source's fresh read, or else its saved last good one.
@@ -309,30 +310,42 @@ def read(name, fetch, results, good):
 
 
 trucks, grid = [], {}
+
+
+# A spot a city lists as its own (a permit or a set pitch): it always keeps its pin. A booking is not one: it comes and goes.
+def permit(t):
+    return t.get('fixed') and not t.get('booked')
+
+
+def same_truck(o, t, wins):
+    # o is already listed, t is new. City spots are added first, so a city's t only ever meets another city record.
+    north, east = abs(o['lat'] - t['lat']), abs(o['lon'] - t['lon'])
+    n, m = norm(t['name']), norm(o['name'])
+    if not n or not m or (wins and o.get('booked')):
+        return False
+    if permit(o) and permit(t):  # one operator, or a plain name like "Hot Dogs", can hold several spots close by
+        return n == m and north < 0.00005 and east < 0.00007  # the same spot listed twice (about 5 m)
+    if north < 0.0006 and east < 0.0008 and (n in m or m in n):  # within 60 m with a similar name
+        return True
+    # Further apart only with exactly the same name: a listing that is off by a street corner.
+    return n == m and north < 0.0018 and east < 0.002 and (permit(o) or wins or not t.get('fixed'))
+
+
 def add(t, wins=False):
     # wins: a record that must not be lost to the merge (a council booking carries the dates): it takes over the older one.
     gy, gx = int(t['lat'] / 0.0005), int(t['lon'] / 0.0005)
-    n = norm(t['name'])
-    # The same truck in both sources: within 60 m with a similar name. Further apart (200 m) only with exactly the same name,
-    # and never a city's own spot: one operator, or a plain name like "Hot Dogs", can hold several permitted spots close by.
-    # (A booking may still take over a worldwide listing that far off.)
     for dy in range(-4, 5):
         for dx in range(-4, 5):
             for o in grid.get((gy + dy, gx + dx), []):
-                north, east = abs(o['lat'] - t['lat']), abs(o['lon'] - t['lon'])
-                if north < 0.0018 and east < 0.002:
-                    m = norm(o['name'])
-                    near = north < 0.0006 and east < 0.0008
-                    far = n == m and not o.get('fixed') and (wins or not t.get('fixed'))
-                    if n and m and (far or (near and (n in m or m in n))) and not (wins and o.get('booked')):
-                        for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
-                            if t.get(k) and not o.get(k):
-                                o[k] = t[k]
-                        if wins:
-                            merged = {**o, **t}
-                            o.clear()
-                            o.update(merged)
-                        return
+                if same_truck(o, t, wins):
+                    for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
+                        if t.get(k) and not o.get(k):
+                            o[k] = t[k]
+                    if wins:
+                        merged = {**o, **t}
+                        o.clear()
+                        o.update(merged)
+                    return
     grid.setdefault((gy, gx), []).append(t)
     trucks.append(t)
 
@@ -368,7 +381,8 @@ def build(last):
 
     trucks.clear()
     grid.clear()
-    for name, _ in SOURCES[:-1]:
+    # The cities' own spots go in first, so that the worldwide listings of the same truck fold into them.
+    for name in CITY_SPOTS + WORLDWIDE:
         for t in got[name]['trucks']:
             add(t)
 
