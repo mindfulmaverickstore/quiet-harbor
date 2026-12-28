@@ -32,6 +32,32 @@ NAME_A = re.compile(RULES['name_a'])
 # "&" and "and" are the same name.
 norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', (s or '').lower().replace('&', ' and ')))
 
+# Words that describe a truck rather than name it: "Zinneken's" and "Zinneken's Waffle Truck" are one truck.
+GENERIC = {'the', 'food', 'foods', 'fast', 'truck', 'trucks', 'cart', 'van', 'wagon', 'stand', 'chip', 'chips', 'fries', 'french', 'super', 'waffle', 'waffles'}
+
+
+# The words of a name that tell it apart, in a fixed order: no apostrophes or plurals, "ie" and "y" alike, and nothing after " - "
+# (a branch or street). Used only to compare a city's own entry with other listings nearby.
+def core(name, branch=False):  # branch=True keeps what follows " - "
+    name = (name or '').lower()
+    s = unicodedata.normalize('NFKD', (name if branch else name.split(' - ')[0]).replace('&', ' and '))
+    words = []
+    for w in re.findall(r'[a-z0-9]+', re.sub(r"['’`\u0300-\u036f]", '', s)):
+        if w in GENERIC:
+            continue
+        if w.endswith('s') and len(w) > 3:
+            w = w[:-1]
+        if w.endswith('ie'):
+            w = w[:-2] + 'y'
+        words.append(w)
+    return ' '.join(sorted(words))
+
+
+# The same name written the same way, or with the same telling words.
+def same_name(a, b):
+    return norm(a) == norm(b) != '' or core(a) == core(b) != ''
+
+
 NOW = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW.date().isoformat()
 BRISBANE_NOW = NOW.astimezone(datetime.timezone(datetime.timedelta(hours=10)))
@@ -250,17 +276,19 @@ def one_visit(visits):
 
 # A city's weekly timetable turned into dated visits for the next three weeks, one listing per truck per place, like a
 # council's bookings. "slots": (name, place, lat, lon, weekday 0 = Monday, start, finish, extra fields), times as (hour, minute).
-# "season": the first and last (month, day) the city's trucks trade; outside it there are no visits.
+# "season": the first and last (month, day) the city's trucks trade; outside it there are no visits, and a truck with none is
+# still listed at its spots, marked with the next season's dates and its usual weekdays (the app shows it as closed for winter).
 def timetable(prefix, zone, slots, src, city, updated, season=None):
     today = NOW.astimezone(ZoneInfo(zone)).date()
     days = [today + datetime.timedelta(days=i) for i in range(21)]
     if season:
         days = [d for d in days if season[0] <= (d.month, d.day) <= season[1]]
-    listed = {}
+    listed, weekdays = {}, {}
     for name, place, lat, lon, weekday, start, finish, extra in slots:
-        t = listed.setdefault((norm(place), norm(name)), {
+        t = listed.setdefault((norm(place), core(name) or norm(name)), {
             'id': f'{prefix}/{norm(place)}/{norm(name)}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': src,
             'updated': updated, 'fixed': True, 'booked': True, 'city': city, 'street': place, 'when': [], **extra})
+        weekdays.setdefault(t['id'], set()).add(weekday)
         for d in days:
             if d.weekday() == weekday:
                 a = datetime.datetime.combine(d, datetime.time(*start), ZoneInfo(zone))
@@ -268,17 +296,13 @@ def timetable(prefix, zone, slots, src, city, updated, season=None):
                 if b <= a:  # past midnight
                     b += datetime.timedelta(days=1)
                 t['when'].append([a.isoformat(timespec='minutes'), b.isoformat(timespec='minutes')])
-    trucks = [t for t in listed.values() if t['when']]
-    for t in trucks:
-        t['when'] = one_visit(t['when'])
-    # A truck with no visit coming is listed for search only.
-    seen = {norm(t['name']) for t in trucks}
-    vendors = {}
     for t in listed.values():
-        if norm(t['name']) not in seen:
-            vendors.setdefault(norm(t['name']), {'id': f'{prefix}/{norm(t["name"])}', 'name': t['name'],
-                                                 **{k: t[k] for k in ('website', 'instagram', 'facebook') if k in t}})
-    return {'trucks': trucks, 'vendors': list(vendors.values()), 'size': len(slots), 'off_season': bool(season) and not days}
+        t['when'] = one_visit(t['when'])
+        if season and not t['when']:
+            year = today.year if (today.month, today.day) < season[0] else today.year + 1
+            t['season'] = [datetime.date(year, *season[0]).isoformat(), datetime.date(year, *season[1]).isoformat()]
+            t['days'] = sorted(weekdays[t['id']])
+    return {'trucks': list(listed.values()), 'vendors': [], 'size': len(slots), 'off_season': bool(season) and not days}
 
 
 # City of Boston, "food_truck_schedule" (PDDL, public domain): which truck has which city site on which weekday. The city's
@@ -393,14 +417,14 @@ def read(name, fetch, results, good):
             got = fetch()
             got.setdefault('size', len(got['trucks']))
             got['day'] = TODAY
-            if not got['size'] or not (got['trucks'] or got.get('off_season')):
+            if not got['trucks']:
                 raise ValueError('nothing came back')
             if saved and name not in ACCEPT and got['size'] < saved['size'] * 0.9:
                 raise ValueError(f'only {got["size"]:,} came back, the last good read had {saved["size"]:,}')
             good[name] = gzip.compress(json.dumps(got, ensure_ascii=False).encode())  # before the merging below changes it
             results[name] = {'ok': True, 'count': len(got['trucks']), 'from': TODAY}
             if got.get('off_season'):
-                results[name]['note'] = 'off season, search only'
+                results[name]['note'] = 'off season, shown as closed'
             print(f'{name}: {len(got["trucks"]):,}')
             return got
         except Exception as e:
@@ -430,6 +454,9 @@ def same_truck(o, t, wins):
         return n == m and north < 0.00005 and east < 0.00007  # the same spot listed twice (about 5 m)
     if north < 0.0006 and east < 0.0008 and (n in m or m in n):  # within 60 m with a similar name
         return True
+    # A city's entry and another listing that names the same truck differently, within 150 m.
+    if (permit(o) or wins) and north < 0.0014 and east < 0.002 and core(o['name']) and core(o['name']) == core(t['name']):
+        return True
     # Further apart only with exactly the same name: a listing that is off by a street corner.
     return n == m and north < 0.0018 and east < 0.002 and (permit(o) or wins or not t.get('fixed'))
 
@@ -451,6 +478,27 @@ def add(t, wins=False):
                     return
     grid.setdefault((gy, gx), []).append(t)
     trucks.append(t)
+
+
+# A truck with dated visits is wherever its city says: another listing of it within 1.5 km (usually its base address), or within
+# 10 km with no street address at all, only lends its links and phone, and goes. A listing naming a branch ("... - Public
+# Market") is a place of its own and stays.
+def fold_into_visits():
+    dated = {}
+    for t in trucks:
+        if t.get('booked') and core(t['name']):
+            dated.setdefault(core(t['name']), []).append(t)
+    keep = []
+    for o in trucks:
+        same = [] if o.get('fixed') else [t for t in dated.get(core(o['name'], branch=True), [])
+                                          if math.hypot(t['lat'] - o['lat'], (t['lon'] - o['lon']) * math.cos(math.radians(o['lat']))) < (0.0135 if o.get('street') else 0.09)]
+        for t in [t for t in dated.get(core(o['name'], branch=True), []) if same and t['src'] == same[0]['src']]:  # all its spots
+            for k in ('website', 'phone', 'instagram', 'facebook'):
+                if o.get(k) and not t.get(k):
+                    t[k] = o[k]
+        if not same:
+            keep.append(o)
+    trucks[:] = keep
 
 
 # A copy of the council's picture on our own storage (trucks/photos/), at most 2048 across, never cropped, so phones never have
@@ -502,16 +550,17 @@ def build(last):
         if not results[source]['ok']:  # from the saved copy: visits that are over are dropped
             for t in booked:
                 t['when'] = [v for v in t['when'] if datetime.datetime.fromisoformat(v[1]) > NOW]
-            booked = [t for t in booked if t['when']]
+            booked = [t for t in booked if t['when'] or t.get('season')]
         for t in booked:
             add(t, wins=True)
+    fold_into_visits()
 
     # Vendors with nothing booked have no place on the map. Where another source already lists one, that listing gets the
     # city's picture and links; the rest go in trucks/vendors.json, which the app only searches by name.
     vendors = []
     for source, (lat, lon, src, city) in BOOKED.items():
         for v in got[source]['vendors']:
-            same = [t for t in trucks if norm(t['name']) == norm(v['name']) and abs(t['lat'] - lat) < 0.6 and abs(t['lon'] - lon) < 0.6]
+            same = [t for t in trucks if same_name(t['name'], v['name']) and abs(t['lat'] - lat) < 0.6 and abs(t['lon'] - lon) < 0.6]
             extra = {k: v[k] for k in ('photo', 'website', 'instagram', 'facebook', 'options') if k in v}
             for t in same:
                 for k, value in extra.items():
