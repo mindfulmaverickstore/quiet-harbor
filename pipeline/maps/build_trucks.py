@@ -718,11 +718,18 @@ CITY_LINKS = {('City of Cambridge', name): links for name, links in {
     'paisani': {'website': 'https://paisanifoodtruck.com', 'instagram': 'https://www.instagram.com/paisanifoodtruck',
                 'facebook': 'https://www.facebook.com/PaisaniLLC'},
     'tenochmexican': {'website': 'https://www.tenochmexican.com', 'instagram': 'https://www.instagram.com/tenochmexican'},
-    'jamaicamihungry': {'website': 'https://www.jamaicamihungry.com'},
+    'jamaicamihungry': {'website': 'https://www.jamaicamihungry.com', 'instagram': 'https://www.instagram.com/jamaicamihungry'},
     'tandoorandcurryonwheels': {'website': 'https://tandoorcurry.com'},
     'zinnekens': {'facebook': 'https://www.facebook.com/zinnekens'},
     'thelittlebluebakery': {'website': ''},
 }.items()}
+
+
+# Worldwide listings checked by hand and found out of date: the truck no longer stands there.
+GONE = {
+    'ov/ba03ee72-f3de-4188-ac13-a08c3393f96d',  # Jamaica Mi Hungry, 182 Western Ave, Allston (Dec 2026)
+    'fsq/5539138e498e7eb81262b554',  # Jamaica Mi Hungry, downtown Boston by their closed restaurant (Dec 2026)
+}
 
 
 # A copy of the council's picture on our own storage (trucks/photos/), at most 2048 across, never cropped, so phones never have
@@ -779,6 +786,7 @@ def build(last):
         for t in booked:
             add(t, wins=True)
     fold_into_visits()
+    trucks[:] = [t for t in trucks if t['id'] not in GONE]
     for t in trucks:
         for k, v in CITY_LINKS.get((t['src'], norm(t['name'])), {}).items():
             if v:
