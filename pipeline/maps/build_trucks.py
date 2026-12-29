@@ -427,10 +427,107 @@ def from_brisbane():
     return {'trucks': out, 'vendors': idle, 'size': len(vehicles)}
 
 
+# City of Cambridge, Massachusetts, "Mobile Food Truck Permits" (PDDL, public domain): what each permit says the truck sells and,
+# for each weekday, when and where. The list has no map positions, so only the places below become pins: each is (how the
+# permits write it, the street to show, position, approximate). Positions are from the city's address and open space lists;
+# 549 Main St is in neither, so it is worked out from its neighbours. A permit year runs 1 May to 30 April.
+CAMBRIDGE_SPOTS = (
+    (r'\b1 oxford st|science (center )?plaza|harvard (plaza|commons)', 'Science Center Plaza, 1 Oxford St', 42.375833, -71.116893, False),
+    (r'carl barron', 'Carl Barron Plaza, Central Square', 42.365397, -71.103943, False),
+    (r'third (st )?(and|&) (binney|benny)', 'Third St at Binney St', 42.365678, -71.082406, False),
+    (r'\b1 kendall', 'One Kendall Square', 42.366670, -71.090798, False),
+    (r'\b1151 mass', '1151 Massachusetts Ave', 42.371445, -71.114288, False),
+    (r'\b174 binney', '174 Binney St', 42.365562, -71.082735, False),
+    (r'\b292 main', '292 Main St', 42.362273, -71.085862, False),
+    (r'\b30 cambridge ?park', '30 CambridgePark Dr', 42.394414, -71.142807, False),
+    (r'\b359 rindge', '359 Rindge Ave', 42.394532, -71.137130, False),
+    (r'\b549 main', '549 Main St', 42.362850, -71.091500, True),
+)
+# Wordings that name no one place to stand: events and private hire, "various", or an area too wide for a pin.
+CAMBRIDGE_NO_SPOT = re.compile(r'private|cater|event|various|varies|hired|\btbd\b|random|neighbo|nighborhood|harvard yard|^harvard$|'
+                               r'university|^mit\b|cambridge ?port|central sq|kendall/third|danehy|^(yes|no)$')
+WEEKDAYS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+
+
+# Opening hours as typed on a permit ("11:00 am to 3:00pm", "11-130pm") as "11am–3pm", or None when they can't be told for sure.
+def permit_hours(text):
+    m = re.search(r'(?<![\d:])(\d{1,2})(?:\s?[:;]?(\d\d))?\s*([ap])?\.?(?:m\.?)?(?:\s*(?:-|–|to)\s*|(?<=m)\s+)(\d{1,2})(?:\s?[:;]?(\d\d))?\s*([ap])\.?(?:m\b\.?)?', (text or '').lower())
+    if not m:
+        return None
+    h1, m1, a, h2, m2, b = m.groups()
+    h1, h2 = int(h1), int(h2)
+    if not (1 <= h1 <= 12 and 1 <= h2 <= 12):
+        return None
+    if not a:  # "4-8pm" is afternoon, "11-3pm" starts in the morning
+        a = b if h1 == 12 or (b == 'p' and h1 < h2) else 'a'
+    clock = lambda h, mins, half: f'{h}{":" + mins if mins and mins != "00" else ""}{half}m'
+    return f'{clock(h1, m1, a)}–{clock(h2, m2, b)}'
+
+
+# "Mon–Fri", "Tue, Thu" from weekday numbers (0 = Monday).
+def day_names(days):
+    runs = []
+    for d in sorted(days):
+        if runs and d == runs[-1][-1] + 1:
+            runs[-1].append(d)
+        else:
+            runs.append([d])
+    short = [w[:3].title() for w in WEEKDAYS]
+    return ', '.join(f'{short[r[0]]}–{short[r[-1]]}' if len(r) > 2 else ', '.join(short[d] for d in r) for r in runs)
+
+
+# One listing per truck per place, from the permits of the current year (issued in the last 400 days, so that last spring's
+# stay until this spring's are all in). Fixed spots, like any city permit: the note carries the days, hours and food.
+def from_cambridge():
+    rows = fetch_json('https://data.cambridgema.gov/resource/qweb-m8r8.json?$limit=5000')
+    since = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()
+    listed, unknown = {}, set()
+    for r in sorted(rows, key=lambda r: r.get('issue_date') or ''):  # a truck's newer permit has the last word
+        name = ' '.join((r.get('mobile_food_truck_name') or r.get('dba') or '').split())
+        if not name or (r.get('issue_date') or '') < since:
+            continue
+        if name.isupper() or name.islower():
+            name = re.sub(r"[A-Za-z]+(?:'[A-Za-z]+)?", lambda m: m.group().capitalize(), name)
+        food = ' '.join((r.get('items_to_be_sold') or '').replace('??', ', ').split()).replace(' ,', ',').strip(' ,.')
+        food = food.capitalize() if food.isupper() else food[:1].upper() + food[1:]
+        for day, weekday in enumerate(WEEKDAYS):
+            place = ' '.join((r.get(f'location_of_food_truck_{weekday}') or '').split()).lower()
+            if not place or CAMBRIDGE_NO_SPOT.search(place):
+                continue
+            spot = next((s for s in CAMBRIDGE_SPOTS if re.search(s[0], place)), None)
+            if not spot:
+                unknown.add(place)
+                continue
+            _, street, lat, lon, approx = spot
+            t = listed.setdefault((street, core(name) or norm(name)), {
+                'id': f'cam/{norm(street)}/{norm(name)}', 'lat': lat, 'lon': lon, 'src': 'City of Cambridge', 'updated': TODAY,
+                'fixed': True, 'city': 'Cambridge', 'street': street, '_days': {}})
+            if approx:
+                t.update(approx=True, _area='MA, US')
+            t['name'], t['_food'] = name, food
+            t['_days'][day] = permit_hours(r.get(f'hours_of_operation_{weekday}'))
+    for t in listed.values():
+        hours = {}
+        for day, at in t.pop('_days').items():
+            hours.setdefault(at, []).append(day)
+        note = ' · '.join(f'{day_names(days)} {at}' if at else day_names(days) for at, days in sorted(hours.items(), key=lambda x: min(x[1])))
+        food = t.pop('_food')
+        if re.search(r'\bvegan\b|plant.?based', food.lower()):
+            t['options'] = True
+        # A menu pasted without its line breaks runs words together: better left out than shown like that.
+        if food and not re.search(r'attach', food.lower()) and not re.search(r'[^\s,/]{20,}|[a-z)][A-Z][a-z]', food):
+            note = f'{note}. {food}'
+        t['note'] = note if len(note) <= 140 else note[:139].rsplit(' ', 1)[0].rstrip(' ,.;(') + '…'
+    got = {'trucks': list(listed.values()), 'size': len(rows)}  # permits come and go: the whole list is what is measured
+    if unknown:
+        got['note'] = f'spots not on the map yet: {"; ".join(sorted(unknown))}'[:300]
+    return got
+
+
 SOURCES = (('overture', from_overture), ('foursquare', from_foursquare), ('vancouver', from_vancouver), ('sf', from_san_francisco),
-           ('brussels', from_brussels), ('ottawa', from_ottawa), ('boston', from_boston), ('saintmaur', from_saint_maur),
-           ('brisbane', from_brisbane))
-CITY_SPOTS, WORLDWIDE = ('vancouver', 'sf', 'brussels', 'ottawa'), ('overture', 'foursquare')
+           ('brussels', from_brussels), ('ottawa', from_ottawa), ('cambridge', from_cambridge), ('boston', from_boston),
+           ('saintmaur', from_saint_maur), ('brisbane', from_brisbane))
+CITY_SPOTS, WORLDWIDE = ('vancouver', 'sf', 'brussels', 'ottawa', 'cambridge'), ('overture', 'foursquare')
 # Visits with dates, added last so that they take over a worldwide listing of the same truck. For each: where its search-only
 # vendors are filed, and whose list they are.
 BOOKED = {'brisbane': (-27.4698, 153.0251, 'Brisbane City Council', 'Brisbane'),
@@ -456,6 +553,8 @@ def read(name, fetch, results, good):
             results[name] = {'ok': True, 'count': len(got['trucks']), 'from': TODAY}
             if got.get('off_season'):
                 results[name]['note'] = 'off season, shown as closed'
+            if got.get('note'):
+                results[name]['note'] = got['note']
             print(f'{name}: {len(got["trucks"]):,}')
             return got
         except Exception as e:
