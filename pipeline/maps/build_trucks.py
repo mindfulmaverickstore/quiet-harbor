@@ -29,11 +29,21 @@ FSQ_TRUCK = '4bf58dd8d48988d1cb941735'
 # Trucks come and go: only Foursquare listings refreshed in the last two years are kept.
 CUTOFF = (datetime.date.today() - datetime.timedelta(days=730)).isoformat()
 NAME_A = re.compile(RULES['name_a'])
-# "&" and "and" are the same name.
-norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', (s or '').lower().replace('&', ' and ')))
+# Letters and digits of any alphabet, without accents; "&" and "and" are the same. The vowel signs of Thai and others stay.
+def norm(name):
+    s = unicodedata.normalize('NFKD', (name or '').casefold().replace('&', ' and '))
+    return ''.join(c for c in s if (c.isalnum() or unicodedata.category(c)[0] == 'M') and not '\u0300' <= c <= '\u036f')
+
+
+# Another alphabet than Latin (Greek, Thai, Chinese...).
+def other_alphabet(s):
+    return any(c.isalpha() and c > '\u024f' and not '\u1e00' <= c <= '\u1eff' for c in s)
+
 
 # Words that describe a truck rather than name it: "Zinneken's" and "Zinneken's Waffle Truck" are one truck.
-GENERIC = {'the', 'food', 'foods', 'fast', 'truck', 'trucks', 'cart', 'van', 'wagon', 'stand', 'chip', 'chips', 'fries', 'french', 'super', 'waffle', 'waffles'}
+GENERIC = {'the', 'food', 'foods', 'fast', 'truck', 'trucks', 'cart', 'van', 'wagon', 'stand', 'chip', 'chips', 'fries', 'french', 'super', 'waffle', 'waffles', 'and'}
+# Names too common to tell two trucks apart (as core() writes them).
+COMMON = {'halal', 'coffee', 'taco', 'burger', 'pizza', 'fruit', 'juice', 'kebab', 'cafe', 'bbq', 'grill', 'kitchen', 'street', 'mexican', 'dog hot', 'cream ice'}
 
 
 # The words of a name that tell it apart, in a fixed order: no apostrophes or plurals, "ie" and "y" alike, and nothing after " - "
@@ -41,8 +51,10 @@ GENERIC = {'the', 'food', 'foods', 'fast', 'truck', 'trucks', 'cart', 'van', 'wa
 def core(name, branch=False):  # branch=True keeps what follows " - "
     name = (name or '').lower()
     s = unicodedata.normalize('NFKD', (name if branch else name.split(' - ')[0]).replace('&', ' and '))
+    if other_alphabet(s):  # no word rules: the whole name
+        return norm(name)
     words = []
-    for w in re.findall(r'[a-z0-9]+', re.sub(r"['’`\u0300-\u036f]", '', s)):
+    for w in re.findall(r'[^\W_]+', re.sub(r"['’`\u0300-\u036f]", '', s)):
         if w in GENERIC:
             continue
         if w.endswith('s') and len(w) > 3:
@@ -51,6 +63,23 @@ def core(name, branch=False):  # branch=True keeps what follows " - "
             w = w[:-2] + 'y'
         words.append(w)
     return ' '.join(sorted(words))
+
+
+# A street with a house number ("123 Main St", "Hauptstrasse 12"), not a road, lane or street that only has a number
+# ("Highway 101", "5th Ave", "Calle 10", a Thai soi).
+def numbered(street):
+    s = (street or '').strip().lower()
+    if re.match(r'\d+[a-z]?(?:\s*[-/]\s*\d+[a-z]?)?,?\s+(?!(?:st|nd|rd|th)\b)\S', s):
+        return True
+    road = (r'\b(highway|hwy|route|rte|road|rd|us|sr|cr|fm|br|rn|ruta|rodovia|carretera|km|interstate|i|d|soi|calle|carrera|cra|rua|av|ave|'
+            r'avenida|street|st|jalan|jl|boulevard|blvd|suite|ste|unit|space|lot|exit)\.?,?\s+\d+[a-z]?$')
+    return bool(re.search(r'[a-z\u00c0-\u024f\u0370-\u04ff]\.?,?\s+\d{1,4}[a-z]?$', s)) and not re.search(road, s)
+
+
+# The part of an address after the town, so that a maps app finds the right one ("OR 97214, US").
+def area(region, postcode, country):
+    region = re.sub(r'^[A-Z]{2}-', '', str(region or ''))
+    return ', '.join(x for x in (' '.join(str(v) for v in (region, postcode) if v), str(country or '')) if x)
 
 
 # The same name written the same way, or with the same telling words.
@@ -133,14 +162,15 @@ def from_overture():
     # Overture's files are public: read them without our storage keys (they would be refused).
     db.execute("CREATE OR REPLACE SECRET ov (TYPE S3, KEY_ID '', SECRET '', REGION 'us-west-2', SCOPE 's3://overturemaps-us-west-2')")
     rows = db.execute(f"""
-        select id, names.primary, bbox.ymin, bbox.xmin, websites[1], phones[1], addresses[1].freeform, addresses[1].locality, socials
+        select id, names.primary, bbox.ymin, bbox.xmin, websites[1], phones[1], addresses[1].freeform, addresses[1].locality, socials,
+            addresses[1].region, addresses[1].postcode, addresses[1].country
         from read_parquet('s3://overturemaps-us-west-2/release/{release}/theme=places/type=place/*', hive_partitioning=1)
         where taxonomy.primary = 'food_truck_stand' and names.primary is not null
           and coalesce(operating_status, 'open') <> 'permanently_closed' and (confidence is null or confidence >= 0.3)""").fetchall()
     out = []
-    for gid, name, lat, lon, web, phone, street, city, socials in rows:
+    for gid, name, lat, lon, web, phone, street, city, socials, region, postcode, country in rows:
         t = {'id': f'ov/{gid}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': 'Overture Maps', 'updated': release[:10]}
-        for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city)):
+        for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city), ('_area', area(region, postcode, country))):
             if v: t[k] = str(v)
         for u in socials or []:
             low = str(u).lower()
@@ -156,14 +186,15 @@ def from_foursquare():
     db = database()
     db.execute(f"CREATE SECRET hf (TYPE HUGGINGFACE, TOKEN '{os.environ['HF_TOKEN']}')")
     rows = db.execute(f"""
-        select fsq_place_id, name, latitude, longitude, website, tel, address, locality, cast(date_refreshed as varchar), instagram, facebook_id
+        select fsq_place_id, name, latitude, longitude, website, tel, address, locality, cast(date_refreshed as varchar), instagram, facebook_id,
+            region, postcode, country
         from read_parquet('hf://datasets/foursquare/fsq-os-places/release/dt={FSQ_RELEASE}/places/parquet/*.parquet')
         where date_closed is null and name is not null and latitude is not null and list_contains(fsq_category_ids, '{FSQ_TRUCK}')
           and cast(date_refreshed as varchar) >= '{CUTOFF}'""").fetchall()
     out = []
-    for fid, name, lat, lon, web, phone, street, city, refreshed, ig, fb in rows:
+    for fid, name, lat, lon, web, phone, street, city, refreshed, ig, fb, region, postcode, country in rows:
         t = {'id': f'fsq/{fid}', 'name': name, 'lat': round(lat, 6), 'lon': round(lon, 6), 'src': 'Foursquare', 'updated': (refreshed or '')[:10]}
-        for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city)):
+        for k, v in (('website', web), ('phone', phone), ('street', street), ('city', city), ('_area', area(region, postcode, country))):
             if v: t[k] = str(v)
         if ig:
             t['instagram'] = f'https://www.instagram.com/{str(ig).strip().lstrip("@")}'
@@ -436,7 +467,7 @@ def read(name, fetch, results, good):
     return saved
 
 
-trucks, grid = [], {}
+trucks, grid, named = [], {}, {}
 
 
 # A spot a city lists as its own (a permit or a set pitch): it always keeps its pin. A booking is not one: it comes and goes.
@@ -452,31 +483,53 @@ def same_truck(o, t, wins):
         return False
     if permit(o) and permit(t):  # one operator, or a plain name like "Hot Dogs", can hold several spots close by
         return n == m and north < 0.00005 and east < 0.00007  # the same spot listed twice (about 5 m)
-    if north < 0.0006 and east < 0.0008 and (n in m or m in n):  # within 60 m with a similar name
+    short, long = sorted((n, m), key=len)
+    # Within 60 m with a similar name. In other alphabets a short name can be just a dish, so most of the name must match.
+    if north < 0.0006 and east < 0.0008 and short in long and (not other_alphabet(long) or len(short) >= 0.6 * len(long)):
         return True
     # A city's entry and another listing that names the same truck differently, within 150 m.
     if (permit(o) or wins) and north < 0.0014 and east < 0.002 and core(o['name']) and core(o['name']) == core(t['name']):
         return True
-    # Further apart only with exactly the same name: a listing that is off by a street corner.
-    return n == m and north < 0.0018 and east < 0.002 and (permit(o) or wins or not t.get('fixed'))
+    # The same telling words in another order or spelling, within about 100 m.
+    words = core(o['name'], branch=True)
+    if north < 0.0009 and east < 0.0013 and len(words) > 3 and words not in COMMON and words == core(t['name'], branch=True):
+        return True
+    if n != m:
+        return False
+    # Further apart only with exactly the same name: a listing that is off by a street corner...
+    if north < 0.0018 and east < 0.002 and (permit(o) or wins or not t.get('fixed')):
+        return True
+    # ...or, up to 1.5 km, the same numbered address: one place that two listings put on different spots. Neither pin can be
+    # trusted then, so the one kept is marked approximate and the app sends Directions to the address.
+    if not o.get('fixed') and not t.get('fixed') and numbered(o.get('street')) and norm(o['street']) == norm(t.get('street')) and metres(o, t) < 1500:
+        return 'far'
+    return False
+
+
+def metres(a, b):
+    return math.hypot(a['lat'] - b['lat'], (a['lon'] - b['lon']) * math.cos(math.radians(a['lat']))) * 111320
 
 
 def add(t, wins=False):
     # wins: a record that must not be lost to the merge (a council booking carries the dates): it takes over the older one.
     gy, gx = int(t['lat'] / 0.0005), int(t['lon'] / 0.0005)
-    for dy in range(-4, 5):
-        for dx in range(-4, 5):
-            for o in grid.get((gy + dy, gx + dx), []):
-                if same_truck(o, t, wins):
-                    for k in ('website', 'phone', 'street', 'city', 'instagram', 'facebook'):
-                        if t.get(k) and not o.get(k):
-                            o[k] = t[k]
-                    if wins:
-                        merged = {**o, **t}
-                        o.clear()
-                        o.update(merged)
-                    return
+    name = norm(t['name'])
+    near = [o for dy in range(-4, 5) for dx in range(-4, 5) for o in grid.get((gy + dy, gx + dx), [])]
+    for o in near + named.get(name, []):  # the second list reaches listings of the same name further away
+        same = same_truck(o, t, wins)
+        if same:
+            if same == 'far':
+                o['approx'] = True
+            for k in ('website', 'phone', 'street', 'city', '_area', 'instagram', 'facebook'):
+                if t.get(k) and not o.get(k):
+                    o[k] = t[k]
+            if wins:
+                merged = {**o, **t}
+                o.clear()
+                o.update(merged)
+            return
     grid.setdefault((gy, gx), []).append(t)
+    named.setdefault(name, []).append(t)
     trucks.append(t)
 
 
@@ -499,6 +552,63 @@ def fold_into_visits():
         if not same:
             keep.append(o)
     trucks[:] = keep
+
+
+# A web or social address as written by anyone: no "https://www.", tracking or closing slash. A bare platform says nothing.
+def page(url):
+    u = re.sub(r'^https?://(www\.)?', '', (url or '').strip().lower()).split('#')[0]
+    if 'profile.php' not in u:
+        u = u.split('?')[0]
+    u = u.rstrip('/')
+    return '' if re.fullmatch(r'(facebook|instagram|twitter|x|fb)\.com|linktr\.ee', u) else u
+
+
+# Two pins of one name are one operator's when they share a phone, a page or the street, or when a city lists the truck (a plain
+# name like "Coffee" or "Hot Dogs" is no evidence).
+def one_operator(a, b):
+    phones = [re.sub(r'\D', '', t.get('phone') or '')[-9:] for t in (a, b)]
+    if len(phones[0]) >= 7 and phones[0] == phones[1]:
+        return True
+    pages = [{page(t.get(k)) for k in ('website', 'instagram', 'facebook')} - {''} for t in (a, b)]
+    if pages[0] & pages[1] or norm(a.get('street')) == norm(b.get('street')) != '':
+        return True
+    words = core(a['name'], branch=True)
+    return bool((permit(a) or permit(b)) and words and words not in COMMON)
+
+
+# Pins of one operator within 10 km get the same "group": search lists the truck once and its card shows the other spots.
+# (A booked truck's spots are already tied together by its id.)
+def group_spots():
+    names = {}
+    for t in trucks:
+        if not t.get('booked') and norm(t['name']):
+            names.setdefault(norm(t['name']), []).append(t)
+    for same in names.values():
+        if len(same) < 2:
+            continue
+        head = list(range(len(same)))
+        def root(i):
+            while head[i] != i:
+                head[i] = head[head[i]]
+                i = head[i]
+            return i
+        cells = {}
+        for i, t in enumerate(same):
+            y, x = math.floor(t['lat'] / 0.1), math.floor(t['lon'] / 0.15)  # about 11 km
+            for dy in range(-1, 2):
+                for dx in range(-2, 3):
+                    for j in cells.get((y + dy, x + dx), []):
+                        if root(i) != root(j) and metres(same[j], t) < 10000 and one_operator(same[j], t):
+                            head[root(i)] = root(j)
+            cells.setdefault((y, x), []).append(i)
+        groups = {}
+        for i, t in enumerate(same):
+            groups.setdefault(root(i), []).append(t)
+        for members in groups.values():
+            if len(members) > 1:
+                key = min(t['id'] for t in members)
+                for t in members:
+                    t['group'] = key
 
 
 # A copy of the council's picture on our own storage (trucks/photos/), at most 2048 across, never cropped, so phones never have
@@ -532,6 +642,7 @@ def build(last):
 
     trucks.clear()
     grid.clear()
+    named.clear()
     # The cities' own spots go in first, so that the worldwide listings of the same truck fold into them.
     for name in CITY_SPOTS + WORLDWIDE:
         for t in got[name]['trucks']:
@@ -554,6 +665,11 @@ def build(last):
         for t in booked:
             add(t, wins=True)
     fold_into_visits()
+    group_spots()
+    for t in trucks:
+        rest = t.pop('_area', None)
+        if t.get('approx'):
+            t['address'] = ', '.join(x for x in (t['street'], t.get('city'), rest) if x)
 
     # Vendors with nothing booked have no place on the map. Where another source already lists one, that listing gets the
     # city's picture and links; the rest go in trucks/vendors.json, which the app only searches by name.
@@ -576,7 +692,8 @@ def build(last):
     for t in trucks:
         t['diet'] = t.get('diet') or bool(NAME_A.search(t['name'].lower()))
         tiles.setdefault(f'{math.floor(t["lat"])}_{math.floor(t["lon"])}', []).append(t)
-    print(f'kept {len(trucks)} trucks ({sum(t["diet"] for t in trucks)} with a matching name) in {len(tiles)} squares, {len(vendors)} search only')
+    print(f'kept {len(trucks)} trucks ({sum(t["diet"] for t in trucks)} with a matching name) in {len(tiles)} squares, {len(vendors)} search only; '
+          f'{sum(bool(t.get("approx")) for t in trucks)} approximate pins, {len({t["group"] for t in trucks if t.get("group")})} trucks at several spots')
 
     out = tempfile.mkdtemp()
     for key, ts in tiles.items():
