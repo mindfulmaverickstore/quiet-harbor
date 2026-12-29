@@ -20,6 +20,15 @@ TERMS = ('food truck', 'foodtruck', 'mobile food', 'mobile food vendor', 'street
 # Lists already looked at: catalog key -> what was decided. Anything here is not shown again.
 REVIEWED = {
     'arcgis/437d8cb34b58481b9d7b07ea88912b0c': 'in the app',
+    'socrata/qweb-m8r8': 'in the app',
+    'arcgis/c19b504d5d654ad68c5678ce8610d250': 'one event only (Dunkerque tall ships festival, July 2025)',
+    'arcgis/74cf6f11ee3b4f3899e268e39768cf96': 'good list (Geneva), but no licence stated: ask the city before using it',
+    'arcgis/2fcecf320e8a4f198f5485a2719f4205': 'current list (Hermiston), but no licence stated',
+    'open.canada.ca/49a62ebe-25da-4414-95b2-a2fc94100755': 'archive (Montreal): the live calendar returns nothing',
+    'ods/les-food-trucks-a-evry-courcouronnes@courcouronnes-grandparissud': 'old list (2022), no licence stated',
+    'arcgis/4c4a9414f60c4596a1461b0d385c6c2f': 'old list (Petit-Caux, 2023), no licence stated',
+    'arcgis/e724b2cd33364bf88d7f44050f18af6e': 'old list (Buda, permits ran out in 2025), no licence stated',
+    'arcgis/62b151889a9f45f09259b7f9c6513c8b': 'names of people, old (Baltimore, 2023), no licence stated',
     'arcgis/331876c8e15b4e608cbbfabdef2abce9': 'in the app',
     'ods/points-de-foodtrucks-hebdomadaires@saint-maur': 'in the app',
     'www.data.qld.gov.au/bne-food-trucks-vehicles': 'in the app',
