@@ -414,7 +414,7 @@ north-america/us/south-carolina 168
 north-america/us/south-dakota 52
 north-america/us/tennessee 193
 north-america/us/texas 733
-north-america/us/us-virgin-islands 3
+north-america/us/us-virgin-islands/us-virgin-islands 3
 north-america/us/utah 174
 north-america/us/vermont 47
 north-america/us/virginia 431
