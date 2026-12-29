@@ -1,0 +1,101 @@
+# Builds the list of malls (name, spot, outline) from OpenStreetMap's country files. Uses no storage and no secrets: the
+# result is kept with the run (artifact "malls", 14 days) to be checked first.
+# Run it from GitHub: Actions > "Build malls" > Run workflow.
+name: Build malls
+
+on:
+  workflow_dispatch:
+    inputs:
+      places:
+        description: 'all, or paths from malls/regions.txt separated by spaces'
+        required: true
+        default: 'all'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.list.outputs.groups }}
+      count: ${{ steps.list.outputs.count }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        env:
+          PLACES: ${{ github.event.inputs.places }}
+        shell: python
+        run: |
+          import json, os
+          sizes = {path: int(mb) for path, mb in (line.split() for line in open('malls/regions.txt'))}
+          want = os.environ['PLACES'].split()
+          if want == ['all']:
+              want = list(sizes)
+          unknown = [p for p in want if p not in sizes]
+          if unknown:
+              raise SystemExit(f'not in malls/regions.txt: {unknown}')
+          # Groups of about the same download, biggest files first.
+          groups = [[0, []] for _ in range(min(20, len(want)))]
+          for p in sorted(want, key=lambda p: -sizes[p]):
+              g = min(groups, key=lambda g: g[0])
+              g[0] += sizes[p] + 20
+              g[1].append(p)
+          print(len(want), 'files,', sum(sizes[p] for p in want), 'MB; largest group', max(g[0] for g in groups), 'MB')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('groups=' + json.dumps([{'n': i, 'places': ' '.join(g[1])} for i, g in enumerate(groups)]) + '\n')
+              f.write(f'count={len(want)}\n')
+
+  read:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 10
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: read ${{ matrix.group.n }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -q osmium pythainlp
+      - env:
+          PLACES: ${{ matrix.group.places }}
+        run: |
+          for place in $PLACES; do
+            file="$(echo "$place" | tr '/' '~').osm.pbf"
+            curl -sSfL --retry 5 --retry-delay 60 --retry-all-errors -o "$file" "https://download.geofabrik.de/$place-latest.osm.pbf"
+            python3 malls/build_malls.py --pbf "$file" --extra malls/extra_malls.csv --parts parts
+            rm "$file"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.group.n }}
+          path: parts
+          retention-days: 3
+
+  # Skipped if any file could not be read, so a list with holes is never mistaken for the whole one.
+  join:
+    needs: [plan, read]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - run: test "$(ls parts | wc -l)" -eq "${{ needs.plan.outputs.count }}"
+      - run: python3 malls/build_malls.py --merge parts --out dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: malls
+          path: dist
+          retention-days: 14
