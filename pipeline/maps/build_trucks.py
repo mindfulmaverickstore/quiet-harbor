@@ -786,6 +786,13 @@ def build(last):
             else:
                 t.pop(k, None)
     group_spots()
+    # A hand-checked page holds for the truck's other pins too, where they have none of their own.
+    shared = {t['group']: CITY_LINKS[t['src'], norm(t['name'])] for t in trucks
+              if t.get('group') and (t['src'], norm(t['name'])) in CITY_LINKS}
+    for t in trucks:
+        for k, v in shared.get(t.get('group'), {}).items():
+            if v and not t.get(k):
+                t[k] = v
     for t in trucks:
         rest = t.pop('_area', None)
         if t.get('approx'):
