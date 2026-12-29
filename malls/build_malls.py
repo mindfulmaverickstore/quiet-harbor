@@ -12,6 +12,8 @@ Writes  <out>/malls/<lat>_<lon>.json   the malls to draw in each 1 degree square
         <out>/malls/names.json         every named mall, for the search box
         <out>/all-malls.csv            every mall seen, with why it was kept or left out
 
+A supermarket or other single store is not a mall, however big and whatever it has inside (single_store).
+
 A mall is kept when it has MIN_EATERIES places to eat inside, or a building of MIN_AREA_M2 or more. A department store
 counts as one when it has MIN_STORE_EATERIES places to eat inside, and whatever is on the hand-made list
 (docs/extra-malls.csv, for well-known ones the counting misses) is always kept. Every mall tagged in
@@ -33,6 +35,7 @@ import math
 import os
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from datetime import date
 
@@ -92,6 +95,31 @@ def _chain_pattern(name):
 
 # Longest first, so that "イオンモール" is not read as "イオン" followed by "モール".
 _CHAIN = re.compile("|".join(map(_chain_pattern, sorted(CHAINS, key=len, reverse=True))))
+
+# Supermarkets and other single stores, often tagged shop=mall, are not malls (decided 29 Dec 2026). A name that is only the
+# store's (with a word for its kind of shop) is one store.
+STORE_NAMES = (
+    "aldi", "auchan", "bodega aurrera", "bunnings", "canadian tire", "carrefour", "chedraui", "costco", "d-mart", "dmart",
+    "e.leclerc", "easy", "edeka", "eurospar", "éxito", "giant", "home depot", "homeplus", "hyper u", "ikea", "intermarché",
+    "interspar", "jumbo", "kaufland", "kmart", "leclerc", "leroy merlin", "lidl", "lotte mart", "lulu hypermarket",
+    "metro", "rewe", "sam's club", "sodimac", "soriana", "spar", "super u", "target", "walmart", "wal-mart", "ашан",
+    "лента", "лента24", "магнит", "о'кей", "перекресток", "пятерочка", "пятёрочка", "イトーヨーカドー", "沃尔玛",
+    "沃尔玛购物广场", "家乐福", "好市多",
+)
+STORE_FORMATS = ("supercenter", "supercentre", "superstore", "hypermarket", "hypermart", "extra", "planet", "express",
+                 "market", "city", "drive", "híper", "et drive", "center")
+# These store names are one store also with a branch name after them ("Big C Rama 4"), unless the name says it is a mall.
+STORE_BRANCHES = ("big c", "บิ๊กซี", "tesco lotus", "tesco extra", "lotus's", "โลตัส", "เทสโก้", "e-mart", "emart", "이마트",
+                  "롯데마트", "홈플러스", "コストコ", "大润发", "大潤發", "沃尔玛", "永辉超市", "e.leclerc", "walmart")
+# "Centre"-type words that make a chain's name a mall of its own only for these: elsewhere "REWE Center" is the store.
+CENTRE_IS_STORE = ("rewe",)
+# Words that say the name is a kind of food shop, whoever's it is.
+STORE_WORDS = re.compile("super ?market|hyper ?market|hipermercado|supermercado|hypermarché|supermarché|superstore|"
+                         "supercent(?:er|re)|超市|スーパーセンター|スーパーマーケット|гипермаркет|супермаркет|(?<!스)마트|"
+                         "هايبر ?ماركت|سوبر ?ماركت|ซูเปอร์", re.I)
+# Words that say it is a mall all the same (looked for once the words above are taken out).
+MALL_WORDS = re.compile("mall|plaza|place|cent(?:re|er)|shopping|galleria|arcade|モール|ショッピング|쇼핑|타운|몰|مول|"
+                        "广场|廣場|购物中心|тц|торгов|ศูนย์การค้า|พลาซ่า|มอลล์", re.I)
 
 # A mall mapped as a single point with no building around it: places to eat this close count as inside.
 NODE_NEAR_M = 50
@@ -501,6 +529,23 @@ def chain_name(name):
     return re.sub(r"(?i)\b(\w+)(\s+\1\b)+", r"\1", " ".join(swapped.split()))
 
 
+def single_store(name):
+    """True when the name says this is one store, not a mall."""
+    text = " ".join(unicodedata.normalize("NFKC", name).casefold().split())
+    if not text:
+        return False
+    if text in STORE_NAMES:
+        return True
+    for store in STORE_NAMES:
+        if text.startswith(store + " ") and text[len(store) + 1:] in STORE_FORMATS:
+            return text[len(store) + 1:] != "center" or store in CENTRE_IS_STORE
+    branch = next((s for s in STORE_BRANCHES if text == s or text.startswith(s + " ") or not s.isascii() and text.startswith(s)), None)
+    rest = STORE_WORDS.sub(" ", text[len(branch):] if branch else text)
+    if branch == "沃尔玛":  # "购物广场" is in the name of its stores
+        rest = rest.replace("购物广场", " ")
+    return bool(branch or STORE_WORDS.search(text)) and not MALL_WORDS.search(rest)
+
+
 def extract_country(path):
     name = os.path.basename(path).split("~")[-1]  # the world build names its files by the whole path: europe~ukraine
     return next((country for start, country in EXTRACT_COUNTRY.items() if name.startswith(start)), None)
@@ -567,6 +612,9 @@ def write(malls, out):
     malls = list(malls)
     squares = defaultdict(list)
     for m in malls:
+        # Here rather than when reading, so that parts read by an earlier version follow today's rule.
+        if m["kept"] and not m.get("listed") and m["why"] != "on the hand-made list" and single_store(m["name"]):
+            m["kept"], m["why"] = False, "one store"
         # Here rather than with the other names, so that parts read by an earlier version get it too.
         if m["kept"] and not m["en"] and not is_latin(m["name"]):
             m["en"] = chain_name(m["name"])
