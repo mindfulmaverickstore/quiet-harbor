@@ -19,7 +19,8 @@ the file ends up in all-malls.csv: one with no shape of its own (mapped as a gro
 close) is drawn from its members, else placed as a point. Coordinates are [longitude, latitude], as map drawing wants them. The OpenStreetMap file comes from download.geofabrik.de.
 A kept mall with no name:en whose name is in Thai, Greek or Cyrillic letters gets the same spelling in our letters as the
 map gives such names (maps/add_latin_names.py). Other names (Chinese, Japanese, Korean, Arabic...) stay as written, as on
-the map: no English is made up for them. Where OpenStreetMap holds another Latin spelling of its own, that is used.
+the map: no English is made up for them. Where OpenStreetMap holds another Latin spelling of its own, that is used, and a
+chain in CHAINS gets the English name it uses itself, with the rest left as written ("AEON Mall 春日部").
 Needs: pip install osmium pythainlp
 """
 import argparse
@@ -30,6 +31,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import sys
 from collections import defaultdict
 from datetime import date
@@ -50,6 +52,47 @@ EXTRACT_COUNTRY = {
     "ukraine": "UA", "belarus": "BY", "bulgaria": "BG", "serbia": "RS", "montenegro": "ME", "bosnia-herzegovina": "BA",
     "kosovo": "XK", "macedonia": "MK", "kazakhstan": "KZ", "kyrgyzstan": "KG", "tajikistan": "TJ", "mongolia": "MN",
 }
+# A chain's own name in English, as the company writes it. Not translations: only the chain's name is swapped in a mall that
+# has no English name, and the rest stays as written.
+CHAINS = {
+    # Japanese
+    "イオンモール": "AEON Mall", "イオンタウン": "AEON Town", "イオンスタイル": "AEON Style", "イオンレイクタウン": "AEON LakeTown",
+    "イオンフードスタイル": "AEON Food Style", "イオン": "AEON", "ららぽーと": "LaLaport", "ラゾーナ": "LAZONA",
+    "パルコシティ": "PARCO CITY", "パルコ": "PARCO", "ルミネエスト": "LUMINE EST", "ルミネ": "LUMINE", "アトレ": "atré",
+    "アリオ": "Ario", "イトーヨーカドー": "Ito-Yokado", "ドン・キホーテ": "Don Quijote", "ドンキホーテ": "Don Quijote",
+    "ゆめタウン": "youme Town", "アピタ": "Apita", "ピアゴ": "Piago", "アル・プラザ": "Al Plaza", "アルプラザ": "Al Plaza",
+    "フジグラン": "Fuji Grand", "西友": "Seiyu", "ダイエー": "Daiei", "マルイ": "Marui", "丸井": "Marui", "そごう": "Sogo",
+    "高島屋": "Takashimaya", "髙島屋": "Takashimaya", "三越": "Mitsukoshi", "伊勢丹": "Isetan", "藤井大丸": "Fujii Daimaru",
+    "大丸": "Daimaru", "松坂屋": "Matsuzakaya", "阪急百貨店": "Hankyu Department Store", "阪急": "Hankyu",
+    "阪神百貨店": "Hanshin Department Store", "阪神": "Hanshin", "近鉄百貨店": "Kintetsu Department Store", "近鉄": "Kintetsu",
+    "東急百貨店": "Tokyu Department Store", "東急プラザ": "Tokyu Plaza", "東急スクエア": "Tokyu Square", "東急": "Tokyu", "西武百貨店": "Seibu Department Store", "西武": "Seibu",
+    "東武百貨店": "Tobu Department Store", "東武": "Tobu", "京王百貨店": "Keio Department Store", "京王": "Keio",
+    "小田急百貨店": "Odakyu Department Store", "小田急": "Odakyu", "コストコ": "Costco",
+    # Chinese (simplified and traditional)
+    "永旺梦乐城": "AEON Mall", "永旺夢樂城": "AEON Mall", "永旺": "AEON", "万达广场": "Wanda Plaza", "萬達廣場": "Wanda Plaza",
+    "万象城": "MixC", "萬象城": "MixC", "大悦城": "Joy City", "大悅城": "Joy City", "来福士广场": "Raffles City",
+    "來福士廣場": "Raffles City", "太古里": "Taikoo Li", "新光三越": "Shin Kong Mitsukoshi", "家乐福": "Carrefour",
+    "家樂福": "Carrefour", "沃尔玛": "Walmart", "沃爾瑪": "Walmart", "宜家": "IKEA",
+    # Korean
+    "롯데백화점": "Lotte Department Store", "롯데월드몰": "Lotte World Mall", "롯데몰": "Lotte Mall", "롯데": "Lotte",
+    "현대백화점": "Hyundai Department Store", "현대프리미엄아울렛": "Hyundai Premium Outlets",
+    "신세계백화점": "Shinsegae Department Store", "신세계": "Shinsegae", "스타필드": "Starfield", "갤러리아": "Galleria",
+    "홈플러스": "Homeplus", "이마트": "E-Mart", "AK플라자": "AK Plaza",
+}
+
+
+def _chain_pattern(name):
+    """A katakana or Korean name must not start in the middle of a word: "ライオン" (lion) is not "イオン" (AEON)."""
+    if "ァ" <= name[0] <= "ヴ":
+        return "(?<![ァ-ヴー])" + re.escape(name)
+    if "가" <= name[0] <= "힣":
+        return "(?<![가-힣])" + re.escape(name)
+    return re.escape(name)
+
+
+# Longest first, so that "イオンモール" is not read as "イオン" followed by "モール".
+_CHAIN = re.compile("|".join(map(_chain_pattern, sorted(CHAINS, key=len, reverse=True))))
+
 # A mall mapped as a single point with no building around it: places to eat this close count as inside.
 NODE_NEAR_M = 50
 # The same name this close together is the same mall mapped twice.
@@ -449,6 +492,15 @@ def dedupe(malls):
             seen.add(mall_box(m), m)
 
 
+def chain_name(name):
+    """The name with a chain's own English name where its local one stood, or None when no chain is in it."""
+    swapped, found = _CHAIN.subn(lambda m: f" {CHAINS[m.group()]} ", name)
+    if not found:
+        return None
+    # A name already written both ways ("AEON イオン") is not said twice.
+    return re.sub(r"(?i)\b(\w+)(\s+\1\b)+", r"\1", " ".join(swapped.split()))
+
+
 def extract_country(path):
     name = os.path.basename(path).split("~")[-1]  # the world build names its files by the whole path: europe~ukraine
     return next((country for start, country in EXTRACT_COUNTRY.items() if name.startswith(start)), None)
@@ -512,8 +564,12 @@ def names(malls):
 
 
 def write(malls, out):
+    malls = list(malls)
     squares = defaultdict(list)
     for m in malls:
+        # Here rather than with the other names, so that parts read by an earlier version get it too.
+        if m["kept"] and not m["en"] and not is_latin(m["name"]):
+            m["en"] = chain_name(m["name"])
         if m["kept"]:
             squares[(math.floor(m["at"][1]), math.floor(m["at"][0]))].append(record(m))
     folder = os.path.join(out, "malls")
