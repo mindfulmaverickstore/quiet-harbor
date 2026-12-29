@@ -22,6 +22,8 @@ from zoneinfo import ZoneInfo
 import duckdb
 from PIL import Image, ImageOps
 
+from find_truck_links import add_site_links, page
+
 RULES = json.loads(os.environ['MATCH_RULES'])
 ENDPOINT, BUCKET = os.environ['S3_ENDPOINT'], os.environ['S3_BUCKET']
 FSQ_RELEASE = os.environ.get('FSQ_RELEASE', '2026-10-15')
@@ -653,15 +655,6 @@ def fold_into_visits():
     trucks[:] = keep
 
 
-# A web or social address as written by anyone: no "https://www.", tracking or closing slash. A bare platform says nothing.
-def page(url):
-    u = re.sub(r'^https?://(www\.)?', '', (url or '').strip().lower()).split('#')[0]
-    if 'profile.php' not in u:
-        u = u.split('?')[0]
-    u = u.rstrip('/')
-    return '' if re.fullmatch(r'(facebook|instagram|twitter|x|fb)\.com|linktr\.ee', u) else u
-
-
 # Two pins of one name are one operator's when they share a phone, a page or the street, or when a city lists the truck (a plain
 # name like "Coffee" or "Hot Dogs" is no evidence).
 def one_operator(a, b):
@@ -801,6 +794,12 @@ def build(last):
         for k, v in shared.get(t.get('group'), {}).items():
             if v and not t.get(k):
                 t[k] = v
+    # Pages the trucks' own websites link to (find_truck_links.py, weekly). Without them the list is still right, only barer.
+    try:
+        added = add_site_links(trucks, json.loads(read_stored('trucks-build/', 'links.json') or b'{}'))
+        print(f'from the trucks\' websites: {added["instagram"]} Instagram and {added["facebook"]} Facebook pages')
+    except Exception as e:
+        warnings.append(f'website links not added: {plain(e)}')
     for t in trucks:
         rest = t.pop('_area', None)
         if t.get('approx'):
