@@ -737,6 +737,8 @@ GONE = {
     'ov/ba03ee72-f3de-4188-ac13-a08c3393f96d',  # Jamaica Mi Hungry, 182 Western Ave, Allston (Dec 2026)
     'fsq/5539138e498e7eb81262b554',  # Jamaica Mi Hungry, downtown Boston by their closed restaurant (Dec 2026)
 }
+# Restaurant and shop chains that the worldwide lists file as food trucks: norm(name). None of their listings is a truck.
+NOT_TRUCKS = {'jasonsdeli', 'wildforkfoods'}
 
 
 # A copy of the council's picture on our own storage (trucks/photos/), at most 2048 across, never cropped, so phones never have
@@ -793,7 +795,7 @@ def build(last):
         for t in booked:
             add(t, wins=True)
     fold_into_visits()
-    trucks[:] = [t for t in trucks if t['id'] not in GONE]
+    trucks[:] = [t for t in trucks if t['id'] not in GONE and norm(t['name']) not in NOT_TRUCKS]
     for t in trucks:
         for k, v in CITY_LINKS.get((t['src'], norm(t['name'])), {}).items():
             if v:
