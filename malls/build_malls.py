@@ -16,7 +16,8 @@ A supermarket or other single store is not a mall, however big and whatever it h
 
 A mall is kept when it has MIN_EATERIES places to eat inside, or a building of MIN_AREA_M2 or more. A department store
 counts as one when it has MIN_STORE_EATERIES places to eat inside, and whatever is on the hand-made list
-(docs/extra-malls.csv, for well-known ones the counting misses) is always kept. Every mall tagged in
+(docs/extra-malls.csv, for well-known ones the counting misses) is always kept, and takes the list's names where it has none
+(an `english` column there replaces whatever English name OpenStreetMap holds). Every mall tagged in
 the file ends up in all-malls.csv: one with no shape of its own (mapped as a group of parts, or an outline that does not
 close) is drawn from its members, else placed as a point. Coordinates are [longitude, latitude], as map drawing wants them. The OpenStreetMap file comes from download.geofabrik.de.
 A kept mall with no name:en whose name is in Thai, Greek or Cyrillic letters gets the same spelling in our letters as the
@@ -273,10 +274,25 @@ def is_store(tags):
 
 
 def read_hand_list(path):
-    """{"w123": name} from rows of osm,name,note, where osm reads way/123 as in an openstreetmap.org address."""
+    """{"w123": (name, english)} from rows of osm,name,note,english, where osm reads way/123 as in an openstreetmap.org
+    address. english is mostly left empty."""
     with open(path, newline="", encoding="utf-8") as f:
-        rows = [(row["osm"].split("/"), row["name"]) for row in csv.DictReader(f)]
-    return {kind[0] + str(int(number)): name for (kind, number), name in rows}
+        rows = [(row["osm"].split("/"), row["name"], row.get("english") or "") for row in csv.DictReader(f)]
+    return {kind[0] + str(int(number)): (name, english) for (kind, number), name, english in rows}
+
+
+def name_from_list(m, listed):
+    """Marks a mall that is on the hand-made list and gives it the list's names."""
+    if m["id"] not in listed:
+        return
+    m["listed"] = True
+    name, english = listed[m["id"]]
+    if not m["name"]:
+        m["name"] = name
+    elif not m["en"] and name != m["name"]:
+        m["en"] = name  # the list's name serves as the English one where OpenStreetMap has none
+    if english:
+        m["en"] = english if english != m["name"] else None
 
 
 def is_eatery(tags):
@@ -571,13 +587,7 @@ def build(path, listed):
     for at in food:
         eateries.add((at[0], at[1], at[0], at[1]), {"at": at})
     for m in malls:
-        if m["id"] in listed:
-            m["listed"] = True
-            name = listed[m["id"]]
-            if not m["name"]:
-                m["name"] = name
-            elif not m["en"] and name != m["name"]:
-                m["en"] = name  # the list's name serves as the English one where OpenStreetMap has none
+        name_from_list(m, listed)
         shape(m, buildings)
         m["eateries"] = count_eateries(m, eateries)
         m["at"] = place_label(m)
@@ -608,10 +618,12 @@ def names(malls):
     return [[m["name"], m["en"] or "", round(m["at"][1], 4), round(m["at"][0], 4)] for m in named]
 
 
-def write(malls, out):
+def write(malls, out, listed=None):
     malls = list(malls)
     squares = defaultdict(list)
     for m in malls:
+        # Again here, so that a name added to the list reaches the files without reading the extracts again.
+        name_from_list(m, listed or {})
         # Here rather than when reading, so that parts read by an earlier version follow today's rule.
         if m["kept"] and not m.get("listed") and m["why"] != "on the hand-made list" and single_store(m["name"]):
             m["kept"], m["why"] = False, "one store"
@@ -694,7 +706,7 @@ def main():
     if args.merge:
         if not args.out:
             ap.error("--merge needs --out")
-        report(write(read_parts(args.merge), args.out))
+        report(write(read_parts(args.merge), args.out, read_hand_list(args.extra)))
         return
     if not args.pbf or not (args.out or args.parts):
         ap.error("give --pbf with --out or --parts, or --merge with --out")
@@ -712,11 +724,11 @@ def main():
             write_part(malls, os.path.join(args.parts, os.path.basename(path).split(".")[0] + ".json.gz"))
         # Neighbouring extracts share their border strip.
         everything.update({m["id"]: m for m in malls})
-    absent = [name for key, name in listed.items() if key not in everything]
+    absent = [name for key, (name, _) in listed.items() if key not in everything]
     note = " (not here: " + ", ".join(absent) + ")" if absent else ""
     print(f"hand list: {len(listed) - len(absent)} of {len(listed)} in these files{note}")
     if args.out:
-        report(write(everything.values(), args.out))
+        report(write(everything.values(), args.out, listed))
 
 
 if __name__ == "__main__":

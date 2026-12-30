@@ -1,4 +1,4 @@
-osm,name,note
+osm,name,note,english
 way/25739565,Harrods,"London: lists 19 places to eat and OpenStreetMap has one of them"
 way/31133906,Fashion Island,"Bangkok: mapped as a department store with little food in it"
 way/1155141670,Kingsgate Mall,"Vancouver: mapped only as a retail building"
@@ -36,7 +36,7 @@ way/449626655,Design Village,"shopping centre in Wikidata, not tagged as a mall 
 way/5052826,Jumbo,"shopping centre in Wikidata, not tagged as a mall or too little food"
 way/393560243,Ampa Skywalk,"shopping centre in Wikidata, not tagged as a mall or too little food"
 way/309505807,Straits Quay,"shopping centre in Wikidata, not tagged as a mall or too little food"
-way/424508489,GR Shopping Mall,"shopping centre in Wikidata, not tagged as a mall or too little food"
+way/424508489,世纪金源购物中心,"one of the largest in the world; OpenStreetMap calls it GR Shopping Mall",Golden Resources Mall
 way/28163913,Viihdekeskus Flamingo,"shopping centre in Wikidata, not tagged as a mall or too little food"
 way/29267290,Chennai Citi Center Mall,"shopping centre in Wikidata, not tagged as a mall or too little food"
 way/292322887,Charlestown Shopping Centre,"shopping centre in Wikidata, not tagged as a mall or too little food"
@@ -246,3 +246,4 @@ way/28595896,Westlake Shopping Center,"shopping centre in Wikidata, not tagged a
 way/435235115,Westland Mall,"shopping centre in Wikidata, not tagged as a mall or too little food"
 way/51186110,White Marsh Mall,"shopping centre in Wikidata, not tagged as a mall or too little food"
 way/1105660013,Woodbridge Center,"shopping centre in Wikidata, not tagged as a mall or too little food"
+relation/7560202,SM天津滨海城市广场,"one of the largest in the world; no name in OpenStreetMap",SM City Tianjin
