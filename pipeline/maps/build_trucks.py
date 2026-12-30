@@ -448,6 +448,14 @@ CAMBRIDGE_SPOTS = (
 # Wordings that name no one place to stand: events and private hire, "various", or an area too wide for a pin.
 CAMBRIDGE_NO_SPOT = re.compile(r'private|cater|event|various|varies|hired|\btbd\b|random|neighbo|nighborhood|harvard yard|^harvard$|'
                                r'university|^mit\b|cambridge ?port|central sq|kendall/third|danehy|^(yes|no)$')
+# Spots of a seasonal program, while the permits themselves run all year: the first and last (month, day) it trades. Outside
+# them the pins are marked closed for winter. From the 2026 seasons: the Cambridge Redevelopment Authority's Third & Binney lot
+# (18 May to 20 November) and MIT Open Space's Wednesdays (May to October).
+CAMBRIDGE_SEASONS = {
+    'Third St at Binney St': ((5, 17), (11, 20)),
+    '174 Binney St': ((5, 17), (11, 20)),  # the same lot
+    '292 Main St': ((5, 1), (10, 31)),
+}
 WEEKDAYS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
 
 
@@ -508,7 +516,13 @@ def from_cambridge():
                 t.update(approx=True, _area='MA, US')
             t['name'], t['_food'] = name, food
             t['_days'][day] = permit_hours(r.get(f'hours_of_operation_{weekday}'))
+    today = datetime.date.today()
     for t in listed.values():
+        season = CAMBRIDGE_SEASONS.get(t['street'])
+        if season and not season[0] <= (today.month, today.day) <= season[1]:
+            year = today.year if (today.month, today.day) < season[0] else today.year + 1
+            t['season'] = [datetime.date(year, *season[0]).isoformat(), datetime.date(year, *season[1]).isoformat()]
+            t['days'] = sorted(t['_days'])
         hours = {}
         for day, at in t.pop('_days').items():
             hours.setdefault(at, []).append(day)
