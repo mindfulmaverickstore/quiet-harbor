@@ -551,11 +551,21 @@ BOOKED = {'brisbane': (-27.4698, 153.0251, 'Brisbane City Council', 'Brisbane'),
           'saintmaur': (48.7993, 2.4937, 'Ville de Saint-Maur-des-Fossés', 'Saint-Maur-des-Fossés')}
 
 
-# A source's fresh read, or else its saved last good one.
-def read(name, fetch, results, good):
+# Sources asked less often than every build: the days that must pass since the last try, failed or not. 12 with a build each
+# Monday is every second week. Until then the saved copy is used; ACCEPT reads it at once.
+EVERY = {'boston': 12}
+
+
+# A source's fresh read, or else its saved last good one. "before": what the last build recorded for this source.
+def read(name, fetch, results, good, before):
     saved = read_stored('trucks-build/', f'{name}.json.gz')
     saved = json.loads(gzip.decompress(saved)) if saved else None
     note = ''
+    tried = before.get('tried') or before.get('from')
+    if name in EVERY and saved and tried and name not in ACCEPT and (datetime.date.fromisoformat(TODAY) - datetime.date.fromisoformat(tried)).days < EVERY[name]:
+        results[name] = {**before, 'count': len(saved['trucks']), 'tried': tried, 'waiting': True}  # an earlier failure stays on show
+        print(f'{name}: not due, last tried {tried}')
+        return saved
     for attempt in range(3):  # a short hiccup is over in a minute
         try:
             got = fetch()
@@ -566,7 +576,7 @@ def read(name, fetch, results, good):
             if saved and name not in ACCEPT and got['size'] < saved['size'] * 0.9:
                 raise ValueError(f'only {got["size"]:,} came back, the last good read had {saved["size"]:,}')
             good[name] = gzip.compress(json.dumps(got, ensure_ascii=False).encode())  # before the merging below changes it
-            results[name] = {'ok': True, 'count': len(got['trucks']), 'from': TODAY}
+            results[name] = {'ok': True, 'count': len(got['trucks']), 'from': TODAY, 'tried': TODAY}
             if got.get('off_season'):
                 results[name]['note'] = 'off season, shown as closed'
             if got.get('note'):
@@ -578,7 +588,7 @@ def read(name, fetch, results, good):
             print(f'{name}: attempt {attempt + 1} failed: {note}')
             if attempt < 2:
                 time.sleep(30)
-    results[name] = {'ok': False, 'count': len(saved['trucks']) if saved else 0, 'from': saved['day'] if saved else None, 'note': note}
+    results[name] = {'ok': False, 'count': len(saved['trucks']) if saved else 0, 'from': saved['day'] if saved else None, 'note': note, 'tried': TODAY}
     return saved
 
 
@@ -761,8 +771,9 @@ def keep_photo(cover, folder, stored, fresh, warnings):
 
 def build(last):
     results, good, warnings = {}, {}, []
-    got = {name: read(name, fetch, results, good) for name, fetch in SOURCES}
-    failed = [n for n, r in results.items() if not r['ok']]
+    got = {name: read(name, fetch, results, good, last.get('sources', {}).get(name, {})) for name, fetch in SOURCES}
+    # A source still waiting for its next try does not fail this build again.
+    failed = [n for n, r in results.items() if not r['ok'] and not r.get('waiting')]
     missing = [n for n in failed if got[n] is None]
     status = {'clean': last.get('clean', True) if missing else not failed, 'sources': results, 'warnings': warnings, 'built': last.get('built'), 'total': last.get('total')}
     if missing:
@@ -788,7 +799,7 @@ def build(last):
             t['photo'] = name
     for source in BOOKED:
         booked = got[source]['trucks']
-        if not results[source]['ok']:  # from the saved copy: visits that are over are dropped
+        if not results[source]['ok'] or results[source].get('waiting'):  # from the saved copy: visits that are over are dropped
             for t in booked:
                 t['when'] = [v for v in t['when'] if datetime.datetime.fromisoformat(v[1]) > NOW]
             booked = [t for t in booked if t['when'] or t.get('season')]
